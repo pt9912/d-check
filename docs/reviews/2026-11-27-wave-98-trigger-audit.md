@@ -1,7 +1,7 @@
 # Trigger-Audit wave-98 — Zweige ADR, Reifestufe, Hard Rule und Lese-Schritt des Registers (Architect)
 
 **Rolle:** Architect (Modul 8, §Rollen-Sequenz für eine Welle, Closure-Schritt 2 und 3b). Rolleninhaber: pt9912.
-**Gegenstand:** [wave-98](../plan/planning/done/wave-98-baseline-v700.md), Closure-Trigger (e), Range `590dde3d^..HEAD`
+**Gegenstand:** [wave-98](../plan/planning/done/wave-98/wave-98-baseline-v700.md), Closure-Trigger (e), Range `590dde3d^..HEAD`
 (79 Commits, Spitze `afa8828f`).
 **Nicht Gegenstand:** Carveouts, die Adaptions-Trigger (`MR-*`), Closure-Trigger (a)–(d), (f), (g).
 **Datum:** 2026-11-27.

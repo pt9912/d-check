@@ -1,11 +1,11 @@
 # Architect-Verdikt — welle-98 (Baseline `v7.0.0`, Namensregel), Plan gegen Entscheidungslage
 
 **Rolle:** Architect (Modul 8), frischer Kontext, **vor** Code. Rolleninhaber: pt9912.
-**Gegenstand:** [wave-98](../plan/planning/done/wave-98-baseline-v700.md) §5 (zwölf Fragen) und ihre vier Slice-Pläne
-([slice-295](../plan/planning/done/slice-295-baseline-v700-bump.md),
-[slice-296](../plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md),
-[slice-297](../plan/planning/done/slice-297-spezifikation-heisst-specification.md),
-[slice-298](../plan/planning/done/slice-298-neue-namen-wave-archive-anker.md)), Stand `e0b06112`.
+**Gegenstand:** [wave-98](../plan/planning/done/wave-98/wave-98-baseline-v700.md) §5 (zwölf Fragen) und ihre vier Slice-Pläne
+([slice-295](../plan/planning/done/wave-98/slice-295-baseline-v700-bump.md),
+[slice-296](../plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md),
+[slice-297](../plan/planning/done/wave-98/slice-297-spezifikation-heisst-specification.md),
+[slice-298](../plan/planning/done/wave-98/slice-298-neue-namen-wave-archive-anker.md)), Stand `e0b06112`.
 **Datum:** 2026-11-26.
 **Bindend, vom Auftraggeber am 2026-11-26 vorgegeben und hier nicht neu aufgerollt:** Dateinamen englisch, Prosa
 deutsch, „ab jetzt, Bestand bleibt“ · Neuerungen nur sichten, keine ohne Einzelentscheid · Reihenfolge
@@ -173,7 +173,7 @@ Die Übernahme einer der übrigen Neuerungen (Entscheid 2 des Auftraggebers) —
 ## Nachtrag 2026-11-26 — Frage 5, alter Baum (Verdikt **V1**, Rolleninhaber: pt9912)
 
 **Anlass:** Reviewer-Befund F-1 (MEDIUM) zu slice-295
-([Report](2026-11-26-slice-295-baseline-v700-bump-r1.md)): die Begründung des Ventils trifft die Dateien nicht.
+(Report: im Archiv von wave-98): die Begründung des Ventils trifft die Dateien nicht.
 
 **Berichtigung der Prämisse (V1 — die Entscheidung gilt für fünf Dateien, ich habe für zwei falsch behauptet).** Der Satz
 „ein Anker kann im neuen Baum fehlen (eine Überschrift in `modul-14` entfällt)" in Frage 5 war nicht gemessen und trifft

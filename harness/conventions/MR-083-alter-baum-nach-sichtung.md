@@ -47,9 +47,9 @@
 - **Begründung:** Bei der Hebung von [`MR-081`](../conventions.md#mr-081) fiel der
   alte Baum im Bump, und die Menge der Dateien, die den alten Pin nennen, wurde
   dort festgestellt. Die Sichtung kam danach
-  ([`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md));
+  ([`slice-296`](../../docs/plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md));
   ihr Liefergegenstand nennt den alten Pin, stand nicht in der Menge, und ein
-  Closure-Trigger von [`wave-98`](../../docs/plan/planning/done/wave-98-baseline-v700.md)
+  Closure-Trigger von [`wave-98`](../../docs/plan/planning/done/wave-98/wave-98-baseline-v700.md)
   §3 musste um diese Datei erweitert werden
   ([`BEO-ALL/closure-trigger-misst-was-ein-spaeterer-slice-veraendert`](../../docs/plan/planning/observations/BEO-ALL/closure-trigger-misst-was-ein-spaeterer-slice-veraendert/observation.md)).
   Nur das Löschen zu verschieben genügt nicht: Eine am Bump gezählte Menge kennt

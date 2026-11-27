@@ -29,10 +29,10 @@
 
   **Inhaltliche Bewegungen — vollständig nach Datei, keine davon übernommen**
   (Abgrenzung, slice-295; die Namensregel führen
-  [`slice-297`](../../docs/plan/planning/done/slice-297-spezifikation-heisst-specification.md)
-  und [`slice-298`](../../docs/plan/planning/done/slice-298-neue-namen-wave-archive-anker.md),
+  [`slice-297`](../../docs/plan/planning/done/wave-98/slice-297-spezifikation-heisst-specification.md)
+  und [`slice-298`](../../docs/plan/planning/done/wave-98/slice-298-neue-namen-wave-archive-anker.md),
   die Klassifikation mit Empfehlung zu allen übrigen
-  [`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md);
+  [`slice-296`](../../docs/plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md);
   die Zahl hinter dem Pfad sind die Diff-Zeilen):
 
   1. **Dateinamen sind englisch** — `grundlagen-harness-dateien.md` (23;
@@ -67,9 +67,9 @@
      `templates/docs/plan/planning/observation.template.md` (4).
      **Dieses Repo ist betroffen und hat entschieden** (Auftraggeber,
      2026-11-25, „ab jetzt für Neues, der Bestand bleibt"): die Spezifikation
-     [`slice-297`](../../docs/plan/planning/done/slice-297-spezifikation-heisst-specification.md),
+     [`slice-297`](../../docs/plan/planning/done/wave-98/slice-297-spezifikation-heisst-specification.md),
      Wellen, Archive und Anker
-     [`slice-298`](../../docs/plan/planning/done/slice-298-neue-namen-wave-archive-anker.md).
+     [`slice-298`](../../docs/plan/planning/done/wave-98/slice-298-neue-namen-wave-archive-anker.md).
      **In diesem Slice nur die Namen der sieben Vorlagen-Dateien in den Verweisen** — ein
      Verweis auf eine Datei, die es nicht mehr gibt, ist ein toter Verweis.
   2. **Bedrohung, Grenze, Ausgang** (Vertrauensgrenzen in der Sicht, drei
@@ -89,7 +89,7 @@
      `templates/.harness/skills/reviewer.template.md` (15; Kontext-Eingang,
      Ausnahme beim Sicherheits-Anti-Pattern, MEDIUM-Fall) und
      `templates/README.md`. **Nicht übernommen**; Klassifikation und Empfehlung
-     in [`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md).
+     in [`slice-296`](../../docs/plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md).
   3. **Umgebungs-Zusage, Tool-Pin und Tool-/Versions-Check** — `modul-14-docker-harness.md`
      (258; neu: *Die Umgebungs-Zusage — Anforderung vor Träger*, *Der zweite Träger:
      Tool-Pin und Tool-/Versions-Check* samt Prüfformen, Inventar, Ausführungsort und
@@ -107,7 +107,7 @@
      `templates/README.md` und dem **neuen**
      `templates/harness/sensors/environment-check.template.md` (74 Zeilen).
      **Nicht übernommen**; Klassifikation und Empfehlung in
-     [`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md).
+     [`slice-296`](../../docs/plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md).
   4. **Paralleler Lauf: ein Zweig, ein Arbeitsbaum** (`git worktree`) —
      `modul-05-planning-harness.md` (drei neue Absätze unter §Lifecycle als State
      Machine, der WIP-Satz), `modul-08-agentenrollen.md` (der Rolleninhaber hängt
@@ -116,7 +116,7 @@
      (`Verantwortlich:` nennt Person und Zweig) und `templates/.d-check.yml`
      (`.claude/worktrees/**` im Scan-Ausschluss) sowie `templates/README.md` (die
      `.d-check.yml`-Zeile). **Nicht übernommen**; Klassifikation und Empfehlung in
-     [`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md).
+     [`slice-296`](../../docs/plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md).
   5. **Welle-Vorlage: Slice-Tabelle mit Links** —
      `templates/docs/plan/planning/wave.template.md` (28; die Kennung in der
      Tabelle ist ein Link auf die Slice-Datei samt `<lifecycle>`-Verzeichnis).
@@ -180,7 +180,7 @@
   `harness/rules/`-Dateien, 35 aktive `MR-*`, `.claude/agents/reviewer.md`, die beiden
   Skills unter `.harness/skills/`, `roadmap.md`, `planning/README.md`,
   `observations/README.md`, `spec/architecture.md` und `spec/spezifikation.md`
-  (Rolle-Zeile; eingebettet, siehe [`slice-295`](../../docs/plan/planning/done/slice-295-baseline-v700-bump.md)
+  (Rolle-Zeile; eingebettet, siehe [`slice-295`](../../docs/plan/planning/done/wave-98/slice-295-baseline-v700-bump.md)
   §1). **Zeilenweise gelesen, nicht pauschal ersetzt:** `harness/conventions.md`
   (die Zeilen zum Pin retargetet; die Index-Zeile des Vorgängers wandert nach
   *Aufgelöste Adaptionen*), `observations/README.md` Z. 18, `roadmap.md` Z. 13,
@@ -242,7 +242,7 @@
   nachgezogen, das Ziel lebt weiter. (2) `slice-274` und (3) das Verdikt zu welle-93
   (oben) tragen das Link-Ziel auf den neuen Baum. Die Alternative, je ein weiterer
   Ventil-Eintrag, wäre eine Gate-Senkung für einen Link, der auflösen kann (Plan-Änderung in
-  [`slice-295`](../../docs/plan/planning/done/slice-295-baseline-v700-bump.md) §3).
+  [`slice-295`](../../docs/plan/planning/done/wave-98/slice-295-baseline-v700-bump.md) §3).
 
   **`d-check:cite`-Neu-Ankern** — gemessen **15** lebende Direktiven auf den
   Baum (0 tag-only; ohne `conventions/done/`, `done/`-Slices und Reviews, die der
@@ -277,7 +277,7 @@
 - **Begründung:** Der Nachtlauf `upstream-drift` meldete den neuen Release
   (`make baseline-freshness`); das Release `v7.0.0` lag vor. Die Hebung ist eine
   reine Fortschreibung; die inhaltlichen Bewegungen (oben) warten auf
-  [`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md)
+  [`slice-296`](../../docs/plan/planning/done/wave-98/slice-296-baseline-v700-neuerungen-sichtung.md)
   und seine Folge-Slices, die Namensregel auf `slice-297` und `slice-298`.
 - **Auflösungs-Trigger:** die nächste Pin-Hebung.
 - **Löst auf:** [`MR-080`](../conventions.md#mr-080)
