@@ -298,6 +298,18 @@ bleibt stehen; diese Zeilen ergänzen ihn.
   die Unterzeilen mit und ist nicht gemeint. Die Zahl deckt das Inventar; Klassifikation und Empfehlung je Zeile
   bleiben eine Lektüre.
 
+**Plan-Änderung zu (g), zweite Hälfte** (Planner, 2026-11-27; Befunde V-1 und V-3 der
+[Verifikation der Closure-Trigger](../../reviews/2026-11-27-wave-98-closure-verify.md); **Freigabe des Auftraggebers
+vom 2026-11-27**). Der Wortlaut oben bleibt stehen; diese Zeilen ergänzen ihn.
+
+- `git diff --stat -M <Vor-Bump>..HEAD -- docs/plan/planning/done` nennt zusätzlich zu den Nachzügen aus Frage 5
+  genau vier neue Dateien unter `done/`, die Slice-Dateien dieser Welle:
+  `slice-295-baseline-v700-bump.md`, `slice-296-baseline-v700-neuerungen-sichtung.md`,
+  `slice-297-spezifikation-heisst-specification.md` und `slice-298-neue-namen-wave-archive-anker.md`.
+- **Messstand:** gemessen wird **vor dem ersten Closure-Commit** der Welle, der unter `done/` schreibt. Danach legt
+  die Closure selbst Dateien ab (Ergebnisnotiz, Welle-Datei, Archiv), und das Kommando nennt sie.
+- Jede weitere Datei am Messstand, die mehr als einen Link-Ziel-Nachzug aus Frage 5 trägt, ist ein Befund.
+
 ## 4. Slices in dieser Welle
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
