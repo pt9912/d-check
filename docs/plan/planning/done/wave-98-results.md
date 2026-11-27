@@ -192,10 +192,20 @@ Belege: [Verifikation der Closure-Trigger](../../../reviews/2026-11-27-wave-98-c
 
 - **Anker:** der eine Eintrag mit `liegt in` — `.claude/commands/implement-slice.md` existiert und trägt
   `seit wave-98`.
-- **Folge-Slice:** keiner genannt.
-- **Register:** die hier und in den vier Slices genannten Verzeichnisse bestehen mit nicht leerem `evidence/`.
-  Im Gesamtbestand führt eines von 90 kein `evidence/`: `BEO-ALL/kanal-kennung-als-inhalt-gelesen`, Altbestand
-  (Wachposten mit Zähler 0 seit der Register-Migration). Diese Closure ändert daran nichts.
+- **Folge-Slice:** keiner genannt, auch nicht in den vier Slices.
+- **Register:** die Notiz und die vier Slices nennen 28 Kennungen; 27 bestehen mit nicht leerem `evidence/`. Die
+  eine ohne ist `BEO-ALL/kanal-kennung-als-inhalt-gelesen`, die nur diese Zeile nennt: Altbestand (Wachposten mit
+  Zähler 0 seit der Register-Migration), das einzige von 90 Verzeichnissen ohne `evidence/`. Diese Closure ändert
+  daran nichts.
+
+**Nach dem Archivieren, am Stand `808a0f1a`:**
+
+- `make fullbuild` Exit 0: Image-Hash `sha256:ae1f787e2160e45c1e6f4587264fe144ba4a87e3c6ae6cbf7a3db6cb8789b5a9`,
+  Coverage 94,90 %, Bench-Median 1304 ms, 58 Anforderungen, 0 Waisen, Closure-Profil 0 Befunde.
+- **(b):** 8 Dateien (die Welle-Datei liegt unter `done/`), die Vorlage 3 Zeilen und 0 Link-Ziele.
+- **(c):** `make doc-check` ohne Befund, `make adr-check RANGE=738d2bca..HEAD` Exit 0 über 81 Commits.
+- **(g), zweite Hälfte:** das Kommando nennt jetzt 30 Dateien — dieselben 23 Nachzüge, weiter byte-gleich, und sieben
+  neue Dateien der Closure (diese Notiz, `archive.zip`, fünf Stubs). Das ist der Grund für den Messstand im Kriterium.
 
 **Befunde der Closure-Verifikation ohne Umsetzung** (LOW und INFO): V-4 (Schritt 18 des Workflow-Skeletts nennt
 einen Mutations-Sensor, den das Repo nicht führt), V-5 (die Aufzählung in Schritt 19, warum ein Test grün bleibt,
