@@ -36,10 +36,10 @@ Zwei Akzeptanzkriterien, an denen sich das Ziel spiegelt:
   unsichtbar, gemessen im Probelauf unten).*
 
 **Der Zuschnitt ist die kleinste tragende Fassung je Frage** — die Lehre aus
-[`BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass`](observations/BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass/observation.md):
-Der Bump ist mechanisch und gut bekannt (die Pin-Kette von [`MR-011`](../../../harness/conventions.md#mr-011)
-bis [`MR-080`](../../../harness/conventions.md#mr-080); zuletzt
-[`slice-277`](done/wellenlos/slice-277-baseline-v6181-bump.md)); die Namensregel hat eine **kleinste** Antwort
+[`BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass`](../observations/BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass/observation.md):
+Der Bump ist mechanisch und gut bekannt (die Pin-Kette von [`MR-011`](../../../../harness/conventions.md#mr-011)
+bis [`MR-080`](../../../../harness/conventions.md#mr-080); zuletzt
+[`slice-277`](wellenlos/slice-277-baseline-v6181-bump.md)); die Namensregel hat eine **kleinste** Antwort
 (Konfiguration und Werkzeug, **kein** neues Produkt-Merkmal) und eine größere (das Modul `planning` liest mehrere
 Präfixe), die in §5 Frage 3 mit ihrem Preis daneben steht; die Sichtung ist eine **Entscheidungsvorlage, kein
 Umbau**. Ein Release ist nicht Teil der Welle (§6).
@@ -82,7 +82,7 @@ Gegenstand der Zählung ist die **Datei im Bundle**, nicht der Verweis auf sie:
 
 **Gemessene Reichweite der Namensregel** (Planner, 2026-11-25, Stand `590dde3d`; gezählt wird die git-getrackte
 Datei bzw. Zeile mit der Zeichenkette, nicht der Verweis auf sie; der Implementer zählt neu). Die Klassen sind
-die Frozen-Klassen der Eigenschaft nach ([`MR-070`](../../../harness/conventions.md#mr-070)), nicht nach
+die Frozen-Klassen der Eigenschaft nach ([`MR-070`](../../../../harness/conventions.md#mr-070)), nicht nach
 Verzeichnis:
 
 | Klasse | Dateien | Zeilen | Kommando |
@@ -105,16 +105,16 @@ Namensregel nach sich zieht, **gemessen** statt geschätzt:
 1. **Der Build bricht am Umbenennen.** Ohne Nachzug in `manual.go` scheitert `go:embed` (`pattern spec/spezifikation.md:
    no matching files found`); `make doc-check`, `make adr-check` und jedes Target, das das Image baut, brechen
    mit. Der **reine Move-Commit allein ist deshalb nicht baubar** — die Zusage von
-   [`AGENTS.md`](../../../AGENTS.md) §3.3 (Zwischenstand nicht die Spitze eines Push) trägt hier, und der Hook prüft
+   [`AGENTS.md`](../../../../AGENTS.md) §3.3 (Zwischenstand nicht die Spitze eines Push) trägt hier, und der Hook prüft
    den Arbeitsbaum.
 2. **`make test` wird an genau zwei Stellen rot:** `TestManual_GibtAbschnitteAus` (erwartet die Kopfzeile
    `==> spec/spezifikation.md:`) und `TestAllReasonsDeckungGegenSpezifikationGrundCodes` (liest die Spezifikation
    am alten Pfad).
 3. **Der ADR-Gate trägt den Nachzug — in einem Commit, nicht in zweien.** Ein Commit mit dem reinen Rename **und** den
    Link-Ziel-Nachzügen der 64 ADRs: `make adr-check STAGED=1` Exit 0, 0 Befunde
-   ([`ADR-0103`](../adr/0103-adr-gate-laesst-pfad-nachzug-durch.md),
-   [`ADR-0115`](../adr/0115-vcs-folgt-umbenennung.md), `vcs.follow-renames: true` steht in der
-   [`.d-check.yml`](../../../.d-check.yml)). **Zwei Commits** (erst der Move, dann die ADR-Links): der zweite meldet
+   ([`ADR-0103`](../../adr/0103-adr-gate-laesst-pfad-nachzug-durch.md),
+   [`ADR-0115`](../../adr/0115-vcs-folgt-umbenennung.md), `vcs.follow-renames: true` steht in der
+   [`.d-check.yml`](../../../../.d-check.yml)). **Zwei Commits** (erst der Move, dann die ADR-Links): der zweite meldet
    `core-drift-vcs` für **60** der ADRs — die Rename-Erkennung sieht nur die Spanne des Commits. Über die ganze Spanne
    beider Commits (`RANGE=`, wie die CI sie fährt) ist es wieder Exit 0.
 4. **`make doc-check` ist erreichbar, mit einem Ventil.** Nach Rename, Link-Nachzug in allen Markdown-Dateien,
@@ -123,16 +123,16 @@ Namensregel nach sich zieht, **gemessen** statt geschätzt:
    `CHANGELOG.md` 2, `docs/plan/cr` 1), **0** in lebenden Dokumenten nach deren Nachzug (Probelauf, Stand `590dde3d`;
    überholt durch die Endstand-Messung im nächsten Absatz). Ein einziger Eintrag in
    `codepaths.ignore-refs` bringt `make doc-check` auf **0 Befunde**; er wirkt **repo-weit** (die Grenze steht an
-   der Liste in der `.d-check.yml`, [`ADR-0025`](../adr/0025-codepaths-ignore-refs.md)).
-   **Endstand-Messung** (Planner, 2026-11-26, Stand `00d4f352` nach [`slice-297`](done/slice-297-spezifikation-heisst-specification.md);
+   der Liste in der `.d-check.yml`, [`ADR-0025`](../../adr/0025-codepaths-ignore-refs.md)).
+   **Endstand-Messung** (Planner, 2026-11-26, Stand `00d4f352` nach [`slice-297`](slice-297-spezifikation-heisst-specification.md);
    Wegwerf-Klon ohne den Ventil-Eintrag, `docker run --rm --network none -v <klon>:/repo:ro d-check:latest`): **120**
    Befunde `codepath-missing` in 80 Dateien (`cut -f1 <ausgabe> | sed 's/:.*//' | sort -u | wc -l`), **109** davon in
    eingefrorenen Klassen (`done/` 51, ADRs 44, Register-Belege 5, `conventions/done` 6, `CHANGELOG.md` 2,
    `docs/plan/cr` 1), **11** in lebenden Dateien, die den alten Pfad als **Gegenstand** nennen (diese Welle 4,
-   `slice-297` 4, `slice-296` 2, [`MR-081`](../../../harness/conventions.md#mr-081) 1; je Klasse
+   `slice-297` 4, `slice-296` 2, [`MR-081`](../../../../harness/conventions.md#mr-081) 1; je Klasse
    `cut -f1 <ausgabe> | grep -c '^<pfad>'`). Die Zahl zählt ihre eigene Nennung mit: jede Zeile, die den Pfad in
    Inline-Code trägt, ist ein Befund, und das Ventil deckt sie alle. Die Zahl 119 aus
-   [`slice-297`](done/slice-297-spezifikation-heisst-specification.md) (Zweite Plan-Änderung) gilt für ihren
+   [`slice-297`](slice-297-spezifikation-heisst-specification.md) (Zweite Plan-Änderung) gilt für ihren
    Messstand und stimmt am Endstand nicht mehr (120).
 5. **Das Modul `planning` liest genau ein Präfix** (`wavePrefix` in `planning_waves.go`, acht Stellen; `glob` und
    `results-glob` müssen dasselbe literale Präfix tragen, `configyaml.go` Z. 1567–1572). Folge, gemessen am Klon: mit der
@@ -151,23 +151,23 @@ Namensregel nach sich zieht, **gemessen** statt geschätzt:
 1. **Die sieben Vorlagen-Umbenennungen treffen das Repo mechanisch.** `plan-welle.md` und
    `close-welle.md` nennen die alten Namen (`git grep -n "welle\.template\|welle-results\.template\|archiv-stub"
    -- .claude`), ebenso `harness/conventions.md` (`MR-<NNN>-titel.template.md`) und zwei Kommentarzeilen in
-   `tools/archive-wave/stub.go`. Das gehört zum Bump ([`slice-295`](done/slice-295-baseline-v700-bump.md)).
+   `tools/archive-wave/stub.go`. Das gehört zum Bump ([`slice-295`](slice-295-baseline-v700-bump.md)).
 2. **Die Namensregel hat zwei Hälften mit zwei Slices.** Die **Spezifikation** umzubenennen ist ein Rename mit
-   gemessener Reichweite und eigenem Commit-Zwang ([`slice-297`](done/slice-297-spezifikation-heisst-specification.md));
+   gemessener Reichweite und eigenem Commit-Zwang ([`slice-297`](slice-297-spezifikation-heisst-specification.md));
    die **neuen Namen** der Wellen, Archive und Anker sind ein Werkzeug-/Sensor-/Command-Thema
-   ([`slice-298`](done/slice-298-neue-namen-wave-archive-anker.md)). Beide in einem Slice wären vier Liefer-Punkte.
+   ([`slice-298`](slice-298-neue-namen-wave-archive-anker.md)). Beide in einem Slice wären vier Liefer-Punkte.
 3. **Eingebettete Dokumente und `--manual`.** Das Produkt bettet `spec/spezifikation.md` und das Handbuch ein
-   ([`ADR-0107`](../adr/0107-mitgelieferte-dokumente-im-modul-root.md), `manual.go`); die Kopfzeile der Ausgabe
-   trägt den Pfad (`==> <pfad>:<zeile>`). **Vertrag:** [`DC-FA-CLI-013`](../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
-   verlangt eine Kopfzeile, „die Dokument und Zeile nennt“, die Spezifikation §[`DC-FA-CLI-013.a`](../../../spec/specification.md#dc-fa-cli-013a--handbuch-und-spezifikation-ausgeben---manual) Schritt 5 `==> <pfad>:<zeile>`,
+   ([`ADR-0107`](../../adr/0107-mitgelieferte-dokumente-im-modul-root.md), `manual.go`); die Kopfzeile der Ausgabe
+   trägt den Pfad (`==> <pfad>:<zeile>`). **Vertrag:** [`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
+   verlangt eine Kopfzeile, „die Dokument und Zeile nennt“, die Spezifikation §[`DC-FA-CLI-013.a`](../../../../spec/specification.md#dc-fa-cli-013a--handbuch-und-spezifikation-ausgeben---manual) Schritt 5 `==> <pfad>:<zeile>`,
    Handbuch und `operations.md` `==> <datei>:<zeile>` — **keine** dieser Stellen nennt den Dateinamen wörtlich
    (`git grep -n '==> ' -- spec docs/user`). Der Wortlaut des Vertrags bleibt; **beobachtbar** ändern sich die Bytes
    der Ausgabe (Kopfzeile, die Link-Ziele der Spezifikation, die eine Handbuch-Zeile, der Pin), und ein Konsument, der
    `==> spec/spezifikation.md:` greppt, bricht. Das gehört in den CHANGELOG der Release-Prep
-   ([`AGENTS.md`](../../../AGENTS.md) §5 Zeile 17), nicht in einen Feature-Commit.
+   ([`AGENTS.md`](../../../../AGENTS.md) §5 Zeile 17), nicht in einen Feature-Commit.
 4. **Die Spezifikation trägt ihren Pin, und `spec/lastenheft.md` Zeile 4762 nennt ihren Pfad** (Messmethode zu
-   [`DC-QA-01`](../../../spec/lastenheft.md#dc-qa-01--performance)). Eine Änderung am Lastenheft ist ein
-   Change-Request-Fußabdruck (Version, Historie; [`MR-032`](../../../harness/conventions.md#mr-032)) — Frage 6.
+   [`DC-QA-01`](../../../../spec/lastenheft.md#dc-qa-01--performance)). Eine Änderung am Lastenheft ist ein
+   Change-Request-Fußabdruck (Version, Historie; [`MR-032`](../../../../harness/conventions.md#mr-032)) — Frage 6.
 
 ## 2. Trigger (Welle startet)
 
@@ -181,7 +181,7 @@ dieser Welle: Steht er in der Slice-Liste unten, ist er falsch platziert.
   endet mit Exit 3 und der Zeile „NEUER RELEASE verfügbar (Pin v6.18.1): v7.0.0“, zugleich „gepinnter Tag
   v6.18.1 upstream unverändert (Bytes == vendored SHA256SUMS)“ — gelesen am 2026-11-25. Der Nachtlauf
   `upstream-drift` ist seit demselben Tag rot (`make nightly-state`; die Meldung ist **planmäßig** gelesen, nicht
-  weggeklickt: ein Fremd-Release, [`MR-051`](../../../harness/conventions.md#mr-051)). Es ist eine reine
+  weggeklickt: ein Fremd-Release, [`MR-051`](../../../../harness/conventions.md#mr-051)). Es ist eine reine
   Fortschreibung, kein Nachholen stiller Drift.
 - **Der Auftraggeber hat die Welle angefordert** (2026-11-25, in der Sitzung) und am selben Tag den Entscheid zur
   Namensregel **korrigiert** (§1, Entscheid 1).
@@ -201,8 +201,8 @@ einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
 - `make fullbuild` grün auf dem Endstand.
 - **Das Mehr gegenüber den Slice-DoDs.** (d) bis (g) sind Aussagen über das Repo als Ganzes, die kein
   einzelner Slice abhaken kann — sie stehen deshalb **nicht** in einer Slice-DoD
-  ([`AGENTS.md`](../../../AGENTS.md) §5 Regel 10). (a) bis (c) liefern
-  [`slice-295`](done/slice-295-baseline-v700-bump.md) und [`slice-297`](done/slice-297-spezifikation-heisst-specification.md);
+  ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 10). (a) bis (c) liefern
+  [`slice-295`](slice-295-baseline-v700-bump.md) und [`slice-297`](slice-297-spezifikation-heisst-specification.md);
   die Welle **misst sie am Endstand gegen**, nachdem alle Slices geschrieben haben — ein Nachzug
   dort darf kein Rot erzeugen. Zu jeder Aussage das Rot **ohne** die Arbeit der Welle:
   - **(a) Pin und Bestand gehören zusammen.** `make baseline-verify` Exit 0 **und** `make baseline-freshness`
@@ -221,9 +221,9 @@ einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
     `citations` für die **15** lebenden `d-check:cite`-Spannen auf den Baum (davon verschieben sich **7**, am
     Vergleich derselben Zeilenbereiche beider Bäume gemessen) und die Spannen der Pläne dieser Welle, **und** `links`
     und `codepaths` nach dem Umbenennen der Spezifikation; `ignore-refs` in der
-    [`.d-check.yml`](../../../.d-check.yml) wächst nur um die fünf Einträge des Bump-Eintrags
-    ([`MR-069`](../../../harness/conventions.md#mr-069)) und den einen `codepaths`-Eintrag der Spezifikation
-    ([`ADR-0025`](../adr/0025-codepaths-ignore-refs.md)). `make adr-check RANGE=<Vor-Bump>..HEAD` — die
+    [`.d-check.yml`](../../../../.d-check.yml) wächst nur um die fünf Einträge des Bump-Eintrags
+    ([`MR-069`](../../../../harness/conventions.md#mr-069)) und den einen `codepaths`-Eintrag der Spezifikation
+    ([`ADR-0025`](../../adr/0025-codepaths-ignore-refs.md)). `make adr-check RANGE=<Vor-Bump>..HEAD` — die
     Spanne, die die CI fährt — endet mit Exit 0. *Rot ohne die Welle:* nach dem Entfernen des alten Baums
     melden die Pfad-Links und die Spannen Befunde (Pfad-Links `target-missing`, Spannen das Modul `citations`); nach
     dem bloßen Tag-Tausch bleiben die 7 verschobenen Spannen rot; nach dem bloßen Umbenennen der Spezifikation
@@ -245,20 +245,20 @@ einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
     bleibt, weil kein Zeilenumbruch entsteht); (ii) eine Zeile der Spezifikation, deren Link-Ziel
     `spezifikation.md#…` → `specification.md#…` wechselt (erwartet bis zu 158 Zeilen, nicht alle im Ausschnitt);
     (iii) die Pin-Nennung `v6.18.1` → `v7.0.0`; (iv) die eine Handbuch-Zeile, die die Spezifikation beim Pfad nennt
-    (`docs/user/benutzerhandbuch.md`, Abschnitt der Konfigurations-Defaults). (v) die Prosa-Zeile 920 der Spezifikation, die den Pfad zu `--manual` nennt und in der Ausgabe zu `manual` und `Spezifikation` steht (Fundstelle: [`slice-297`](done/slice-297-spezifikation-heisst-specification.md) §3, Zweite Plan-Änderung, dritter Punkt; die Messung bleibt bei dieser einen Zeile). Eine sechste Klasse ist ein Befund.
-    (d4) Der Vertrag [`DC-FA-CLI-013`](../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
+    (`docs/user/benutzerhandbuch.md`, Abschnitt der Konfigurations-Defaults). (v) die Prosa-Zeile 920 der Spezifikation, die den Pfad zu `--manual` nennt und in der Ausgabe zu `manual` und `Spezifikation` steht (Fundstelle: [`slice-297`](slice-297-spezifikation-heisst-specification.md) §3, Zweite Plan-Änderung, dritter Punkt; die Messung bleibt bei dieser einen Zeile). Eine sechste Klasse ist ein Befund.
+    (d4) Der Vertrag [`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
     bleibt im Wortlaut; die Closure-Notiz nennt den Hinweis für die Release-Prep (CHANGELOG-Eintrag zu (d3)). *Rot
     ohne die Welle:* (d) ist **nicht** rot, wenn nichts geschieht — es hält eine Zusage fest, die der Rename
     verletzen könnte (ein mitgeänderter Quelltext, eine sechste Abweichungsklasse in `--manual`).
-  - **(e) Das Trigger-Audit** (seit [`slice-241`](done/wellenlos/slice-241-trigger-audit-adoption.md)) ist über
+  - **(e) Das Trigger-Audit** (seit [`slice-241`](wellenlos/slice-241-trigger-audit-adoption.md)) ist über
     die Closure vollzogen und in `wave-98-results.md` belegt. Fällig ist mindestens der Auflösungs-Trigger von
-    [`MR-080`](../../../harness/conventions.md#mr-080) („die nächste Pin-Hebung“); die übrigen Trigger-Klassen
+    [`MR-080`](../../../../harness/conventions.md#mr-080) („die nächste Pin-Hebung“); die übrigen Trigger-Klassen
     liest die Closure, sie sind hier nicht vorweggenommen.
   - **(f) Die Entscheidungsvorlage liegt dem Auftraggeber vor.** Jede der **39** Dateien mit Bewegung (31
     inhaltlich verschieden, 7 umbenannt, 1 neu — auch die umbenannten tragen inhaltliche Diff-Zeilen, die der
     Entscheid zur Namensregel nicht beantwortet) hat eine Zeile mit Klassifikation und Empfehlung; die 7 Dateien, die nur ihren
     Stempel ändern, stehen in **einer** Sammelzeile mit ihrem Beleg. Gezählt wird mit dem Kommando aus
-    [`slice-296`](done/slice-296-baseline-v700-neuerungen-sichtung.md) §3. **Die Entscheidungen des Auftraggebers
+    [`slice-296`](slice-296-baseline-v700-neuerungen-sichtung.md) §3. **Die Entscheidungen des Auftraggebers
     sind nicht Closure-Bedingung** — die Welle schließt, wenn die Vorlage ihm vorliegt; jede Übernahme ist ein
     eigener Slice nach seiner Antwort (§6). *Rot ohne die Welle:* die Datei existiert nicht.
   - **(g) Die neuen Namen werden gesehen, der Bestand bleibt.** Am Endstand, in einer Wegwerf-Kopie des Repos: eine
@@ -272,13 +272,13 @@ einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
 - Closure-Notiz in `wave-98-results.md`.
 
 **Plan-Änderung zu (b) und (f)** (Planner, 2026-11-27, bei der Closure von slice-296; Befunde V-2 und V-3 der
-[Verifikation](../../reviews/2026-11-27-slice-296-baseline-v700-neuerungen-sichtung-verify.md)). Der Wortlaut oben
+[Verifikation](../../../reviews/2026-11-27-slice-296-baseline-v700-neuerungen-sichtung-verify.md)). Der Wortlaut oben
 bleibt stehen; diese Zeilen ergänzen ihn.
 
 - **(b): die erlaubte Menge wächst um genau eine Datei**, die Entscheidungsvorlage
-  [`baseline-v700-neuerungen.md`](baseline-v700-neuerungen.md). Das ist eine **Erweiterung** des Kriteriums, keine
+  [`baseline-v700-neuerungen.md`](../baseline-v700-neuerungen.md). Das ist eine **Erweiterung** des Kriteriums, keine
   Auslegung: „genau die Menge, die der Bump-Eintrag führt“ ist mit ihr nicht erfüllbar.
-  [`MR-081`](../../../harness/conventions.md#mr-081) zählt am Stand des Bump-Commits; die Vorlage ist danach als
+  [`MR-081`](../../../../harness/conventions.md#mr-081) zählt am Stand des Bump-Commits; die Vorlage ist danach als
   Liefergegenstand dieser Welle ((f)) entstanden und liegt nach dem Verdikt zu Frage 11 (§5) flach, fällt also mit
   keinem Umzug aus der Menge. Ihr Gegenstand ist der Unterschied der beiden Stände, ihre Nennungen sind
   Vergangenheits-Aussagen. **Die Ausnahme ist eng:** gezählt wird die Zeile mit der Zeichenkette,
@@ -294,12 +294,12 @@ bleibt stehen; diese Zeilen ergänzen ihn.
 - **(f): das Zählkommando** ist
   `grep -o '^| [0-9][0-9]*' docs/plan/planning/baseline-v700-neuerungen.md | sort -u | wc -l`, erwartet **40**
   (39 Dateien und die Sammelzeile). Das zweite in
-  [`slice-296`](done/slice-296-baseline-v700-neuerungen-sichtung.md) §3 genannte, `grep -c '^| [0-9]'`, zählt
+  [`slice-296`](slice-296-baseline-v700-neuerungen-sichtung.md) §3 genannte, `grep -c '^| [0-9]'`, zählt
   die Unterzeilen mit und ist nicht gemeint. Die Zahl deckt das Inventar; Klassifikation und Empfehlung je Zeile
   bleiben eine Lektüre.
 
 **Plan-Änderung zu (g), zweite Hälfte** (Planner, 2026-11-27; Befunde V-1 und V-3 der
-[Verifikation der Closure-Trigger](../../reviews/2026-11-27-wave-98-closure-verify.md); **Freigabe des Auftraggebers
+[Verifikation der Closure-Trigger](../../../reviews/2026-11-27-wave-98-closure-verify.md); **Freigabe des Auftraggebers
 vom 2026-11-27**). Der Wortlaut oben bleibt stehen; diese Zeilen ergänzen ihn.
 
 - `git diff --stat -M <Vor-Bump>..HEAD -- docs/plan/planning/done` nennt zusätzlich zu den Nachzügen aus Frage 5
@@ -318,10 +318,10 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 
 | Slice | Titel | Bezug |
 |---|---|---|
-| [`slice-295`](done/slice-295-baseline-v700-bump.md) | **Bump:** Baseline-Pin auf `v7.0.0` — Re-Vendor, Spiegel, `d-check:cite`-Spannen, Vorlagen-Namen in den Verweisen, Bump-Eintrag (Delta vollständig nach Datei, keine Neuerung übernommen) | [`MR-011`](../../../harness/conventions.md#mr-011) (Pin-Kette), [`MR-021`](../../../harness/conventions.md#mr-021) |
-| [`slice-297`](done/slice-297-spezifikation-heisst-specification.md) | **Namensregel, Hälfte 1:** `spec/spezifikation.md` → `specification.md` (unter `spec/`) — reiner Rename samt Link-Nachzug, Inhalt, `manual.go` und die zwei Tests, Ventil für die eingefrorenen Nennungen | [`DC-FA-CLI-013`](../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen) (Vertrag bleibt), [`ADR-0103`](../adr/0103-adr-gate-laesst-pfad-nachzug-durch.md), [`ADR-0115`](../adr/0115-vcs-folgt-umbenennung.md) |
-| [`slice-298`](done/slice-298-neue-namen-wave-archive-anker.md) | **Namensregel, Hälfte 2:** neue Wellen `wave-<NN>`, Archive `archive.zip`, Anker `seit wave-<NN>` — `tools/archive-wave`, die Sensoren der `.d-check.yml` und des Closure-Profils, die Command-Dateien; der Adaptions-Eintrag zur Koexistenz | [`MR-011`](../../../harness/conventions.md#mr-011) |
-| [`slice-296`](done/slice-296-baseline-v700-neuerungen-sichtung.md) | **Sichtung:** je Bewegung der übrigen Dateien eine Klassifikation (bereits befolgt · neu und anwendbar · nicht anwendbar) mit Empfehlung, dazu die Frage zu `environment-check` und zur „Umgebungs-Zusage“ gegen die vorhandenen Gates — **eine** Entscheidungsvorlage, keine Übernahme | [`MR-011`](../../../harness/conventions.md#mr-011) |
+| [`slice-295`](slice-295-baseline-v700-bump.md) | **Bump:** Baseline-Pin auf `v7.0.0` — Re-Vendor, Spiegel, `d-check:cite`-Spannen, Vorlagen-Namen in den Verweisen, Bump-Eintrag (Delta vollständig nach Datei, keine Neuerung übernommen) | [`MR-011`](../../../../harness/conventions.md#mr-011) (Pin-Kette), [`MR-021`](../../../../harness/conventions.md#mr-021) |
+| [`slice-297`](slice-297-spezifikation-heisst-specification.md) | **Namensregel, Hälfte 1:** `spec/spezifikation.md` → `specification.md` (unter `spec/`) — reiner Rename samt Link-Nachzug, Inhalt, `manual.go` und die zwei Tests, Ventil für die eingefrorenen Nennungen | [`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen) (Vertrag bleibt), [`ADR-0103`](../../adr/0103-adr-gate-laesst-pfad-nachzug-durch.md), [`ADR-0115`](../../adr/0115-vcs-folgt-umbenennung.md) |
+| [`slice-298`](slice-298-neue-namen-wave-archive-anker.md) | **Namensregel, Hälfte 2:** neue Wellen `wave-<NN>`, Archive `archive.zip`, Anker `seit wave-<NN>` — `tools/archive-wave`, die Sensoren der `.d-check.yml` und des Closure-Profils, die Command-Dateien; der Adaptions-Eintrag zur Koexistenz | [`MR-011`](../../../../harness/conventions.md#mr-011) |
+| [`slice-296`](slice-296-baseline-v700-neuerungen-sichtung.md) | **Sichtung:** je Bewegung der übrigen Dateien eine Klassifikation (bereits befolgt · neu und anwendbar · nicht anwendbar) mit Empfehlung, dazu die Frage zu `environment-check` und zur „Umgebungs-Zusage“ gegen die vorhandenen Gates — **eine** Entscheidungsvorlage, keine Übernahme | [`MR-011`](../../../../harness/conventions.md#mr-011) |
 
 **Die Reihenfolge ist bindend: 295 → 297 → 298 → 296** — und die Nummern folgen ihr **nicht**. Eine Slice-Nummer ist
 die Reihenfolge der Anlage, nicht der Arbeit; `slice-297` und `slice-298` entstanden, als der Entscheid zur
@@ -347,46 +347,46 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
   Auftraggebers auf die Vorlage (§6) und hängt an dieser Welle nicht.
 - Wird blockiert von: keiner.
 - **Die Reihenfolge ist fachlich bindend: erst pinnen, dann dem Kanon folgen.** Erst
-  [`slice-295`](done/slice-295-baseline-v700-bump.md) (der neue Baum steht; die Vorlagen heißen jetzt `wave.template.md`
-  und so weiter), dann [`slice-297`](done/slice-297-spezifikation-heisst-specification.md) (der Rename berührt die Zeile der Spezifikation,
+  [`slice-295`](slice-295-baseline-v700-bump.md) (der neue Baum steht; die Vorlagen heißen jetzt `wave.template.md`
+  und so weiter), dann [`slice-297`](slice-297-spezifikation-heisst-specification.md) (der Rename berührt die Zeile der Spezifikation,
   die der Bump ändert, und die `d-check:cite`-Spannen, die der Bump neu ankert) und
-  [`slice-298`](done/slice-298-neue-namen-wave-archive-anker.md) (die Commands nennen die neuen Vorlagen-Namen), zuletzt
-  [`slice-296`](done/slice-296-baseline-v700-neuerungen-sichtung.md): Die Sichtung liest den **vendorten** Baum von
+  [`slice-298`](slice-298-neue-namen-wave-archive-anker.md) (die Commands nennen die neuen Vorlagen-Namen), zuletzt
+  [`slice-296`](slice-296-baseline-v700-neuerungen-sichtung.md): Die Sichtung liest den **vendorten** Baum von
   `v7.0.0` und das Repo **nach** der Namensregel, nicht das Scratchpad, und den alten Baum aus `git archive <Vor-Bump>`;
   ein Audit gegen zwei Stände, von denen einer nirgends im Repo liegt, ist kein Audit (dieselbe Begründung wie in
-  der Vorgänger-Migration [`welle-85`](done/welle-85/welle-85-baseline-v5120-migration.md) §5). Das WIP-Limit 1 hält
+  der Vorgänger-Migration [`welle-85`](welle-85/welle-85-baseline-v5120-migration.md) §5). Das WIP-Limit 1 hält
   sie ohnehin nacheinander. **Rollenfolge:** vor `in-progress` steht das Architect-Verdikt zu den Fragen unten (liegt vor), je Slice
   ein frischer Kontext für Implementer, Reviewer und Verifier.
 - **Die zwölf Fragen an den Architect — beantwortet** im
-  [Architect-Verdikt vom 2026-11-26](../../reviews/2026-11-26-welle-98-architect-verdikt.md) (dort je Frage Begründung, kleinste
+  [Architect-Verdikt vom 2026-11-26](../../../reviews/2026-11-26-welle-98-architect-verdikt.md) (dort je Frage Begründung, kleinste
   Antwort und die größere Antwort mit ihrem Mehraufwand). Die Nummern sind die der Fragen, wie sie hier standen; die Antworten:
-  1. *Koexistenz-Adaption:* **ein eigener Eintrag**, geschrieben im Lauf von [`slice-298`](done/slice-298-neue-namen-wave-archive-anker.md),
+  1. *Koexistenz-Adaption:* **ein eigener Eintrag**, geschrieben im Lauf von [`slice-298`](slice-298-neue-namen-wave-archive-anker.md),
      Auflösungs-Trigger **der Bestand ist weg** (Kommando im Verdikt), nicht *permanent*; die Senkung steht in
-     [`ADR-0117`](../adr/0117-wellen-namen-ueber-die-konfiguration.md), der Eintrag zeigt dorthin.
+     [`ADR-0117`](../../adr/0117-wellen-namen-ueber-die-konfiguration.md), der Eintrag zeigt dorthin.
   2. *`wave-98`:* **ja, aber erst in `slice-298`**, zusammen mit der Konfiguration (Auftraggeber, 2026-11-26): reiner Move, dann der
      Nachzug aller Verweise; keine Lücke für `planning-check`. Bis dahin heißt die Welle `welle-98`.
   3. *Sensor-Reichweite:* **die Konfiguration**; 38 Register-Zeilen und 38 Ergebnisnotizen sind danach ungewächtert — benannt in
-     [`ADR-0117`](../adr/0117-wellen-namen-ueber-die-konfiguration.md) (Senkung nach [`AGENTS.md`](../../../AGENTS.md) §3.6).
+     [`ADR-0117`](../../adr/0117-wellen-namen-ueber-die-konfiguration.md) (Senkung nach [`AGENTS.md`](../../../../AGENTS.md) §3.6).
      Größere Antwort: das Modul liest mehrere Präfixe — Produkt-Merkmal des Auftraggebers, nicht in dieser Welle.
   4. *Commit-Zerlegung:* **ein Commit** für Rename und Link-Nachzüge, die Spezifikation selbst im zweiten; **zulässig ohne
-     Ausnahme** — [`AGENTS.md`](../../../AGENTS.md) §3.3 schützt die bewegte Datei, sie bleibt `R100`; beide Commits in **einen** Push.
+     Ausnahme** — [`AGENTS.md`](../../../../AGENTS.md) §3.3 schützt die bewegte Datei, sie bleibt `R100`; beide Commits in **einen** Push.
   5. *Eingefrorene Link-Ziele:* Spezifikation → **Nachzug** der Link-Ziele (64 ADRs, 39 Dateien), dazu **ein**
-     `codepaths.ignore-refs`-Eintrag ([`ADR-0025`](../adr/0025-codepaths-ignore-refs.md)); alter Baum (7 Dateien; Nachtrag V1 des Verdikts: fünf `Accepted`-ADRs → **Ventil**, `slice-274` und das Verdikt zu welle-93 → Retarget)
-     (fünf datei-skopierte `links.ignore-refs`-Einträge, [`MR-069`](../../../harness/conventions.md#mr-069)).
+     `codepaths.ignore-refs`-Eintrag ([`ADR-0025`](../../adr/0025-codepaths-ignore-refs.md)); alter Baum (7 Dateien; Nachtrag V1 des Verdikts: fünf `Accepted`-ADRs → **Ventil**, `slice-274` und das Verdikt zu welle-93 → Retarget)
+     (fünf datei-skopierte `links.ignore-refs`-Einträge, [`MR-069`](../../../../harness/conventions.md#mr-069)).
   6. *Lastenheft Z. 4762:* **nachziehen** (Auftraggeber, 2026-11-26) — Version, eine Historie-Zeile
-     ([`MR-032`](../../../harness/conventions.md#mr-032)); Plan-Auftrag in [`slice-297`](done/slice-297-spezifikation-heisst-specification.md).
+     ([`MR-032`](../../../../harness/conventions.md#mr-032)); Plan-Auftrag in [`slice-297`](slice-297-spezifikation-heisst-specification.md).
   7. *Kommentarzeilen:* **nur was funktioniert**; die 94 Kommentarzeilen bleiben als benanntes Negativ
-     ([`AGENTS.md`](../../../AGENTS.md) §3.7, Grund im Verdikt); der Nachzug ist die größere Antwort (ein Commit, 36 Dateien).
+     ([`AGENTS.md`](../../../../AGENTS.md) §3.7, Grund im Verdikt); der Nachzug ist die größere Antwort (ein Commit, 36 Dateien).
   8. *`archive.zip`:* **alle drei Modi** (Welle folgt dem Präfix der Kennung; Slice und Review schreiben `-archive.zip`).
-  9. *Alter Baum fällt im Bump:* **Praxis bleibt**; die Abweichung vom Kanon trägt [`MR-021`](../../../harness/conventions.md#mr-021) (1)
+  9. *Alter Baum fällt im Bump:* **Praxis bleibt**; die Abweichung vom Kanon trägt [`MR-021`](../../../../harness/conventions.md#mr-021) (1)
      schon, der Bump-Eintrag zeigt dorthin und nennt den Vor-Bump-Commit.
   10. *Freshness-Audit der Adaptionen:* **nein**; die Obergrenze von 17 Treffern bleibt Messung.
   11. *Ort der Entscheidungsvorlage:* **`baseline-v700-neuerungen.md`** unter `docs/plan/planning/`, flach; kein Eintrag für die Klasse.
-  12. *`stub.go`, zwei Kommentarzeilen:* **im Bump nachziehen**, in [`slice-295`](done/slice-295-baseline-v700-bump.md).
+  12. *`stub.go`, zwei Kommentarzeilen:* **im Bump nachziehen**, in [`slice-295`](slice-295-baseline-v700-bump.md).
 - **Review-Vorgabe der Welle** (Lehre aus welle-96 und welle-97): je Slice **höchstens zwei Runden**,
   eingearbeitet werden nur HIGH und MEDIUM; LOW und INFO bleiben im Report. Jede Nachbesserung zitiert die
   Stelle, die sie trägt, statt sie nachzuerzählen
-  ([`AGENTS.md`](../../../AGENTS.md) §5 Regel 18).
+  ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 18).
 
 ## 6. Out-of-Scope für diese Welle
 
@@ -406,18 +406,18 @@ der Closure-Trigger unerreichbar wird.
   Umgebungs-Zusage, der `waves`-Block der Vorlagen-`.d-check.yml` über die zwei Globs hinaus. Die Sichtung klassifiziert
   und empfiehlt; ein Haken „übernommen“ gehört in einen Folge-Slice nach der Antwort.
 - **Eine Änderung am Produkt über §3 (d) hinaus** — Standardwerte, Grund-Codes, Spezifikation (außer dem Selbst-Link-
-  Nachzug und der Pin-Nennung), Handbuch (außer der einen Zeile) und der Wortlaut von [`DC-FA-CLI-013`](../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen).
+  Nachzug und der Pin-Nennung), Handbuch (außer der einen Zeile) und der Wortlaut von [`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen).
 - **Ein Durchgang durch die Adaptions-Liste** (Freshness-Audit) — Frage 10 in §5; ohne Antwort bleibt es bei der
   Obergrenze von 17 Treffern als Messung.
 - **Ein CR an den Kurs.** Findet die Sichtung einen Widerspruch im Regelwerk selbst, ist ein ausgehender
-  Change Request ([`MR-035`](../../../harness/conventions.md#mr-035)) ein eigener Vorgang.
+  Change Request ([`MR-035`](../../../../harness/conventions.md#mr-035)) ein eigener Vorgang.
 - **Die Tool-Pins** (Go, golangci-lint, semgrep, a-check) und alle Dependabot-Hebungen — eigene Vorgänge mit
-  eigener Messung, wie in [`slice-277`](done/wellenlos/slice-277-baseline-v6181-bump.md).
+  eigener Messung, wie in [`slice-277`](wellenlos/slice-277-baseline-v6181-bump.md).
 - **Nacharbeit am eingefrorenen Bestand über die Link-Ziele hinaus** — `done/`, `docs/reviews/`, `CHANGELOG.md`,
   `conventions/done/` und der Kern der `Accepted`-ADRs nennen den alten Pin und den alten Dateinamen als
   Vergangenheits-Aussage und bleiben byte-stabil; Ausnahmen entscheidet allein die Antwort auf Frage 5 in §5.
 - **Release, Tag, Release-Prep** (CHANGELOG, READMEs, Handbuch-Kopf, Digest-Pins) — eigener Vorgang nach der
-  Welle ([`AGENTS.md`](../../../AGENTS.md) §5 Zeile 17); der CHANGELOG-Hinweis zu (d3) gehört dorthin.
+  Welle ([`AGENTS.md`](../../../../AGENTS.md) §5 Zeile 17); der CHANGELOG-Hinweis zu (d3) gehört dorthin.
 
 ## 7. Closure-Notiz
 
@@ -426,5 +426,5 @@ Regeln dieser Sektion: Baseline-Regelwerk `grundlagen-traceability.md`
 beiden Zeiger unten sind so zu schreiben, wie sie vom Ruheort `done/` auflösen,
 nicht vom Schreibort.
 
-Ergebnis: `wave-98-results.md` (Geschwister im Ruheort `done/`, entsteht bei der Closure)
-Zähler: [Beobachtungs-Register](observations/README.md)
+Ergebnis: [`wave-98-results.md`](wave-98-results.md)
+Zähler: [Beobachtungs-Register](../observations/README.md)

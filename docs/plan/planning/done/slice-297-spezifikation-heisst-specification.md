@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-98-baseline-v700`](../wave-98-baseline-v700.md).
+**Welle:** [`wave-98-baseline-v700`](wave-98-baseline-v700.md).
 
 **Bezug:** [`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
 (der Vertrag bleibt im Wortlaut; die Kopfzeile von `--manual` trägt den Pfad),
@@ -21,7 +21,7 @@ durch), [`ADR-0025`](../../adr/0025-codepaths-ignore-refs.md) (das Tombstone-Reg
 [`MR-070`](../../../../harness/conventions.md#mr-070) (Frozen-Klassen vor mechanischer Ersetzung),
 [`MR-032`](../../../../harness/conventions.md#mr-032) (Lastenheft-Historie, Zeile 4762),
 [`AGENTS.md`](../../../../AGENTS.md) §3.3 (Move und Inhalt in zwei Commits). Anlass: Entscheid 1 der
-[Welle](../wave-98-baseline-v700.md) (Namensregel, „ab jetzt, Bestand bleibt“).
+[Welle](wave-98-baseline-v700.md) (Namensregel, „ab jetzt, Bestand bleibt“).
 
 **Berührte Spec-Stellen:** die Datei `spec/spezifikation.md` selbst (ihr Name und ihre 161 Selbst-Verweise) ·
 [`DC-FA-CLI-013.a`](../../../../spec/specification.md#dc-fa-cli-013a--handbuch-und-spezifikation-ausgeben---manual)
@@ -117,7 +117,7 @@ Datei bzw. Zeile**, die die Zeichenkette `spezifikation.md` trägt (`git grep`),
 Datei ([`MR-070`](../../../../harness/conventions.md#mr-070): eingefroren ist, was ein Beleg, eine `Accepted`-ADR, ein
 Lauf-Bericht ist — nicht, was in `done/` liegt), nicht nach dem Verzeichnis. Stand `590dde3d`; der Implementer
 **wiederholt** die Zählung vor der ersten Änderung. Die Zahlen stammen aus dem Probelauf in einem Wegwerf-Klon
-([wave-98 §1](../wave-98-baseline-v700.md)), dort auch ihre Messung am Gate.
+([wave-98 §1](wave-98-baseline-v700.md)), dort auch ihre Messung am Gate.
 
 | Datei / Komponente | Änderungs-Art | Begründung und Zahl |
 |---|---|---|
@@ -216,7 +216,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 
 **Start** (`next` → `in-progress`): [`slice-295`](../done/slice-295-baseline-v700-bump.md) liegt in `done/`;
 `in-progress/` trägt keinen Slice (nur die Roadmap); das **Architect-Verdikt** zu den zwölf Fragen in
-[wave-98 §5](../wave-98-baseline-v700.md) (für diesen Slice tragend: 4, 5, 6, 7) liegt vor: [Verdikt](../../../reviews/2026-11-26-welle-98-architect-verdikt.md);
+[wave-98 §5](wave-98-baseline-v700.md) (für diesen Slice tragend: 4, 5, 6, 7) liegt vor: [Verdikt](../../../reviews/2026-11-26-welle-98-architect-verdikt.md);
 Priorisierung gesetzt, `Verantwortlich:` beim Übergang `open` → `next` gesetzt.
 
 **Rückführungen — vorab benennen, nicht erst im Nachhinein begründen:**
@@ -239,7 +239,7 @@ Closure-Notiz mit Lerneintrag geschrieben. **Review-Vorgabe der Welle:** höchst
 werden nur HIGH und MEDIUM; jede Nachbesserung zitiert die Stelle, die sie trägt
 ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 18). Was die **Welle** einlöst — das Produkt ändert sich an genau den
 benannten Stellen, die Abweichungsklassen von `--manual`, die Gegenmessung am Endstand — steht in
-[ihrem Closure-Trigger](../wave-98-baseline-v700.md) und nicht in dieser DoD
+[ihrem Closure-Trigger](wave-98-baseline-v700.md) und nicht in dieser DoD
 ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 10).
 
 ## 6. Risiken und offene Punkte
@@ -379,7 +379,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 - **Welle-Closure, nicht dieser Slice:** `make blackbox-probe REF=738d2bca`, der Vergleich von `--manual` je Begriff mit den **fünf**
   Klassen und `make fullbuild` sind hier **nicht** gefahren; die Verifikation zeigte nur, dass Kopfzeile und Zeile 920 den neuen
   Pfad tragen (`docker run … d-check:latest --manual manual`). Sie gehören dem Closure-Trigger von
-  [`wave-98`](../wave-98-baseline-v700.md).
+  [`wave-98`](wave-98-baseline-v700.md).
 - **Folge-Slices:** keine neuen. [`slice-296`](slice-296-baseline-v700-neuerungen-sichtung.md) (Frage B, das
   Konsumenten-Beispiel) und [`slice-298`](slice-298-neue-namen-wave-archive-anker.md) (der Umzug von `welle-98`, der die
   Verweise dieses Slice mitzieht) bestehen schon in `open/`. Für die Kommentarzeilen mit altem Namen ist **kein** Slice

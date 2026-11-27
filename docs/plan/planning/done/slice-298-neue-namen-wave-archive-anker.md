@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-98-baseline-v700`](../wave-98-baseline-v700.md).
+**Welle:** [`wave-98-baseline-v700`](wave-98-baseline-v700.md).
 
 **Bezug:** [`DC-FA-PLAN-001`](../../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in)
 (die Wellen-Invariante liest ein literales Präfix; die Defaults bleiben),
@@ -20,7 +20,7 @@ Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 [`MR-053`](../../../../harness/conventions.md#mr-053) und
 [`MR-054`](../../../../harness/conventions.md#mr-054) (Vorprüfungen in den Slice-Plänen),
 [`slice-297`](../done/slice-297-spezifikation-heisst-specification.md) (die andere Hälfte der Namensregel).
-Anlass: Entscheid 1 der [Welle](../wave-98-baseline-v700.md) — Baseline-Regelwerk `grundlagen-harness-dateien.md`
+Anlass: Entscheid 1 der [Welle](wave-98-baseline-v700.md) — Baseline-Regelwerk `grundlagen-harness-dateien.md`
 §Verzeichniskonvention, Absatz *Dateinamen sind englisch*, seit `v7.0.0`.
 
 **Berührte Spec-Stellen:** — (die Defaults von `planning.waves` in der Spezifikation und im Lastenheft bleiben; der Slice
@@ -51,7 +51,7 @@ Herkunfts-Anker `seit wave-<NN>` — das Werkzeug `tools/archive-wave`, die Sens
 - **Kein Bestand wird umbenannt** (Entscheid 1, „Bestand bleibt“): 344 Pfade mit `welle-<NN>`, 188 `archiv.zip`, 24
   `seit welle-<NN>`, 38 Register-Zeilen — jede Umbenennung wäre ein Beleg-Eingriff und ein eigener Beschluss.
 - **Kein neues Produkt-Merkmal.** Das Modul `planning` liest **ein** Präfix; es mehrere lesen zu lassen ist die größere
-  Antwort von [wave-98 §5](../wave-98-baseline-v700.md) Frage 3 (Lastenheft, Spezifikation, ADR, Handbuch, Release) und
+  Antwort von [wave-98 §5](wave-98-baseline-v700.md) Frage 3 (Lastenheft, Spezifikation, ADR, Handbuch, Release) und
   gehört dem Auftraggeber. Dieser Slice stellt **die Konfiguration** um und benennt den Preis.
 - **Keine Änderung der Defaults** des Werkzeugs (`welle-*.md`, `welle-*-results.md`): Konsumenten verlassen sich auf sie;
   ob sie auf `wave-*` wechseln, ist eine Zeile der Sichtung
@@ -85,7 +85,7 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 - [x] **Sensoren:** `planning.waves.glob` und `results-glob` stehen auf `wave-*`, die `matrix`-Klasse `wave` mit ihren drei
       Verboten steht **neben** `welle`, beide `exempt-paths` und das Closure-Profil tragen die neue Form; an der Umstellung
       steht die **Grenze** im Kommentar (der Bestand ist ungewächtert), und die Probe aus
-      [wave-98 §3 (g)](../wave-98-baseline-v700.md) läuft in einer Wegwerf-Kopie grün — `wave-drift` ohne Zeiger,
+      [wave-98 §3 (g)](wave-98-baseline-v700.md) läuft in einer Wegwerf-Kopie grün — `wave-drift` ohne Zeiger,
       Exit 0 mit Zeiger. `make doc-check` und `make planning-check` melden 0 Befunde.
 - [x] **Commands, Briefing, Eintrag:** `plan-welle.md`, `close-welle.md`, `implement-slice.md` und `tools/archive-wave/README.md`
       nennen für Neues `wave-<NN>`, `wave-<NN>-results.md`, `archive.zip`, `seit wave-<NN>` (und für den Bestand weiter die
@@ -111,7 +111,7 @@ Aussagen-Berührung steht hier gar nicht.
 
 **Die Zählung nennt ihre Form** ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 14): gezählt wird die **Zeile**, die ein
 **Muster** der alten Form trägt (`welle-<…>`, `welle-*`, `archiv.zip`, `seit welle-<…>`), nicht eine Instanz
-(`welle-97`); der Bestand der Instanzen steht in [wave-98 §1](../wave-98-baseline-v700.md). Stand `590dde3d`; der
+(`welle-97`); der Bestand der Instanzen steht in [wave-98 §1](wave-98-baseline-v700.md). Stand `590dde3d`; der
 Implementer **wiederholt** die Zählung vor der ersten Änderung.
 
 | Datei / Komponente | Änderungs-Art | Begründung und Zahl |
@@ -204,7 +204,7 @@ die Rückführung `in-progress` → `open` aus §4.
 2. **Commit 1: das Werkzeug** samt Tests (`make archive-wave-test`), unabhängig von der Konfiguration — es liest beide Formen,
    solange nichts umgestellt ist.
 3. **Commit 2: der Name der Welle, die Konfiguration und die Sensoren** — **erst jetzt**, weil die Umstellung von `planning.waves` die
-   `welle-`-Wächter des Bestands abschaltet (Probelauf Punkt 5 in [wave-98 §1](../wave-98-baseline-v700.md)). Verdikt Frage 2: `welle-98`
+   `welle-`-Wächter des Bestands abschaltet (Probelauf Punkt 5 in [wave-98 §1](wave-98-baseline-v700.md)). Verdikt Frage 2: `welle-98`
    heißt ab hier `wave-98`; **keine Lücke**, weil Move, Roadmap-Zeiger und Konfiguration im selben Arbeitsbaum stehen und der Hook ihn prüft.
    Zuerst der **reine** `git mv` der Welle-Datei (R100, [`AGENTS.md`](../../../../AGENTS.md) §3.3), dann der Nachzug **aller** Verweise
    auf den alten Namen (`git grep -c 'welle-98' -- . ':!.harness/baseline'` neu zählen: Roadmap-Zeiger, `**Welle:**`-Felder, Closure-Notizen und
@@ -214,7 +214,7 @@ die Rückführung `in-progress` → `open` aus §4.
 5. Review (höchstens zwei Runden), Verifikation, Closure. `git commit -F <datei> -- <Pfade>`, vorher `git diff --cached --stat`.
 
 **Gates:** `make archive-wave-test`, `make doc-check`, `make planning-check`, `make verify-closure-notes` (das Closure-Profil),
-`make gates`; die **Probe** aus [wave-98 §3 (g)](../wave-98-baseline-v700.md) in einer Wegwerf-Kopie (nicht im Repo).
+`make gates`; die **Probe** aus [wave-98 §3 (g)](wave-98-baseline-v700.md) in einer Wegwerf-Kopie (nicht im Repo).
 
 ## 4. Trigger
 
@@ -223,7 +223,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 
 **Start** (`next` → `in-progress`): [`slice-295`](../done/slice-295-baseline-v700-bump.md) und
 [`slice-297`](../done/slice-297-spezifikation-heisst-specification.md) liegen in `done/`; `in-progress/` trägt keinen Slice
-(nur die Roadmap); das **Architect-Verdikt** zu den zwölf Fragen in [wave-98 §5](../wave-98-baseline-v700.md) (für diesen
+(nur die Roadmap); das **Architect-Verdikt** zu den zwölf Fragen in [wave-98 §5](wave-98-baseline-v700.md) (für diesen
 Slice tragend: 1, 2, 3, 8) liegt vor: [Verdikt](../../../reviews/2026-11-26-welle-98-architect-verdikt.md); Priorisierung gesetzt, `Verantwortlich:` beim Übergang
 `open` → `next` gesetzt.
 
@@ -247,7 +247,7 @@ DoD vollständig (§2) und `make gates` grün; Review- und Verifikations-Report 
 Closure-Notiz mit Lerneintrag geschrieben. **Review-Vorgabe der Welle:** höchstens zwei Runden, eingearbeitet
 werden nur HIGH und MEDIUM; jede Nachbesserung zitiert die Stelle, die sie trägt
 ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 18). Was die **Welle** einlöst — die Probe der neuen Namen am Endstand und
-der unveränderte Bestand — steht in [ihrem Closure-Trigger](../wave-98-baseline-v700.md) (g) und nicht in dieser DoD
+der unveränderte Bestand — steht in [ihrem Closure-Trigger](wave-98-baseline-v700.md) (g) und nicht in dieser DoD
 ([`AGENTS.md`](../../../../AGENTS.md) §5 Regel 10).
 
 ## 6. Risiken und offene Punkte
@@ -271,7 +271,7 @@ dasteht.
   — **Ausgang:** *eingetreten.* Nicht jeder neue Test war unter der Rücknahme rot (9 von 14, §7), und
   `TestRun_PlanOhneEigeneSlices_Wave` nannte eine Rot-Bedingung, die er nicht fuhr (Review F-3; Kommentar behoben in
   `256a84b3`). Dazu ein bestehender Test, der mit abgeschalteter Regel grün bleibt (F-9, nicht behoben). Evidenz-Datei
-  `evidence/slice-298.md`, damit 3×. Folge-Kennung: die Closure von [`wave-98`](../wave-98-baseline-v700.md), deren
+  `evidence/slice-298.md`, damit 3×. Folge-Kennung: die Closure von [`wave-98`](wave-98-baseline-v700.md), deren
   Lese-Schritt dem Eintrag seinen Ausgang gibt; ein Folge-Slice ist nicht geschnitten.
 - **Das Werkzeug ändert den Bestands-Lauf** — `make archive-wave WELLE=welle-97` liefert danach etwas anderes. — **Ausgang:**
   *entfallen*, wenn der Dry-Run vorher und nachher mit `diff` **byte-gleich** ist (stdout, stderr, Exit); sonst *eingetreten*,
@@ -284,7 +284,7 @@ dasteht.
   im Probelauf) — das ist die **gewollte** Folge der kleinsten Antwort, keine Panne. — **Ausgang:** *weiter offen* → Register
   (neue Beobachtung mit Beleg `evidence/slice-298.md`: „eine Umstellung des Präfixes schaltet die Wächter der anderen
   Schreibweise ab“); die Senkung selbst und ihre Wiedervorlage „das Modul liest mehrere Präfixe“ trägt
-  [`ADR-0117`](../../adr/0117-wellen-namen-ueber-die-konfiguration.md) ([wave-98 §5](../wave-98-baseline-v700.md) Frage 3, größere Antwort).
+  [`ADR-0117`](../../adr/0117-wellen-namen-ueber-die-konfiguration.md) ([wave-98 §5](wave-98-baseline-v700.md) Frage 3, größere Antwort).
   — **Ausgang:** *weiter offen.* Register:
   [`BEO-ALL/praefix-umstellung-schaltet-waechter-der-anderen-schreibweise-ab`](../observations/BEO-ALL/praefix-umstellung-schaltet-waechter-der-anderen-schreibweise-ab/observation.md),
   neu angelegt, 1×; die Senkung steht in der angenommenen
@@ -364,7 +364,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   [`DC-FA-PLAN-001`](../../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in) —
   `planning.waves` kennt **ein** Kennungs-Präfix; ein Repo, in dem zwei Schreibweisen nebeneinander stehen, kann nur eine
   bewachen. Nicht in die Spezifikation geschrieben; Träger sind der Re-Evaluierungs-Trigger der
-  [`ADR-0117`](../../adr/0117-wellen-namen-ueber-die-konfiguration.md), [wave-98 §5](../wave-98-baseline-v700.md) Frage 3
+  [`ADR-0117`](../../adr/0117-wellen-namen-ueber-die-konfiguration.md), [wave-98 §5](wave-98-baseline-v700.md) Frage 3
   (Entscheidung des Auftraggebers) und der neue Registereintrag. **Lernsignal 1, mit Ursache:** Die DoD verlangte „jeder neue
   Test läuft ohne die Änderung rot“ und war damit für Gegenproben und Regressionswächter unerfüllbar, **weil** die Klausel
   eine Mutation für alle Tests setzt statt je Test die Änderung zu verlangen, die ihn färbt. **Lernsignal 2, mit Ursache:**
@@ -386,7 +386,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 - **Push-Pflicht:** Alle Commits dieses Slice ab `73f52639` bis zum Move nach `done/` gehören in **einen** Push, zusammen mit
   den ungepushten davor (`git log --oneline origin/main..HEAD`); `9d295355` und `21d6f711` sind einzeln rot und dürfen nicht
   Spitze eines Push werden. Nach dem Push die CI an der **Spitze** lesen.
-- **Aufgaben für die Closure von [`wave-98`](../wave-98-baseline-v700.md):** (1) **Lese-Schritt**
+- **Aufgaben für die Closure von [`wave-98`](wave-98-baseline-v700.md):** (1) **Lese-Schritt**
   `testfall-faehrt-seine-regel-nicht` (3×): Ausgang zuweisen (`verkörpert`, `geplant` oder `gestrichen`); der Eintrag darf
   die Welle-Closure nicht als `offen` überstehen. (2) Die Messungen ihres Closure-Triggers, darunter (g) am Endstand,
   `make fullbuild` und `make blackbox-probe` — hier **nicht** gefahren. (3) Push und CI. (4) Ihre eigenen Artefakte tragen

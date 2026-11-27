@@ -1,7 +1,7 @@
 # Verifikation — Closure-Trigger von wave-98 am Endstand
 
 - **Rolle:** Verifier (Modul 11), Closure-Schritt 1 (repo-weiter Beleg)
-- **Gegenstand:** [wave-98](../plan/planning/wave-98-baseline-v700.md) §3, Kriterien (a) bis (g) samt Plan-Änderung zu
+- **Gegenstand:** [wave-98](../plan/planning/done/wave-98-baseline-v700.md) §3, Kriterien (a) bis (g) samt Plan-Änderung zu
   (b) und (f); (e) nur auf die Deckung durch das
   [Architect-Verdikt](2026-11-27-wave-98-trigger-audit.md); nebenbei Schritt 19 aus `300164b0`
 - **Stand:** HEAD `9426498b`, Arbeitsbaum vor diesem Report sauber. Vor-Bump `738d2bca` (so benennt ihn MR-081; der

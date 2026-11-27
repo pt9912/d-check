@@ -49,7 +49,7 @@
   dort festgestellt. Die Sichtung kam danach
   ([`slice-296`](../../docs/plan/planning/done/slice-296-baseline-v700-neuerungen-sichtung.md));
   ihr Liefergegenstand nennt den alten Pin, stand nicht in der Menge, und ein
-  Closure-Trigger von [`wave-98`](../../docs/plan/planning/wave-98-baseline-v700.md)
+  Closure-Trigger von [`wave-98`](../../docs/plan/planning/done/wave-98-baseline-v700.md)
   §3 musste um diese Datei erweitert werden
   ([`BEO-ALL/closure-trigger-misst-was-ein-spaeterer-slice-veraendert`](../../docs/plan/planning/observations/BEO-ALL/closure-trigger-misst-was-ein-spaeterer-slice-veraendert/observation.md)).
   Nur das Löschen zu verschieben genügt nicht: Eine am Bump gezählte Menge kennt
