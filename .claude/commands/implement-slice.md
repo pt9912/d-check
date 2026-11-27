@@ -165,13 +165,15 @@ ist eine Lifecycle-Rücksprungkante (11).
     *Eingabe* des Verifiers — **nicht** das finale DoD-Urteil (Modul 11: „Behauptung ohne
     Bestätigung ist die häufigste Verifier-Lücke"; eine DoD-Verletzung ist eine Verifier-only-Klasse,
     unsichtbar für Review und Tests). Ausgeführte Sensors + Restrisiken berichten.
-19. **Zu jedem neuen oder geänderten Wächter die rot färbende Mutation benennen**
-    (`AGENTS.md` §3.6). Ein grüner Gate-Lauf belegt nur, dass nichts *bricht* — nicht, dass
-    der Wächter greift. Pro Zusage also: *welche Änderung am geprüften Code müsste diesen
-    Test rot machen, und wurde sie einmal gesehen?* Wo die Antwort dauerhaft interessant
-    ist, gehört sie in den Mutations-Sensor (falls vorhanden); wo sie einmalig ist, in
-    den Bericht. **Keine Antwort ist ein Befund**, kein Formfehler — die Klasse „Zusage greift
-    weiter als Abdeckung" ist in der Praxis teuer erkauft.
+19. **Zu jedem neuen oder geänderten Wächter und Testfall die rot färbende Mutation fahren —
+    benennen genügt nicht.** Je Zusage und je Bedingung darin die Regel im Code zurücknehmen (bei
+    einer Gegenprobe: ausweiten), den Test laufen lassen, die Meldung lesen, zurücksetzen. Rot
+    muss er aus der benannten Ursache werden, nicht an irgendeinem Fehler. Bleibt er grün,
+    erreicht seine Eingabe die Regel nicht oder seine Zusicherung prüft sie nicht: eines von
+    beiden ändern, oder den Fall als Regressionswächter ausweisen, der die Regel nicht belegt. Ein
+    Rot-Satz im Testkommentar steht nur, wenn er so gesehen wurde. Die gefahrenen Mutationen
+    stehen im Bericht; **keine Antwort ist ein Befund**. (seit wave-98; permanent — welche
+    Bedingung ein Fall belegen soll, ist ein Urteil)
 20. **Jeden in diesem Lauf neu geschriebenen oder geänderten Kommentar gegen `AGENTS.md` §3.7
     prüfen** (Code, Konfiguration, Skripte). Die Probe: beschreibt der Satz den **Ist-Zustand**
     (indikativ, auflösbar), oder trägt er eine Slice-Nummer als Begründung, ein „(… , entschieden)"
