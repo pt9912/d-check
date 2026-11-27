@@ -1,0 +1,2 @@
+**Vorgang:** wave-98
+**Fund:** Closure-Trigger (g), zweite Hälfte, verlangte, dass `git diff --stat -M` über `done/` außer den Nachzügen keine Datei nennt; das Kommando nennt die vier Slice-Dateien der Welle als neue Dateien, die der erste Trigger-Punkt in `done/` verlangt. Dazu schreibt die Closure selbst nach `done/`, der Trigger nannte keinen Messstand. Nach dem Wortlaut unerfüllbar; mit Freigabe des Auftraggebers um die vier Dateien und den Messstand ergänzt. Gefunden beim Messen zur Closure (Planner) und von der Closure-Verifikation (V-1, V-3).
