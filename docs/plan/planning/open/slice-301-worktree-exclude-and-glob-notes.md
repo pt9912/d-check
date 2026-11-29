@@ -1,0 +1,180 @@
+# Slice slice-301: Arbeitsbäume ausnehmen, Handbuch-Satz zu den Wellen-Globs, Beispiel-Pfade auf `specification.md`
+
+**Lifecycle:** Der Zustand dieses Slice ist das Verzeichnis, in dem diese
+Datei liegt — eines von `open/`, `next/`, `in-progress/`, `done/`. Er
+wechselt nur durch `git mv`, siehe
+Baseline-Regelwerk `modul-05-planning-harness.md` §Lifecycle als State Machine.
+Übernimmt ein anderer Slice den Gegenstand oder entfällt er, geht diese Datei
+aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
+Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
+(§Ein Slice, dessen Gegenstand ein anderer übernimmt).
+
+**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+
+**Bezug:** [`DC-FA-PLAN-001`](../../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in),
+[`DC-FA-CLI-005`](../../../../spec/lastenheft.md#dc-fa-cli-005--konfigurations-gerüst-ausgeben),
+[`DC-FA-CLI-006`](../../../../spec/lastenheft.md#dc-fa-cli-006--konfigurations-vorschlag-aus-autoritäts-dokumenten),
+[`MR-025`](../../../../harness/conventions.md#mr-025), [ADR-0117](../../adr/0117-wellen-namen-ueber-die-konfiguration.md),
+[ADR-0029](../../adr/0029-arch-check-via-a-check.md).
+
+**Berührte Spec-Stellen:** `spec/specification.md` §1, Konfigurations-Vorschlag (die zwei Beispiel-Zeilen).
+
+**Verantwortlich:** —
+
+**Autor:** pt9912. **Datum:** 2026-11-29.
+
+---
+
+## 1. Ziel und Abgrenzung
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Ziel-Form: Slice — Schnitt nach Lieferwert, nicht nach Schichten; jeder Slice
+ist einzeln lieferbar. **§1 nennt Ziel und Abgrenzung** (Out-of-Scope-Disziplin
+des Lastenhefts, auf den Slice-Plan angewandt); die vier Klassen des
+Ausschlusses stehen in **eben diesem Abschnitt** des Baseline-Regelwerks,
+zusammen mit der Begründungs-Pflicht je Punkt.
+
+**Ziel:** Ein Arbeitsbaum unter `.claude/worktrees/` macht `make gates` nicht rot, das Handbuch sagt, was bei
+`wave-<NN>` zu setzen ist, und die Beispiel-Pfade nennen `spec/specification.md`.
+
+Grundlage: [Entscheidungsvorlage](../baseline-v700-neuerungen.md), Zeilen 5b, B1, B2 („ja“, 2026-11-27; B1 und B2 in
+der kleinsten Fassung).
+
+**Ausdrücklich NICHT in diesem Slice:**
+
+- Die Default-Globs bleiben, es kommen keine weiteren Präfixe — größere Fassungen von B1.
+- `--suggest-config` erkennt den vorhandenen Dateinamen nicht selbst — größere Fassung von B2.
+- Code-Kommentare mit dem alten Spezifikations-Namen bleiben — B2 meint die acht Beispiel-Zeilen.
+- Kein Absatz zu parallelen Läufen (Zeile 5a: nichts tun).
+
+## 2. Definition of Done
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Ziel-Form: Slice — **≤ 3 Liefer-Punkte**; mehr heißt: der Slice ist zu groß und
+gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
+Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
+
+- [ ] **5b:** `.d-check.yml` (`scan.ignore` und `citations.scope.ignore`), `.a-check.yml` (`exclude`) und `.gitignore`
+      nehmen die Arbeitsbäume aus. Beleg: Wegwerf-Klon mit echtem `git worktree` unter `.claude/worktrees/w1` —
+      vorher rot, nachher `make gates` Exit 0.
+- [ ] **B1:** Das Handbuch sagt, dass bei `wave-<NN>` **beide** Globs (`planning.waves.glob` und `results-glob`) zu
+      setzen sind und dass die Kennung Ziffern braucht (rund 8 Zeilen, kein Verhalten ändert sich).
+- [ ] **B2:** Alle acht Zeilen in vier Dateien nennen `spec/specification.md`, oder keine
+      ([`MR-025`](../../../../harness/conventions.md#mr-025)). Beleg: `git grep -c 'spec/spezifikation\.md'` über die
+      vier Dateien aus §3 ist leer; `make test` grün.
+- [ ] `make gates` grün.
+- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+      (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
+      Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
+- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+
+## 3. Plan (vor Code)
+
+Regeln dieser Sektion: Baseline-Regelwerk `grundlagen-bootstrap.md`
+§Was ist eine Sub-Area? — diese Liste liefert die **Pfad-Kandidaten** für §8,
+nicht die Antwort: Pfad-Berührung ist nicht hinreichend, und eine
+Aussagen-Berührung steht hier gar nicht.
+
+| Datei / Komponente | Änderungs-Art | Begründung |
+|---|---|---|
+| `.d-check.yml`, `.a-check.yml`, `.gitignore` | update | 5b, vier Zeilen |
+| `docs/user/benutzerhandbuch.md` | update | B1; B2 (zwei Zeilen) |
+| `spec/specification.md` | update | B2 (zwei Zeilen) und Historie-Zeile (ohne den alten Pfad im Wortlaut) |
+| `internal/adapter/driving/cli/config_template.go` | update | B2: `--print-config` |
+| `internal/hexagon/core/app/suggest.go` | update | B2: `--suggest-config` |
+
+## 4. Trigger
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Trigger je Lifecycle-Übergang und WIP-Limit.
+
+**Start** (`next` → `in-progress`): `slice-300` liegt in `done/`. Das Architect-Verdikt sagt, ob die Ausschlüsse eine
+ADR brauchen ([`AGENTS.md`](../../../../AGENTS.md) §3.6).
+
+**Rückführungen:**
+
+- `in-progress` → `next`: Der Wegwerf-Klon braucht Ausschlüsse an weiteren Gates, die mehr als eine Zeile je Gate sind.
+- `in-progress` → `open`: Das Verdikt steht aus.
+
+## 5. Closure-Trigger
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Closure- und Lerneintrag-Regeln — zwei beobachtbare Kriterien **und** ein
+Lerneintrag; ohne ihn ist der Slice nur abgelegt.
+
+DoD vollständig (§2); Review- und Verifikations-Report liegen unter `docs/reviews/`; Closure-Notiz mit Lerneintrag.
+**Vorgabe der Welle:** höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM.
+
+## 6. Risiken und offene Punkte
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Offene Risiken werden bei Closure aufgelöst — **jedes** Risiko bekommt genau
+**einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
+dasteht.
+
+- Gemessen wurde bisher nur `make gates` und das Closure-Profil; ein anderes Target liest den Arbeitsbaum als zweite
+  Kopie. — **Ausgang:** *weiter offen* → Register, falls es auftritt; sonst *entfallen* mit der Liste der gefahrenen
+  Targets.
+- Ein Konsument mit dem alten Namen `spec/spezifikation.md` bekommt mit dem neuen Vorschlag keinen Befund (in der
+  Vorlage benannt, nicht eigens gemessen). — **Ausgang:** *weiter offen*, Nennung für die Release-Prep.
+- Der Ausschluss senkt ein Gate ohne Träger. — **Ausgang:** *entfallen*, wenn das Verdikt befolgt ist; sonst
+  *eingetreten*.
+
+## 7. Closure-Notiz
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
+§Das Beobachtungs-Register (vorhandene `BEO-<KUERZEL>/<slug>` **zitieren** statt neu
+formulieren — sonst zählt das Register zwei Namen getrennt) ·
+`grundlagen-traceability.md` §Herkunfts-Anker für Steering-Loop-Regeln (das
+Feld `liegt in` steht **nur**, wenn mit diesem Slice wirklich etwas verkörpert
+wurde; Feld und Zielort auf **einer** Zeile, Sektionsangabe innerhalb der
+Backticks). Ging der Gegenstand an einen anderen Slice oder entfiel er, trägt
+diese Sektion die Zeile `Gegenstand:` mit Kennung oder Grund und jedes Risiko
+aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
+(`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
+übernimmt).
+
+*(Wird bei der Closure gefüllt.)*
+
+## 8. Sub-Area-Prüfungen und Modus-Begründung
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Ziel-Form: Sub-Area-Modus-Begründung — dort die **zwei vorgelagerten
+Schritte** (sie stehen in jedem Slice-Plan, unabhängig von Modus und
+Slice-Typ) und die **vier Pflichtkriterien** (Konventionen-Dichte ·
+Phase-Reife · Evidenz-/Diskrepanz-Risiko · Reconciliation-Aufwand), vier und
+nicht mehr.
+
+**Der Abschnitt selbst entfällt nie.** Die zwei vorgelagerten Prüfungen laufen
+in **jedem** Slice-Plan — sie hängen weder am Modus noch am Slice-Typ. Bedingt
+ist allein der Modus-Begründungsblock am Ende; deshalb nennt der Titel beide
+Hälften.
+
+<!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:416-417 -->
+
+> **Sub-Area-Wahl prüfen.** Jede Sub-Area, die der Slice als berührt führt,
+> muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
+
+**Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist nur der Default `*` (Gate-Konfiguration, `docs/user/`, `spec/`,
+`internal/`).
+
+<!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
+
+> **Offene Beobachtungen sichten.** Das
+
+**Vorgelagert — offene Beobachtungen sichten:** Register durchgegangen (Stand 2026-11-29). Treffer:
+[`BEO-ALL/praefix-umstellung-schaltet-waechter-der-anderen-schreibweise-ab`](../observations/BEO-ALL/praefix-umstellung-schaltet-waechter-der-anderen-schreibweise-ab/observation.md)
+(offen, 1×; B1 beschreibt die Lage, behebt sie nicht),
+[`BEO-ALL/suggest-vorlage-nennt-alten-baseline-stand`](../observations/BEO-ALL/suggest-vorlage-nennt-alten-baseline-stand/observation.md)
+(offen, 1×; dieselbe Vorlage, **nicht** Gegenstand),
+[`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)
+(verkörpert, 22×).
+
+**Vorgelagert — Nachtlauf-Stand lesen** ([`MR-053`](../../../../harness/conventions.md#mr-053)):
+`make nightly-state` am 2026-11-29: `upstream-drift` grün (Lauf 2026-11-28T08:36:46Z), `image-scan` grün (Lauf
+2026-11-28T11:51:06Z). Beim Beanspruchen neu lesen.
+
+**Modus-Begründungsblock:** alle berührten Sub-Areas GF.

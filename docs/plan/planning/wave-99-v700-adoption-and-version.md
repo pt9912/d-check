@@ -1,0 +1,154 @@
+# Welle wave-99: Übernahmen aus der `v7.0.0`-Sichtung und `--version`
+
+**Lifecycle:** Diese Datei entsteht bei der **Eröffnung** der Welle und liegt
+flach unter `docs/plan/planning/`; bei Closure wandert sie per `git mv` nach
+`done/` (neben ihre `wave-<Kennung>-results.md`). Der Zustand ist die
+Verzeichnis-Position — kein Status-Feld. **Geplante Wellen bekommen noch keine
+Datei:** Sie stehen in der Roadmap unter *Nächste Wellen* und nirgends sonst —
+zwei Positionen, nicht drei.
+
+**Zielmeilenstein:** kein Meilenstein-Bezug.
+
+**Verantwortlich:** pt9912. **Datum:** 2026-11-29.
+
+---
+
+## 1. Welle-Ziel
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
+§Wann Arbeit eine Welle braucht.
+
+Nach dieser Welle ist umgesetzt, was der Auftraggeber aus der
+[Entscheidungsvorlage](baseline-v700-neuerungen.md) angenommen hat. Dazu gibt `d-check --version` die Version aus,
+und [`AGENTS.md`](../../../AGENTS.md) §3.3 ist ausgelagert. Prüfbar ist das so: *Given ein frischer Klon am Endstand
+mit einem Arbeitsbaum unter `.claude/worktrees/`, when `make gates` läuft, then läuft zuerst der
+Tool-/Versions-Check und der Lauf endet mit Exit 0.*
+
+**Freigegebener Schnitt** (Auftraggeber, 2026-11-29, „ja“ auf diese Tabelle samt Empfehlungen), in dieser Reihenfolge:
+
+| Nr | Gegenstand (Zeilen der Vorlage) | Slice |
+|---|---|---|
+| 1 | Pins: Digests für das BuildKit-Frontend und das `make tidy`-Image (A1), `harness/image-hash.txt` (A5), Go-Digest in `tools/archive-wave` samt `pinsync`-Pin (A8) | `299` <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| 2 | `--version`: „kleinste Fassung: eine Zeile `d-check 0.93.0` (der vorhandene Wert `cli.version`) auf stdout, Exit 0, es wird nichts gescannt“; Anforderung ins Lastenheft, dazu Spezifikation, Hilfe, Handbuch, Test; wirkt mit dem nächsten Release | `300` |
+| 3 | Arbeitsbäume ausnehmen (5b), Handbuch-Satz zu den Globs (B1, kleinste Fassung), Beispiel-Pfade auf `specification.md` (B2, alle oder keine) | `301` |
+| 4 | Vertrauensgrenzen (4a, 4b, 7a, 7c): zuerst die Sicht, dann der Reviewer-Skill; 7b: nichts tun | `302` |
+| vor 5 | `AGENTS.md` §3.3 nach `harness/rules/` auslagern | `303` |
+| 5 | Umgebungs-Zusage, große Fassung (A3, A6, A7; A9 bis A20 folgen daraus), mit 10a und 10b | `304` |
+
+**Zwei neue Entscheide des Auftraggebers (2026-11-29, bindend):**
+
+1. **Zeile 7b, zweite Frage** (HIGH-Anker „Sicherheits-Anti-Pattern“ im Reviewer-Skill): **nicht jetzt.** Nachgetragen
+   in der Vorlage, Zeile 7b.
+2. **Re-Evaluierungs-Trigger von [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md)**
+   (`AGENTS.md` mit 362 Zeilen): **den Text von §3.3 nach `harness/rules/` auslagern; die Schwelle 400 wird nicht
+   angehoben.** Umsetzung vor Punkt 5.
+
+**Vorgaben des Auftraggebers:** Spec-Arbeit bleibt klein (kleinste tragende Fassung, größere nur benannt). Je Slice
+höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM. Es kommt nichts dazu, was nicht freigegeben
+ist.
+
+## 2. Trigger (Welle startet)
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
+§Roadmap-Regeln — ein Trigger ist **beobachtbar** dann, wenn ein *anderer*
+Mensch ohne Rückfrage sagen kann, ob er eingetreten ist; ein Datum darf erwähnt
+werden, aber nie Trigger sein. Und der **Start**-Trigger ist **kein Ergebnis
+dieser Welle**: Steht er in der Slice-Liste unten, ist er falsch platziert.
+
+- [wave-98](done/wave-98-results.md) ist geschlossen: ihre Ergebnisnotiz liegt unter `done/`.
+- Der Auftraggeber hat den Schnitt in §1 freigegeben.
+- Am Stand `153885c4`: `in-progress/` trägt nur die Roadmap, `next/` ist leer, `open/` bekommt nur die sechs Slices
+  dieser Welle. `git rev-list --left-right --count origin/main...HEAD` ergab nach `git fetch` `0 11` (nichts
+  nachzuholen; der Push liegt beim Auftraggeber).
+
+## 3. Closure-Trigger (Welle schließt)
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
+§Wann Arbeit eine Welle braucht — der Trigger muss das *Mehr* gegenüber den
+einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
+
+- Alle sechs Slices sind `done/`.
+- `make fullbuild` Exit 0 am Endstand, und noch einmal nach dem Archivieren (dort auch `completeness-check`: die neuen
+  Anforderungen sind keine Waisen).
+- **Das Mehr gegenüber den Slice-DoDs**, gemessen am Endstand:
+  - (a) `make selbstpruefung` Exit 0: `make gates` samt Tool-/Versions-Check läuft in einem frischen Klon.
+  - (b) In einem Wegwerf-Klon mit echtem `git worktree` unter `.claude/worktrees/`: `make gates` Exit 0, auch mit
+    allem, was nach `slice-301` an Gates dazukam.
+  - (c) `make blackbox-probe REF=153885c4`: jede Abweichung gehört zu einer benannten Klasse — Hilfe (neue Option),
+    `--manual` (geänderter Text von Handbuch und Spezifikation), `--print-config` und `--suggest-config` (Beispiel-Pfade
+    aus B2). Jede andere Abweichung ist ein Befund.
+  - (d) Die Ergebnisnotiz führt je Zeile A1, A3, A5, A6, A8, A9 bis A20, 4a, 4b, 5b, 7a, 7c, 10a, 10b, B1, B2 der
+    Vorlage den Beleg (Datei oder Kommando) oder den benannten Ausgang (etwa A14).
+  - (e) Trigger-Audit: die zwei fälligen Trigger aus wave-98 sind beantwortet
+    ([ADR-0011](../adr/0011-digest-pins-build-gate-images.md): `pinsync` über `tools/archive-wave` ohne Befund;
+    [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md): `wc -l AGENTS.md` genannt).
+- Closure-Notiz in `wave-99-results.md`, mit den Ausgängen der Register-Einträge, die 3× erreicht haben.
+
+## 4. Slices in dieser Welle
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
+§Lifecycle als State Machine — der Zustand eines Slice ist sein
+Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
+
+| Slice | Titel | Bezug |
+|---|---|---|
+| [slice-299](open/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md) |
+| [slice-300](open/slice-300-version-option.md) | Option `--version` (M) | [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel); neue Anforderung |
+| [slice-301](open/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
+| [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
+| [slice-303](open/slice-303-move-agents-section-3-3.md) | `AGENTS.md` §3.3 auslagern (S) | [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md) |
+| [slice-304](open/slice-304-environment-promise-and-tool-check.md) | Umgebungs-Zusage und Tool-/Versions-Check (L) | neue Anforderung, neue ADR |
+
+## 5. Abhängigkeiten
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
+§Roadmap-Struktur: fünf Abschnitte.
+
+- **Reihenfolge:** 299 bis 304, ein Slice nach dem anderen. 303 muss vor 304 fertig sein; 304 setzt auf die Pins aus
+  299 auf.
+- **Blockiert** nichts. Ein Release (für `--version` und B2 beim Konsumenten) ist ein eigener Vorgang danach.
+- **Wird blockiert von:** keiner Welle.
+
+**Register-Sichtung zur Eröffnung** (Stand 2026-11-29; Einzelheiten je Slice in dessen §8).
+[`BEO-ALL/digest-pin-ohne-frische-achse`](observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md) hat zwei
+Belege. `slice-299` pinnt weitere Digests, die kein `*-digest`-Target liest; damit erreicht der Eintrag **3×**. Der
+Kanon (`modul-06`, Eröffnung Schritt 2) sieht dafür einen eigenen Slice vor, spätestens die Welle-Closure muss dem
+Eintrag einen Ausgang geben. Ein eigener Slice ist **nicht
+freigegeben** und deshalb nicht geschnitten.
+
+**Offen vor der Umsetzung:**
+
+| An | Frage | Betrifft |
+|---|---|---|
+| Auftraggeber | Welchen Ausgang bekommt die Beobachtung oben (eigener Slice für eine Frische-Achse, oder Entscheid bei der Closure)? | 299, Closure |
+| Architect | Braucht der neue `pinsync`-Pin eine ADR? Kommt der Digest an `make tidy` als dritte Quelle in diesen Pin? Wird `harness/image-hash.txt` committet oder ignoriert, und welches Target schreibt sie? | 299 <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| Architect | Eigene Anforderung oder Kriterium an einer bestehenden? Was gilt, wenn `--version` mit anderen Optionen zusammensteht? | 300 |
+| Architect | Brauchen die Scan-Ausschlüsse für Arbeitsbäume eine ADR ([`AGENTS.md`](../../../AGENTS.md) §3.6)? | 301 |
+| Architect | ADR für das neue Gate; Ausführungsort und Soll-Quelle des Checks; trifft die neue Anforderung den globalen Ausschluss „Build-Reproduzierbarkeits-Prüfung“ im Lastenheft §5? | 304 |
+
+## 6. Out-of-Scope für diese Welle
+
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
+§Wellen-Closure-Prozedur, Eröffnung Schritt 1 — Out-of-Scope gehört zur
+Zielsetzung: Was nicht ausdrücklich ausgeschlossen ist, dehnt die Welle, bis
+der Closure-Trigger unerreichbar wird.
+
+- Release, Tag, Push, GHCR, Release-Prep (`CHANGELOG.md`, READMEs, Handbuch-Kopf).
+- Zeile 7b in beiden Teilen; Zeile 5a (parallele Läufe).
+- Die größeren Fassungen, nur benannt: eine Frische-Achse für die neuen Digests (A1); Pin über die Versions-Zeilen in
+  `tools/archive-wave` (A8); Tausch der Default-Globs oder mehrere Präfixe (B1); `--suggest-config` erkennt den
+  Dateinamen selbst (B2); mehr Angaben in `--version`; Durchsicht aller Bedrohungen je Grenze (4a); Probe im leeren
+  Kontext (A14).
+- Vertrauensgrenzen des Harness selbst (Prompt-Injection über Repo-Inhalte, Rechte des Agenten, Container).
+- Das CI-Gate auf digest-stabilen Bau, das [ADR-0002](../adr/0002-distribution-ghcr-image.md) ankündigt.
+- Code-Kommentare, die noch den alten Spezifikations-Namen tragen.
+
+## 7. Closure-Notiz
+
+Regeln dieser Sektion: Baseline-Regelwerk `grundlagen-traceability.md`
+§Herkunfts-Anker für Steering-Loop-Regeln — dort die **Ruheort-Regel**: Die
+beiden Zeiger unten sind so zu schreiben, wie sie vom Ruheort `done/` auflösen,
+nicht vom Schreibort.
+
+Ergebnis: `wave-99-results.md` (Geschwister im Ruheort `done/`, entsteht bei der Closure)
+Zähler: [Beobachtungs-Register](observations/README.md)
