@@ -27,7 +27,9 @@ fest; diese Datei führt sie nicht ein zweites Mal.
    ([`runtime-base-digest`](runtime-base-digest.md)), und dass sie eine andere
    ist, ist **gemessen**, nicht vermutet.
 3. **Gemeldet wird, nicht gehoben** — die Hebung bleibt ein bewusster Akt, und
-   bei einer Toolchain-Hebung zieht das `golangci`-Pendant mit.
+   bei einer Toolchain-Hebung zieht das `golangci`-Pendant mit. `VERALTET` heißt
+   dabei „ungleich“, nicht „upstream ist neuer“: Auch ein Pin oberhalb des
+   Upstream-Stands meldet so — vor der Hebung beide Werte der Meldung ansehen.
 4. **`freshness-trivy` läuft nicht im Nachtlauf** — `upstream-drift.yml` führt
    die anderen sieben Achsen; der Scanner-Pin wird nur gemeldet, wenn jemand die
    Achse selbst ruft.

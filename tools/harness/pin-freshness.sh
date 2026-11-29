@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # pin-freshness — read-only Sensor auf einen gepinnten Fremd-Bestandteil: meldet,
-# wenn upstream einen NEUEREN Stand fuehrt als unser Pin.
+# wenn unser Pin vom Upstream-Stand abweicht.
 #
 # VIER QUELLEN-FORMEN. Die ersten drei fragen „gibt es einen neueren Stand" und
 # unterscheiden sich in der Quelle; die vierte fragt etwas anderes — „traegt
@@ -59,12 +59,11 @@ MT=60   # max-time
 # Digest-Form, geteilt von Upstream- und Pin-Pruefung des --digest-Zweigs.
 DIGEST_RE='^sha256:[0-9a-f]{64}$'
 
-# VERDICT — das Wort, mit dem der Unterschied gemeldet wird. Die Tag-Achsen
-# sagen VERALTET: ihre Reihen sind monoton, „anders" heisst dort „neuer".
-# Die Digest-Achse sagt ABWEICHEND, weil Digests GAR KEINE Ordnung haben —
-# VERALTET behauptete dort eine Richtung, die die Messung nicht traegt. Der
-# Exit-Code ist in beiden Faellen 3: die Handlung ist dieselbe, nur die Aussage
-# ist eine andere.
+# VERDICT — das Wort, mit dem der Unterschied gemeldet wird. Gemessen ist in
+# jedem Zweig „ungleich", keine Richtung. Die Versions-Achsen sagen dafuer
+# VERALTET (SPEC-098), auch bei einem Pin oberhalb des Upstream-Stands; die
+# Digest-Achse sagt ABWEICHEND (SPEC-099), weil Digests GAR KEINE Ordnung haben.
+# Der Exit-Code ist in beiden Faellen 3.
 VERDICT_DEFAULT='VERALTET'
 
 compare() {
