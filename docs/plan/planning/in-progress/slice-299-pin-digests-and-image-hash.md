@@ -128,6 +128,15 @@ Version des Digests. Das Feld `Schärft:` von [ADR-0011](../../adr/0011-digest-p
   `golang:1.27.0`, die Datei gehört [slice-305](../open/slice-305-digest-freshness-axes.md);
   `.github/dependabot.yml` — der Kommentar zu `FROM golang:` bleibt wahr.
 
+**Zählungen zum Pin** (am Code, 2026-11-29):
+
+- Die zwei Ausdrücke treffen je genau eine Zeile in den drei Quellen und sonst keine außerhalb von `docs/` und
+  `.harness/`: `git grep -cE '^FROM .*golang:\$\{GO_VERSION\}@(sha256:[0-9a-f]{64})' -- . ':!docs' ':!.harness'` und
+  `git grep -cE 'golang:\$\(GO_VERSION\)@(sha256:[0-9a-f]{64})' -- . ':!docs' ':!.harness'`.
+- „Drei Werte“ in der Sensor-Datei: `make doc-check` nennt `pinsync: 3 Pin(s) geprüft, 7 Quelle(n) gelesen`.
+- Die Liste der nicht verglichenen Digests dort:
+  `git grep -nE '@sha256:[0-9a-f]{64}|_DIGEST:-sha256' -- Dockerfile 'tools/*Dockerfile' 'tools/*.sh' .github/workflows a-check.mk Makefile`.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
