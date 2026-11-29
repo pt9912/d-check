@@ -2,9 +2,9 @@
 # pin-freshness — read-only Sensor auf einen gepinnten Fremd-Bestandteil: meldet,
 # wenn upstream einen NEUEREN Stand fuehrt als unser Pin.
 #
-# DREI QUELLEN-FORMEN. Die ersten zwei fragen „gibt es einen neueren Tag" und
-# unterscheiden sich nur in der Sonderquelle; die dritte fragt etwas anderes —
-# „traegt derselbe Tag einen anderen Digest":
+# VIER QUELLEN-FORMEN. Die ersten drei fragen „gibt es einen neueren Stand" und
+# unterscheiden sich in der Quelle; die vierte fragt etwas anderes — „traegt
+# derselbe Tag einen anderen Digest":
 #   --github <owner/repo>  dem Redirect von .../releases/latest folgen und die
 #                          effektive URL lesen; sie endet auf /releases/tag/<x>.
 #                          Kein jq, keine API, kein Token (DC-QA-03-Sparsamkeit).
@@ -14,6 +14,14 @@
 #                          Version kommt als PLAINTEXT von go.dev/VERSION?m=text
 #                          (erste Zeile, z. B. `go1.27.0`) und wird auf ihre
 #                          Form geprueft, bevor sie als Stand gilt.
+#   --git-tags <owner/repo> <muster>
+#                          Die git-Tags des GitHub-Repos
+#                          (`git ls-remote --refs --tags`). <muster> ist ein
+#                          erweiterter regulaerer Ausdruck mit EINER Fanggruppe
+#                          ueber den GANZEN Tag-Namen; der Stand ist der hoechste
+#                          Wert der Fanggruppe nach `sort -V` (SPEC-098). Fuer
+#                          ein Repo mit mehreren Tag-Reihen, das releases/latest
+#                          nicht nach Reihe trennt.
 #   --digest <ref>         Der Digest, den <ref> heute traegt, via
 #                          `docker buildx imagetools inspect`. Fuer einen Tag
 #                          OHNE Version die einzige Handhabe.
@@ -26,9 +34,10 @@
 # Praefix fuehrt und die andere nicht, und dort macht es ihn RICHTIG. Ein `v`
 # traegt keine Bedeutung, die dabei verloren ginge.
 #
-# VERGLEICH IST GLEICH/UNGLEICH, kein Semver-Sort. Beide Reihen sind monoton;
-# ein "neuer, aber aelter" existiert dort nicht. Waere eine Quelle es nicht,
-# muesste das eigens entschieden werden -- nicht hier stillschweigend.
+# VERGLEICH IST GLEICH/UNGLEICH, auch fuer Versionen. Die Quellen von --github
+# und --godev liefern EINEN Stand ihrer monotonen Reihe; die Tag-Liste von
+# --git-tags hat keine Reihenfolge, dort legt SPEC-098 den hoechsten Wert als
+# Stand fest. GRENZE: ein Pin ueber diesem Hoechstwert meldet ebenfalls VERALTET.
 #
 # FAIL-OPEN, und das ist die tragende Entscheidung: Netz-, Werkzeug- oder
 # Parse-Ausfall meldet SKIP und Exit 0. Ein Sensor, der bei fremder Stoerung rot
@@ -40,8 +49,8 @@
 # Vergleicher. Ohne diesen Einstieg waere die Semantik nur mit Netz zu pruefen,
 # und damit gar nicht.
 #
-# Exit: 0 = aktuell ODER SKIP, 3 = VERALTET. bash + coreutils; je Zweig curl
-# bzw. docker — der Werkzeug-Riegel steht deshalb IM Zweig, nicht davor.
+# Exit: 0 = aktuell ODER SKIP, 3 = VERALTET. bash + coreutils; je Zweig curl,
+# git bzw. docker — der Werkzeug-Riegel steht deshalb IM Zweig, nicht davor.
 set -euo pipefail
 
 CT=10   # connect-timeout
@@ -134,8 +143,32 @@ case "$mode" in
     # verglichen wir sonst dauerhaft ungleich und meldeten fuer immer VERALTET.
     pinned="${pinned#go}"
     ;;
+  --git-tags)
+    repo="${1:-}"
+    series="${2:-}"
+    command -v git >/dev/null 2>&1 \
+      || { echo "pin-freshness: 'git' nicht gefunden — SKIP" >&2; exit 0; }
+    # Ausgewertet wird die Liste nur nach Exit 0 der Abfrage: eine abgebrochene
+    # Liste truege einen zu kleinen Hoechstwert. GIT_TERMINAL_PROMPT=0 haelt git
+    # von einer Passwort-Frage am Terminal ab; die Zeitgrenze ist dieselbe wie
+    # in den uebrigen Zweigen.
+    if refs="$(GIT_TERMINAL_PROMPT=0 timeout "$MT" git ls-remote --refs --tags \
+                 "https://github.com/${repo}" 2>/dev/null)"; then
+      # Das Muster ist am ganzen Ref-Namen verankert: ein Tag mit Anhang (`-rc1`)
+      # oder anderem Praefix gehoert nicht zur Reihe. Scheitert `sort -V`, ist
+      # der Stand nicht ermittelbar.
+      upstream="$(while read -r _ ref; do
+                    if [[ "$ref" =~ ^refs/tags/${series}$ ]]; then
+                      echo "${BASH_REMATCH[1]:-}"
+                    fi
+                  done <<<"$refs" | sort -V 2>/dev/null | tail -n 1)" || upstream=""
+    fi
+    # BEIDE Seiten normalisieren, symmetrisch (siehe Kopf).
+    upstream="${upstream#v}"
+    pinned="${pinned#v}"
+    ;;
   --digest)
-    # DRITTE Quellen-Form, und sie beantwortet eine ANDERE Frage als die zwei
+    # VIERTE Quellen-Form, und sie beantwortet eine ANDERE Frage als die drei
     # oben: nicht „gibt es einen neueren Tag", sondern „traegt derselbe Tag
     # inzwischen einen anderen Digest". Fuer ein Basis-Image ohne Version im
     # Tag — `distroless/static-debian12:nonroot` — ist das die einzige
@@ -185,7 +218,7 @@ case "$mode" in
     fi
     ;;
   *)
-    echo "pin-freshness: Modus fehlt (--github <owner/repo> | --godev | --digest <ref> | --compare)" >&2
+    echo "pin-freshness: Modus fehlt (--github <owner/repo> | --godev | --git-tags <owner/repo> <muster> | --digest <ref> | --compare)" >&2
     exit 1
     ;;
 esac

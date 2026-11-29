@@ -1,17 +1,20 @@
 name: upstream-drift
 
-# Nachtlauf fuer die gepinnten Fremd-Bestaende: die vendorte Baseline, vier
-# Toolchain-Versionen (go, golangci, semgrep, a-check), fuenf
-# Fremd-Image-Digests (drei Dockerfile-Stages, semgrep, a-check) und die drei
-# Action-Pins (SPEC-098, SPEC-099, SPEC-100).
-# GRENZE: nicht gewacht werden der Scanner-Pin von image-scan (freshness-trivy,
-# trivy-digest) und die Builder-Images aus release.yml.
+# Nachtlauf fuer die gepinnten Fremd-Bestaende: die vendorte Baseline, sieben
+# Versionen (go, golangci, semgrep, a-check, Dockerfile-Frontend, buildkit,
+# binfmt), neun Digest-Achsen (drei Dockerfile-Stages, die Runtime-Stage von
+# tools/archive-wave, Dockerfile-Frontend, buildkit, binfmt, semgrep, a-check)
+# und die drei Action-Pins (SPEC-098, SPEC-099, SPEC-100).
+# GRENZE: nicht gewacht wird der Scanner-Pin von image-scan (freshness-trivy,
+# trivy-digest); fuer distroless gibt es keine Versions-Achse.
 #
 # ZWEI FRAGEN, NICHT EINE. Ein Tag-Pin und ein Digest-Pin altern verschieden:
 #   „gibt es einen neueren Tag"       — Versions-Achsen (baseline, go, golangci,
-#                                       semgrep, a-check, die drei Actions)
-#   „traegt derselbe Tag einen        — Digest-Achsen (die drei Basis-Images,
-#    anderen Digest"                    semgrep, a-check)
+#                                       semgrep, a-check, Dockerfile-Frontend,
+#                                       buildkit, binfmt, die drei Actions)
+#   „traegt derselbe Tag einen        — Digest-Achsen (die Basis-Images beider
+#    anderen Digest"                    Dockerfiles, Dockerfile-Frontend,
+#                                       buildkit, binfmt, semgrep, a-check)
 # Ein Bestand mit BEIDEN Pins braucht BEIDE Achsen: `freshness-go` meldet `ok`,
 # waehrend derselbe golang-Tag laengst neu gebaut ist. Eine Achse allein haette
 # hier eine Deckung behauptet, die sie nicht traegt.
@@ -71,8 +74,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Die Versions-Achsen brauchen kein Docker: sie rufen bash-Skripte mit
-      # curl und sha256sum. Die Digest-Achsen rufen `docker buildx imagetools`
-      # — auf dem Runner vorhanden, und KEIN Image-Bau. Der Docker/make-only-
+      # curl, git (`ls-remote`) und sha256sum. Die Digest-Achsen rufen
+      # `docker buildx imagetools` — auf dem Runner vorhanden, und KEIN
+      # Image-Bau. Der Docker/make-only-
       # Pfad (AGENTS.md §3.1) gilt der Go-Toolchain; hier laeuft keine.
       #
       # Jede Achse ein eigener Schritt, und `if: always()` ist tragend: faellt
@@ -96,6 +100,18 @@ jobs:
       - name: make freshness-a-check
         if: always()
         run: make freshness-a-check
+
+      - name: make freshness-frontend
+        if: always()
+        run: make freshness-frontend
+
+      - name: make freshness-buildkit
+        if: always()
+        run: make freshness-buildkit
+
+      - name: make freshness-binfmt
+        if: always()
+        run: make freshness-binfmt
 
       - name: make checkout-pin-freshness
         if: always()
@@ -128,3 +144,19 @@ jobs:
       - name: make a-check-digest
         if: always()
         run: make a-check-digest
+
+      - name: make archive-wave-base-digest
+        if: always()
+        run: make archive-wave-base-digest
+
+      - name: make frontend-digest
+        if: always()
+        run: make frontend-digest
+
+      - name: make buildkit-digest
+        if: always()
+        run: make buildkit-digest
+
+      - name: make binfmt-digest
+        if: always()
+        run: make binfmt-digest

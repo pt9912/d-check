@@ -43,7 +43,7 @@ DOCKER_BUILD := docker build $(PROGRESS_FLAG) \
 
 .DEFAULT_GOAL := help
 
-.PHONY: abdeckung nightly-state freshness-semgrep semgrep-digest freshness-a-check a-check-digest help deps compile lint test arch-check baseline-verify baseline-freshness workflow-pins freshness-go freshness-golangci runtime-base-digest go-base-digest lint-base-digest checkout-pin-freshness login-pin-freshness coverage-gate gate-consistency planning-check verify-closure-notes bench image-test image-test-arm64 image-publish blackbox-probe semgrep versions build run doc-check trace record-gates guard-probe ci-range-probe gates ci fullbuild completeness-check trace-check adr-check hooks clean tidy image-scan freshness-trivy trivy-digest archive-wave-test archive-wave slice-mv selbstpruefung history-range-guard
+.PHONY: abdeckung nightly-state freshness-semgrep semgrep-digest freshness-a-check a-check-digest help deps compile lint test arch-check baseline-verify baseline-freshness workflow-pins freshness-go freshness-golangci runtime-base-digest go-base-digest lint-base-digest checkout-pin-freshness login-pin-freshness coverage-gate gate-consistency planning-check verify-closure-notes bench image-test image-test-arm64 image-publish blackbox-probe semgrep versions build run doc-check trace record-gates guard-probe ci-range-probe gates ci fullbuild completeness-check trace-check adr-check hooks clean tidy image-scan freshness-trivy trivy-digest archive-wave-test archive-wave slice-mv selbstpruefung history-range-guard archive-wave-base-digest frontend-digest buildkit-digest binfmt-digest freshness-frontend freshness-buildkit freshness-binfmt
 
 # Prerequisites laufen nacheinander, in der Reihenfolge ihrer Liste, auch
 # unter `make -j`.
@@ -260,31 +260,92 @@ freshness-golangci: ## Neueren golangci-lint-Release als GOLANGCI_LINT_VERSION m
 	  ADVICE='GOLANGCI_LINT_VERSION (Makefile) heben und den Dockerfile-lint-Digest nachziehen.' \
 	  bash tools/harness/pin-freshness.sh --github golangci/golangci-lint
 
-# Die dritte Achsen-FORM beantwortet eine ANDERE Frage als die zwei oben: nicht
-# „gibt es einen neueren Tag", sondern „traegt derselbe Tag inzwischen einen
-# anderen Digest". Sie gilt ALLEN drei Basis-Images: die Tag-Achsen wachen die
-# VERSION, nicht den Bau — `freshness-go` meldet `ok`, waehrend derselbe
-# golang-Tag laengst neu gebaut ist. Fuer das Runtime-Image ist sie ausserdem
-# die EINZIGE Handhabe, weil sein Tag `nonroot` keine Version fuehrt.
+# Die Digest-Achsen beantworten eine ANDERE Frage als die zwei oben: nicht „gibt
+# es einen neueren Tag", sondern „traegt derselbe Tag inzwischen einen anderen
+# Digest" (SPEC-099). Sie stehen neben den Versions-Achsen, nicht an ihrer
+# Stelle: eine Versions-Achse sagt nichts ueber den Bau desselben Tags. Fuer das
+# distroless-Image ist sie die EINZIGE Handhabe, weil sein Tag `nonroot` keine
+# Version fuehrt.
 #
-# Referenz UND Pin kommen aus DERSELBEN FROM-Zeile — zwei Quellen waeren zwei
-# Spiegel, und ein Wechsel des Images liesse den einen stehen. Flags vor der
-# Referenz (`--platform=…`) werden uebersprungen; die Referenz ist das erste
-# Feld nach FROM, das nicht mit `--` beginnt.
-image-digest-axis = @set -- $$(awk -v p='$(1)' '$$1=="FROM" { i=2; while (substr($$i,1,2)=="--") i++; if (index($$i,p)==1) { r=$$i; d=r; sub(/.*@/,"",d); sub(/@.*/,"",r); print r, d; exit } }' Dockerfile \
+# FROM-Form: $(1) ist der Anfang der Referenz, $(2) die Datei. Referenz UND Pin
+# kommen aus DERSELBEN FROM-Zeile — zwei Quellen waeren zwei Spiegel, und ein
+# Wechsel des Images liesse den einen stehen. Flags vor der Referenz
+# (`--platform=…`) werden uebersprungen; die Referenz ist das erste Feld nach
+# FROM, das nicht mit `--` beginnt. Ein Target, dessen Pin nicht im Dockerfile
+# der Wurzel steht, ueberschreibt DIGEST_ADVICE.
+DIGEST_ADVICE = Dockerfile-Digest der Stage nachziehen (ADR-0011), den Go-Digest auch in tools/archive-wave/Dockerfile und make tidy; make versions zeigt den Stand.
+image-digest-axis = @set -- $$(awk -v p='$(1)' '$$1=="FROM" { i=2; while (substr($$i,1,2)=="--") i++; if (index($$i,p)==1) { r=$$i; d=r; sub(/.*@/,"",d); sub(/@.*/,"",r); print r, d; exit } }' $(2) \
 	  | sed -e 's|$${GO_VERSION}|$(GO_VERSION)|' -e 's|$${GOLANGCI_LINT_VERSION}|$(GOLANGCI_LINT_VERSION)|'); \
 	NAME="$$1" PINNED="$$2" \
-	  ADVICE='Dockerfile-Digest der Stage nachziehen (ADR-0011), den Go-Digest auch in tools/archive-wave/Dockerfile und make tidy; make versions zeigt den Stand.' \
+	  ADVICE='$(DIGEST_ADVICE)' \
 	  bash tools/harness/pin-freshness.sh --digest "$$1"
 
 runtime-base-digest: ## Neueren Digest fuer denselben Runtime-Basis-Tag melden (Netz, NICHT in gates, fail-open).
-	$(call image-digest-axis,gcr.io/distroless)
+	$(call image-digest-axis,gcr.io/distroless,Dockerfile)
 
 go-base-digest: ## Neueren Digest fuer denselben Go-Basis-Tag melden (Netz, NICHT in gates, fail-open).
-	$(call image-digest-axis,golang:)
+	$(call image-digest-axis,golang:,Dockerfile)
 
 lint-base-digest: ## Neueren Digest fuer denselben Lint-Basis-Tag melden (Netz, NICHT in gates, fail-open).
-	$(call image-digest-axis,golangci/)
+	$(call image-digest-axis,golangci/,Dockerfile)
+
+archive-wave-base-digest: DIGEST_ADVICE = Digest der Runtime-Stage in tools/archive-wave/Dockerfile nachziehen (ADR-0011); die Wurzel meldet make runtime-base-digest.
+archive-wave-base-digest: ## Neueren Digest fuer den Runtime-Basis-Tag von tools/archive-wave melden (Netz, NICHT in gates, fail-open).
+	$(call image-digest-axis,gcr.io/distroless,tools/archive-wave/Dockerfile)
+
+# Das Dockerfile-Frontend steht in der `syntax`-Zeile BEIDER Dockerfiles. Jede
+# Datei wird fuer sich verglichen, auch wenn die erste meldet; meldet eine,
+# endet das Rezept mit deren Exit.
+FRONTEND_FILES = Dockerfile tools/archive-wave/Dockerfile
+
+frontend-digest: ## Neueren Digest fuer denselben Dockerfile-Frontend-Tag beider syntax-Zeilen melden (Netz, NICHT in gates, fail-open).
+	@rc=0; for f in $(FRONTEND_FILES); do \
+	  set -- $$(sed -nE 's|^# *syntax *= *docker/dockerfile:([^@ ]+)@(sha256:[0-9a-f]{64}).*|\1 \2|p' $$f | head -1); \
+	  NAME="docker/dockerfile:$$1 ($$f)" PINNED="$$2" \
+	    ADVICE="Digest der syntax-Zeile in $$f nachziehen (ADR-0011)." \
+	    bash tools/harness/pin-freshness.sh --digest "docker/dockerfile:$$1" || rc=$$?; \
+	done; exit $$rc
+
+# Die zwei Builder-Images stehen in release.yml. Referenz und Pin kommen aus der
+# ersten Stelle ausserhalb einer Kommentarzeile, die Tag und Digest des Images
+# nennt.
+release-builder-ref = sed '/^[[:space:]]*\#/d' .github/workflows/release.yml | grep -oE '$(1):[^ ]+@sha256:[0-9a-f]{64}' | head -1
+release-builder-digest-axis = @set -- $$($(call release-builder-ref,$(1)) | tr '@' ' '); \
+	NAME="$$1" PINNED="$$2" \
+	  ADVICE='Digest in .github/workflows/release.yml nachziehen (ADR-0011).' \
+	  bash tools/harness/pin-freshness.sh --digest "$$1"
+
+buildkit-digest: ## Neueren Digest fuer denselben buildkit-Builder-Tag melden (Netz, NICHT in gates, fail-open).
+	$(call release-builder-digest-axis,moby/buildkit)
+
+binfmt-digest: ## Neueren Digest fuer denselben binfmt-Tag melden (Netz, NICHT in gates, fail-open).
+	$(call release-builder-digest-axis,tonistiigi/binfmt)
+
+# Versions-Achsen ueber die git-Tags des Upstream-Repos (SPEC-098). Das Muster
+# waehlt die Reihe: moby/buildkit fuehrt die Frontend-Reihe (`dockerfile/`) und
+# die eigene (`v`), tonistiigi/binfmt neben `deploy/` weitere. Verglichen wird,
+# was die Reihe zaehlt: beim Frontend die Minor-Reihe `X.Y`, bei binfmt die
+# QEMU-Version `X.Y.Z` ohne Build-Nummer. GRENZE: distroless fuehrt keinen Tag
+# in Versionsform und hat keine Versions-Achse.
+freshness-frontend: ## Neuere Dockerfile-Frontend-Reihe als in beiden syntax-Zeilen melden (Netz, NICHT in gates, fail-open).
+	@rc=0; for f in $(FRONTEND_FILES); do \
+	  NAME="docker/dockerfile ($$f)" \
+	    PINNED="$$(sed -nE 's|^# *syntax *= *docker/dockerfile:([0-9]+\.[0-9]+).*|\1|p' $$f | head -1)" \
+	    ADVICE="syntax-Zeile in $$f heben, Tag und Digest (ADR-0011)." \
+	    bash tools/harness/pin-freshness.sh --git-tags moby/buildkit 'dockerfile/([0-9]+\.[0-9]+)\.[0-9]+' || rc=$$?; \
+	done; exit $$rc
+
+freshness-buildkit: ## Neueren buildkit-Release als den Builder-Pin in release.yml melden (Netz, NICHT in gates, fail-open).
+	@NAME='moby/buildkit' \
+	  PINNED="$$($(call release-builder-ref,moby/buildkit) | sed -nE 's/^[^:]*:v([0-9]+\.[0-9]+\.[0-9]+)[-@].*/\1/p')" \
+	  ADVICE='Tag und Digest von moby/buildkit in .github/workflows/release.yml heben (ADR-0011/ADR-0102).' \
+	  bash tools/harness/pin-freshness.sh --git-tags moby/buildkit 'v([0-9]+\.[0-9]+\.[0-9]+)'
+
+freshness-binfmt: ## Neuere QEMU-Version von binfmt als den Pin in release.yml melden (Netz, NICHT in gates, fail-open).
+	@NAME='tonistiigi/binfmt' \
+	  PINNED="$$($(call release-builder-ref,tonistiigi/binfmt) | sed -nE 's/^[^:]*:qemu-v([0-9]+\.[0-9]+\.[0-9]+)[-@].*/\1/p')" \
+	  ADVICE='Tag und Digest von tonistiigi/binfmt in .github/workflows/release.yml heben (ADR-0011/ADR-0102).' \
+	  bash tools/harness/pin-freshness.sh --git-tags tonistiigi/binfmt 'deploy/v([0-9]+\.[0-9]+\.[0-9]+)-[0-9]+'
 
 # Die Action-Pins brauchen KEINE neue Quellen-Form: der Pin ist ein SHA, aber
 # der Tag-Kommentar daneben traegt den Release-Tag — genau die Groesse, die
