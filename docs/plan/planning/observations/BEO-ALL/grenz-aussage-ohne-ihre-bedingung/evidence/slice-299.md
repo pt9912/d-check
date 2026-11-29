@@ -1,0 +1,2 @@
+**Vorgang:** slice-299
+**Fund:** Zwei Aussagen im Slice-Plan standen ohne ihre Bedingung: „der zweite Bau übersetzt nichts neu“ gilt nur für direkt folgende Bauten (kein Commit, kein Neuschreiben des Git-Index, kein neuer Inhalt unter `.harness/state/`), und „ohne `.dockerignore` bei jedem Bau neu übersetzt“ gilt nur für Bauten ohne `--iidfile`. Die Verifikation fand beides, berichtigt bei der Closure.

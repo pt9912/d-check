@@ -1,0 +1,2 @@
+**Vorgang:** slice-299
+**Fund:** Der geplante Beleg zur Zeile in `.dockerignore` („ein zweiter `make build` ohne Änderung übersetzt nichts neu“, auch als Probe in [ADR-0118](../../../../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md)) war ohne die Zeile ebenfalls grün, weil `--iidfile` die alte Datei vor dem Lesen des Kontexts entfernt. Gefunden hat es die Umsetzung selbst und danach das Review (F-1); die Probe ist jetzt die Folge `compile`, `build`, `compile`.

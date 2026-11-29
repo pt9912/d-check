@@ -1,0 +1,2 @@
+**Vorgang:** slice-299
+**Fund:** Risiko 5 (ein Spiegel der Pin-Zahl bleibt stehen) trat ein: `README.md` und `README.de.md` beschreiben den Stand vor dem dritten `pinsync`-Pin. Es trägt weder Carveout noch Folge-Slice-Kennung; Träger ist die nächste Release-Prep ([`AGENTS.md`](../../../../../../../AGENTS.md) §5 Zeile 17), die keine Kennung hat. Anders als bei den früheren Belegen ist es im Slice nicht behoben.

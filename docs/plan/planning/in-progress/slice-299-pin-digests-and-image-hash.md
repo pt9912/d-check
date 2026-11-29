@@ -58,29 +58,32 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **A1:** Die zwei `# syntax=`-Zeilen (`Dockerfile`, `tools/archive-wave/Dockerfile`) tragen
+- [x] **A1:** Die zwei `# syntax=`-Zeilen (`Dockerfile`, `tools/archive-wave/Dockerfile`) tragen
       `docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e` (Index-Digest,
       [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) Entscheidung 3). Die Image-Zeile von `make tidy`
       trägt **denselben** Digest wie die `FROM`-Zeile der Wurzel (`golang:$(GO_VERSION)@sha256:…`). Beide Werte beim
       Umsetzen neu nachsehen. Beleg: `git grep -n '^# syntax='` zeigt zwei Zeilen mit `@sha256:`; `make tidy` läuft und
       ändert nichts.
-- [ ] **A5:** `make build` schreibt die Image-ID in `harness/image-hash.txt`; die Datei steht in `.gitignore` und in <!-- d-check:ignore (geplante Datei, noch nicht angelegt) -->
+- [x] **A5:** `make build` schreibt die Image-ID in `harness/image-hash.txt`; die Datei steht in `.gitignore` und in <!-- d-check:ignore (Beleg-Datei, nicht versioniert) -->
       `.dockerignore` und ist in `harness/README.md` genannt. Belege: Der Inhalt ist gleich
       `docker image inspect d-check:latest --format '{{.Id}}'`; `git status` zeigt die Datei nicht; ein zweiter
       `make build` ohne Änderung übersetzt nichts neu.
-- [ ] **A8:** `tools/archive-wave` steht auf Version und Digest der Wurzel (`go.mod` des Werkzeugs bleibt), und
+      **Zum Haken:** Der letzte Beleg gilt nur für direkt folgende Bauten (§6, Risiko 4) und prüft die Zeile in
+      `.dockerignore` nicht; die prüft die Folge aus der dritten Plan-Änderung (§3). Beides steht im
+      [Verifikations-Report](../../../reviews/2026-11-29-slice-299-pins-verify.md).
+- [x] **A8:** `tools/archive-wave` steht auf Version und Digest der Wurzel (`go.mod` des Werkzeugs bleibt), und
       `.d-check.yml` trägt **einen** `pinsync`-Pin über den Go-Digest mit **drei** Quellen (`Dockerfile`,
       `tools/archive-wave/Dockerfile`, `Makefile`). Beleg: Stehen Pin und Digest an `make tidy`, während
       `tools/archive-wave` noch alt ist, meldet `make doc-check` `pinsync-mismatch`; nach dem Heben 0 Befunde;
       `make archive-wave-test` Exit 0.
-- [ ] `make gates` grün.
-- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+- [x] `make gates` grün.
+- [x] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
-- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
-- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
-- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+- [x] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [x] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [x] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [x] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
 
 ## 3. Plan (vor Code)
 
@@ -93,9 +96,9 @@ Aussagen-Berührung steht hier gar nicht.
 |---|---|---|
 | `Dockerfile`, `tools/archive-wave/Dockerfile` | update | Frontend-Digest; im zweiten dazu Version und Basis-Digest |
 | `Makefile`, `tools/archive-wave/Makefile` | update | Digest an `make tidy`; `make build` schreibt die Beleg-Datei (`--iidfile`); Go-Version des Werkzeugs |
-| `harness/image-hash.txt` | neu (nicht versioniert) | Beleg-Datei, geschrieben von `make build` ([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md)) <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| `harness/image-hash.txt` | neu (nicht versioniert) | Beleg-Datei, geschrieben von `make build` ([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md)) <!-- d-check:ignore (Beleg-Datei, nicht versioniert) --> |
 | `.gitignore` | update | die Beleg-Datei wird nicht versioniert |
-| `.dockerignore` | neu | eine Zeile: Die Beleg-Datei bleibt aus dem Build-Kontext, sonst bricht der Layer-Cache <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| `.dockerignore` | neu | eine Zeile: Die Beleg-Datei bleibt aus dem Build-Kontext, sonst bricht der Layer-Cache |
 | `.d-check.yml` | update | der `pinsync`-Pin mit drei Quellen; auch der Kommentar über dem `pinsync`-Block („nicht die Digests der Basis-Images“), mit Zeiger auf [ADR-0113](../../adr/0113-pinsync-modul.md) und [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) |
 | `harness/sensors/doc-check.md` | update | Grenze 5 („zwei Paare“, ungeprüfte Digests der Basis-Images) ([`MR-025`](../../../../harness/conventions.md#mr-025)) |
 | `harness/README.md`, Hilfetext von `make doc-check` | update | Spiegel: Zeile `make doc-check` („die zwei Doppel-Pins“); Nennung der Beleg-Datei mit `d-check:ignore`-Marker (im frischen Klon fehlt sie vor dem ersten Bau) |
@@ -145,6 +148,7 @@ der letzte Lauf ohne die Zeile neu und mit ihr nicht. Zusätzlicher Beleg zu A5 
 Entscheidung (Datei nicht im Build-Kontext) bleibt. Der Satz in
 [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) §Kontext („bei jedem Bau neu übersetzt“) ist für
 `make build` so nicht zutreffend — Befund an den Architect, solange die ADR `Proposed` ist.
+**Stand bei der Closure:** erledigt. Der Architect hat die Sätze und die Probe der ADR mit `442a4f5d` berichtigt.
 
 ## 4. Trigger
 
@@ -184,21 +188,39 @@ dasteht.
 - Den neuen Frontend-Digest liest weder Dependabot noch ein `*-digest`-Target
   ([`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md),
   zwei Belege; mit diesem Slice drei). Der Digest an `make tidy` hängt über den `pinsync`-Pin an der Wurzel, die
-  `make go-base-digest` liest. — **Ausgang:** *eingetreten* → [slice-305](../open/slice-305-digest-freshness-axes.md). Er
-  meldet einen neuen Bau desselben Tags, keine neuere Version (dort §1).
+  `make go-base-digest` liest. — **Ausgang:** *eingetreten* → [slice-305](../open/slice-305-digest-freshness-axes.md). Nach
+  dem Entscheid des Auftraggebers vom 2026-11-29 soll er neue Bauten desselben Tags und neuere Versionen melden (dort
+  §1).
 - Die Tests von `tools/archive-wave` laufen mit dem neuen Go nicht. Vorab an einer Kopie gemessen: Exit 0
   (Verdikt, M5); im Repo noch zu belegen. — **Ausgang:** *entfallen*, wenn `make archive-wave-test` Exit 0 ist; sonst
   *eingetreten*.
+  **Befund bei der Closure:** *entfallen.* `make archive-wave-test` endete mit Exit 0, die Test-Stufe neu ausgeführt
+  ([Verifikation](../../../reviews/2026-11-29-slice-299-pins-verify.md)).
 - Nicht gemessen sind ein Bau mit leerem Layer-Cache und der Bau für beide Plattformen. — **Ausgang:** *entfallen*,
   wenn beides gefahren ist; sonst *weiter offen* mit Nennung in §7.
+  **Befund bei der Closure:** *weiter offen* →
+  [`BEO-ALL/bau-ohne-lokalen-cache-ungemessen`](../observations/BEO-ALL/bau-ohne-lokalen-cache-ungemessen/observation.md).
+  Der Bau für `linux/amd64,linux/arm64` mit `--no-cache` endete mit Exit 0 (nicht gepusht). Ein leerer Layer-Cache —
+  Basis-Images und Frontend nicht lokal — ist nicht gefahren.
 - Eine geschriebene Beleg-Datei macht den Gate-Nachweis ungültig, veraltet mit jedem Commit oder bricht den
-  Layer-Cache. Vorab an einer Kopie gemessen: ohne `.dockerignore` übersetzt die Go-Stufe bei jedem Bau neu, mit
-  Eintrag trifft der Cache (Verdikt, M8); im Repo noch zu belegen. — **Ausgang:** *entfallen*, wenn nach `make gates`
-  der Arbeitsbaum sauber ist, der Stop-Hook nicht blockt und der zweite Bau nichts neu übersetzt; sonst
-  *eingetreten*.
+  Layer-Cache. Vorab an einer Kopie gemessen (Verdikt, M8). **Berichtigt bei der Closure:** Der frühere Satz „ohne
+  `.dockerignore` übersetzt die Go-Stufe bei jedem Bau neu“ ging zu weit. `make build` trifft den Cache auch ohne die
+  Zeile, weil `--iidfile` die alte Datei vor dem Lesen des Kontexts entfernt; neu übersetzt ohne die Zeile ein Bau
+  ohne `--iidfile`, etwa `make compile` nach `make build`. — **Ausgang:** *entfallen*, wenn nach `make gates` der
+  Arbeitsbaum sauber ist, der Stop-Hook nicht blockt und ein **direkt folgender** zweiter Bau nichts neu übersetzt;
+  sonst *eingetreten*. „Direkt folgend“ heißt: dazwischen kein Commit, kein Git-Befehl, der den Index neu schreibt,
+  und kein neuer Inhalt unter `.harness/state/`. Sonst übersetzt `make build` neu, auch mit der Zeile
+  ([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) §Konsequenzen, hingenommen).
+  **Befund bei der Closure:** *entfallen*, mit dieser Bedingung. Baum sauber, Stop-Hook `approve`, direkt folgende
+  Bauten `CACHED` ([Verifikation](../../../reviews/2026-11-29-slice-299-pins-verify.md)).
 - Ein Spiegel der Pin-Zahl bleibt stehen
   ([`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)).
   — **Ausgang:** *entfallen*, wenn Review und Verifikation keinen finden; sonst *eingetreten*.
+  **Befund bei der Closure:** *eingetreten.* `README.md` („paired pins“) und `README.de.md` („Doppel-Pins“)
+  beschreiben den Stand vor dem dritten Pin (Review F-6, Verifikation), bewusst auf die Release-Prep verschoben
+  ([`AGENTS.md`](../../../../AGENTS.md) §5 Zeile 17). Es gibt dafür **weder Carveout noch Folge-Slice-Kennung**; Träger
+  ist die nächste Release-Prep
+  ([`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)).
 
 **Offen beim Auftraggeber, kein Risiko:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) lässt
 das angekündigte CI-Gate fallen. Sie bleibt bis zur Closure `Proposed`; ein Nein ist bis dahin ohne Folge-ADR möglich.
@@ -225,7 +247,63 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 (`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
 übernimmt).
 
-*(Wird bei der Closure gefüllt.)*
+- **Geliefert:** A1, A5 und A8. Beide `syntax`-Zeilen und `make tidy` tragen einen Digest, `make build` schreibt die
+  Image-ID in die nicht versionierte Beleg-Datei, `tools/archive-wave` baut mit Version und Digest der Wurzel.
+  Belege: [Review](../../../reviews/2026-11-29-slice-299-review.md) (eine Runde) und
+  [Verifikation](../../../reviews/2026-11-29-slice-299-pins-verify.md) (keine DoD-Verletzung, `make gates` Exit 0).
+- **Offen vor dem Übergang nach `done/`:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) ist beim
+  Schreiben dieser Notiz `Proposed`. §5 verlangt, dass der Architect sie auf `Accepted` setzt (mit Index und einer
+  Zeile in der Geschichte von [ADR-0002](../../adr/0002-distribution-ghcr-image.md)) oder dass der Auftraggeber
+  ablehnt.
+- **Was hat funktioniert:** Der `pinsync`-Pin wird beim alten Stand von `tools/archive-wave` rot und ohne den Pin
+  bleibt derselbe Stand grün (Verifikation, A8). Beide neuen Digests werden wirklich aufgelöst: Ein verfälschter Wert
+  lässt `make tidy` und `make compile` scheitern.
+- **Was ging anders als geplant:** Die Begründung für die Zeile in `.dockerignore` trug am Gegenstand nicht. Plan, §6
+  und [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) sagten „bei jedem Bau neu übersetzt“;
+  gemessen gilt das nur für Bauten ohne `--iidfile`. Die ADR ist mit `442a4f5d` berichtigt (Review F-1); diesen Commit
+  hat die Verifikation geprüft, kein Review.
+- **Steering-Loop-Eintrag:** **Neuer Sensor:** der `pinsync`-Pin über den Go-Digest mit drei Quellen
+  (`make doc-check`, [`DC-FA-PSYNC-001`](../../../../spec/lastenheft.md#dc-fa-psync-001--gleichheit-eines-wertes-an-mehreren-stellen-modul-pinsync-opt-in)).
+  Er hält die Digests gleich, nicht die Version zum Digest, und eine neue `golang:`-Zeile ohne Digest sieht er nicht
+  (Review P7, P8). Er stammt aus dem Plan, nicht aus dem Steering-Loop; deshalb steht kein Zielort-Feld.
+  **Lernsignal, mit Ursache:** Der Beleg „ein zweiter `make build` übersetzt nichts neu“ war auch ohne die Zeile grün,
+  **weil** er mit dem einen Befehl gebaut war, der gegen den Fehler selbst geschützt ist. Eine Probe für eine
+  Konfigurationszeile wird vor dem Schreiben des Belegs ohne die Zeile gefahren und muss dann rot sein.
+- **Befunde ohne Umsetzung** (Vorgabe der Welle: nur HIGH und MEDIUM; F- aus dem Review, V aus der Verifikation):
+
+  | Befund | Was offen bleibt |
+  |---|---|
+  | V, LOW | `make build IMAGE=<anderer Name>` überschreibt die Beleg-Datei mit der ID dieses anderen Images; [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) und `harness/README.md` nennen nur `d-check:latest`, als Grenze steht der Fall nirgends. |
+  | F-2, LOW | Der Kommentar am `pinsync`-Block in `.d-check.yml` sagt, die Aktualität trügen die `freshness-*`-Targets; beim Digest liest sie `make go-base-digest`. |
+  | F-3, INFO | Die Grenze „eine neue `golang:`-Zeile ohne Digest bleibt grün“ steht nicht ausdrücklich in `harness/sensors/doc-check.md`. |
+  | F-4, INFO | Die Hinweistexte von `make freshness-go` und der Digest-Achsen führen nicht alle Stellen. |
+  | F-5, INFO | Nicht genannt: Ein roter `make build` entfernt die Beleg-Datei, das alte Image bleibt. Ein klassischer Image-Store ist nicht gemessen. |
+  | F-6, INFO | Der Spiegel in `README.md` und `README.de.md` (§6, Risiko 5). |
+
+- **Nicht belegt:** ein Bau mit leerem Layer-Cache, ein CI-Lauf auf diesen Commits (nicht gepusht),
+  `make image-test-arm64` (auf diesem Rechner Exit 2,
+  binfmt/QEMU fehlt; kein DoD-Punkt) und `--iidfile` auf einem klassischen Image-Store.
+- **Beobachtungs-Register (`../observations/`):** neu
+  [`BEO-ALL/bau-ohne-lokalen-cache-ungemessen`](../observations/BEO-ALL/bau-ohne-lokalen-cache-ungemessen/observation.md).
+  Je eine `evidence/slice-299.md` in
+  [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md)
+  (`offen`, jetzt über der Schwelle),
+  [`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)
+  (`offen`, jetzt über der Schwelle),
+  [`BEO-ALL/testfall-faehrt-seine-regel-nicht`](../observations/BEO-ALL/testfall-faehrt-seine-regel-nicht/observation.md)
+  (`verkörpert`: erneut nach der Regel),
+  [`BEO-ALL/begruendung-traegt-entscheidung-nicht`](../observations/BEO-ALL/begruendung-traegt-entscheidung-nicht/observation.md),
+  [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
+  und
+  [`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)
+  (alle drei `verkörpert`).
+- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für die zwei Einträge,
+  die mit diesem Slice 3× erreichen; die drei Paarungen; Push und CI (dabei prüfen, ob ein CI-Lauf Risiko 3
+  beantwortet; nicht geprüft ist, ob er ohne lokalen Cache baut).
+- **Folge-Slices:** [slice-305](../open/slice-305-digest-freshness-axes.md) (Frische-Achse, liegt in `open/`).
+- **Release:** keiner mit diesem Slice.
+- **Risiken aus §6:** 1 *eingetreten*, 2 *entfallen*, 3 *weiter offen*, 4 *entfallen* (mit Bedingung), 5
+  *eingetreten* — Begründung je Risiko in §6.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 
@@ -247,7 +325,7 @@ Hälften.
 > muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
 
 **Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist der Default `*` (`Dockerfile`, `Makefile`,
-`tools/archive-wave/`, `.d-check.yml`, `.gitignore`, `.dockerignore`, `harness/`, `docs/plan/adr/`). <!-- d-check:ignore (geplante Datei, noch nicht angelegt) -->
+`tools/archive-wave/`, `.d-check.yml`, `.gitignore`, `.dockerignore`, `harness/`, `docs/plan/adr/`).
 `tools/harness/` bleibt unberührt.
 
 <!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
