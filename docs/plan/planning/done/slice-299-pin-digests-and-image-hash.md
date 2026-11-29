@@ -42,7 +42,7 @@ Grundlage: [Entscheidungsvorlage](../baseline-v700-neuerungen.md), Zeilen A1, A5
 **Ausdrücklich NICHT in diesem Slice:**
 
 - Keine Frische-Achse und kein neues `*-digest`-Target — die Achse gehört dem Folge-Slice
-  [slice-305](../next/slice-305-digest-freshness-axes.md); hier entstehen die Pins, der `pinsync`-Pin und die Beleg-Datei.
+  [slice-305](../in-progress/slice-305-digest-freshness-axes.md); hier entstehen die Pins, der `pinsync`-Pin und die Beleg-Datei.
   Kein neues Gate: A1 nennt als kleinste Antwort nur die Digests.
 - Kein Pin über die Versions-Zeilen in `tools/archive-wave` — der `pinsync`-Pin aus A8 hält die Digests gleich, nicht
   die Version zum Digest. Die größere Fassung ist nur benannt; ebenso ein Pin über den `distroless`-Digest oder über
@@ -128,7 +128,7 @@ Version des Digests. Das Feld `Schärft:` von [ADR-0011](../../adr/0011-digest-p
   `spec/lastenheft.md`, Kriterium „Eigener Bestand“ („die zwei Pins“) — die zwei Versions-Pins gibt es weiter, der
   Satz bleibt wahr; [ADR-0113](../../adr/0113-pinsync-modul.md) — immutabel (Verdikt, Frage 1);
   [`MR-081`](../../../../harness/conventions.md#mr-081) — Verlauf; `harness/sensors/runtime-base-digest.md` — Messsatz zu
-  `golang:1.27.0`, die Datei gehört [slice-305](../next/slice-305-digest-freshness-axes.md);
+  `golang:1.27.0`, die Datei gehört [slice-305](../in-progress/slice-305-digest-freshness-axes.md);
   `.github/dependabot.yml` — der Kommentar zu `FROM golang:` bleibt wahr.
 
 **Zählungen zum Pin** (am Code, 2026-11-29):
@@ -190,7 +190,7 @@ dasteht.
 - Den neuen Frontend-Digest liest weder Dependabot noch ein `*-digest`-Target
   ([`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md),
   zwei Belege; mit diesem Slice drei). Der Digest an `make tidy` hängt über den `pinsync`-Pin an der Wurzel, die
-  `make go-base-digest` liest. — **Ausgang:** *eingetreten* → [slice-305](../next/slice-305-digest-freshness-axes.md). Nach
+  `make go-base-digest` liest. — **Ausgang:** *eingetreten* → [slice-305](../in-progress/slice-305-digest-freshness-axes.md). Nach
   dem Entscheid des Auftraggebers vom 2026-11-29 soll er neue Bauten desselben Tags und neuere Versionen melden (dort
   §1).
 - Die Tests von `tools/archive-wave` laufen mit dem neuen Go nicht. Vorab an einer Kopie gemessen: Exit 0
@@ -304,7 +304,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 - **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für die zwei Einträge,
   die mit diesem Slice 3× erreichen; die drei Paarungen; Push und CI (dabei prüfen, ob ein CI-Lauf Risiko 3
   beantwortet; nicht geprüft ist, ob er ohne lokalen Cache baut).
-- **Folge-Slices:** [slice-305](../next/slice-305-digest-freshness-axes.md) (Frische-Achse, liegt in `open/`).
+- **Folge-Slices:** [slice-305](../in-progress/slice-305-digest-freshness-axes.md) (Frische-Achse, liegt in `open/`).
 - **Release:** keiner mit diesem Slice.
 - **Risiken aus §6:** 1 *eingetreten*, 2 *entfallen*, 3 *weiter offen*, 4 *entfallen* (mit Bedingung), 5
   *eingetreten* — Begründung je Risiko in §6.
