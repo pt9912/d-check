@@ -2,3 +2,6 @@
 # NUR state/; .harness/skills/ ist versionierte Harness-Mechanik)
 .harness/state/
 .harness/cache/
+
+# Image-ID des letzten `make build`, lokaler Beleg (ADR-0118)
+harness/image-hash.txt

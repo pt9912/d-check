@@ -146,6 +146,13 @@ behaupten.
 **Nicht behauptet:** — keine — (alle geplanten Targets existieren;
 `make gate-consistency` bewacht die Tabelle in beide Richtungen).
 
+**Image-Hash:** `make build` schreibt die ID des gebauten Runtime-Images (`d-check:latest`) in `harness/image-hash.txt` <!-- d-check:ignore (Beleg-Datei, nicht versioniert) -->
+([ADR-0118](../docs/plan/adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md)). Die Datei ist nicht versioniert; im
+frischen Klon gibt es sie erst nach dem ersten Bau. Sie sagt, welches Image der letzte `make build` in diesem
+Arbeitsbaum erzeugt hat, und ist kein Schlüssel zum Wiederholen. Nicht erfasst sind die Images der Gate-Stufen, die
+`arm64`-Variante und der Release-Index. Nach `make clean` oder nach einem Bau desselben Tags aus einem anderen
+Arbeitsbaum kann sie ein Image nennen, das nicht mehr `d-check:latest` ist.
+
 ### Gate-Taxonomie und Durchsetzungsgrenzen
 
 Die Sensors zerfallen in zwei Klassen — ehrlich benannt, weil ihre

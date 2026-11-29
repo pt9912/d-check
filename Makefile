@@ -138,8 +138,11 @@ versions: ## Reproduzierbarkeits-Pins ausgeben (Go, Lint, Basis-Image-Digests, R
 # Release-Pipeline setzt sie aus dem Git-Tag (make ci VERSION=…).
 VERSION ?= 0.0.0-dev
 
-build: ## Runtime-Image bauen (distroless static, nonroot — ADR-0002).
-	$(DOCKER_BUILD) --build-arg VERSION=$(VERSION) --target runtime -t $(IMAGE):latest .
+# Die ID des gebauten Images steht danach in harness/image-hash.txt (ADR-0118):
+# ein lokaler Beleg, welches Image dieser Bau erzeugt hat, kein Schlüssel zum
+# Wiederholen. Kopplung: .gitignore und .dockerignore nennen denselben Pfad.
+build: ## Runtime-Image bauen (distroless static, nonroot — ADR-0002); Image-ID nach harness/image-hash.txt (ADR-0118).
+	$(DOCKER_BUILD) --build-arg VERSION=$(VERSION) --iidfile harness/image-hash.txt --target runtime -t $(IMAGE):latest .
 
 run: build ## Smoke-Test: d-check prüft das eigene Repo (read-only).
 	docker run --rm -v "$(CURDIR)":/repo:ro $(IMAGE):latest

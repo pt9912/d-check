@@ -1,0 +1,4 @@
+# Beleg-Datei von `make build` (ADR-0118). Ihr Inhalt wechselt mit jedem
+# `make build`; im Build-Kontext traefe ein Bau ohne --iidfile (z. B.
+# `make compile`) danach bei `COPY . .` den Cache nicht.
+harness/image-hash.txt
