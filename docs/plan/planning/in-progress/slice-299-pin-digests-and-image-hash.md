@@ -13,7 +13,7 @@ Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 
 **Bezug:** [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md),
 [ADR-0002](../../adr/0002-distribution-ghcr-image.md), [ADR-0113](../../adr/0113-pinsync-modul.md),
-[ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) (`Proposed`),
+[ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) (`Accepted`),
 [`DC-QA-02`](../../../../spec/lastenheft.md#dc-qa-02--determinismus),
 [`DC-FA-PSYNC-001`](../../../../spec/lastenheft.md#dc-fa-psync-001--gleichheit-eines-wertes-an-mehreren-stellen-modul-pinsync-opt-in).
 
@@ -49,7 +49,7 @@ Grundlage: [Entscheidungsvorlage](../baseline-v700-neuerungen.md), Zeilen A1, A5
   die zwei `syntax`-Zeilen.
 - Kein CI-Gate auf digest-stabilen Bau — es wird nicht gebaut
   ([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) löst die Ankündigung aus
-  [ADR-0002](../../adr/0002-distribution-ghcr-image.md) ab, sobald sie `Accepted` ist).
+  [ADR-0002](../../adr/0002-distribution-ghcr-image.md) ab, `Accepted` seit `1ad3ecef`).
 
 ## 2. Definition of Done
 
@@ -148,7 +148,8 @@ der letzte Lauf ohne die Zeile neu und mit ihr nicht. Zusätzlicher Beleg zu A5 
 Entscheidung (Datei nicht im Build-Kontext) bleibt. Der Satz in
 [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) §Kontext („bei jedem Bau neu übersetzt“) ist für
 `make build` so nicht zutreffend — Befund an den Architect, solange die ADR `Proposed` ist.
-**Stand bei der Closure:** erledigt. Der Architect hat die Sätze und die Probe der ADR mit `442a4f5d` berichtigt.
+**Stand bei der Closure:** erledigt. Der Architect hat die Sätze und die Probe der ADR mit `442a4f5d` berichtigt; seit
+`1ad3ecef` ist sie `Accepted`.
 
 ## 4. Trigger
 
@@ -176,6 +177,7 @@ Lerneintrag; ohne ihn ist der Slice nur abgelegt.
 DoD vollständig (§2); Review- und Verifikations-Report liegen unter `docs/reviews/`; Closure-Notiz mit Lerneintrag;
 der Architect hat [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) auf `Accepted` gesetzt oder der
 Auftraggeber hat abgelehnt (§6).
+**Erfüllt:** Die ADR ist seit `1ad3ecef` `Accepted`; der Auftraggeber hat sie am 2026-11-29 angenommen.
 **Vorgabe der Welle:** höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM.
 
 ## 6. Risiken und offene Punkte
@@ -222,8 +224,8 @@ dasteht.
   ist die nächste Release-Prep
   ([`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)).
 
-**Offen beim Auftraggeber, kein Risiko:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) lässt
-das angekündigte CI-Gate fallen. Sie bleibt bis zur Closure `Proposed`; ein Nein ist bis dahin ohne Folge-ADR möglich.
+**Beim Auftraggeber beantwortet, kein Risiko:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) lässt
+das angekündigte CI-Gate fallen. Der Auftraggeber hat sie am 2026-11-29 angenommen; sie ist `Accepted` (`1ad3ecef`).
 
 **Vor der Umsetzung mitlesen** (aus [wave-98](../done/wave-98-results.md)): N-1 — die gebundenen Stellen von
 [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) nennen Frontend und `make tidy` nicht; die Zeile A1 ist
@@ -251,10 +253,9 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   Image-ID in die nicht versionierte Beleg-Datei, `tools/archive-wave` baut mit Version und Digest der Wurzel.
   Belege: [Review](../../../reviews/2026-11-29-slice-299-review.md) (eine Runde) und
   [Verifikation](../../../reviews/2026-11-29-slice-299-pins-verify.md) (keine DoD-Verletzung, `make gates` Exit 0).
-- **Offen vor dem Übergang nach `done/`:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) ist beim
-  Schreiben dieser Notiz `Proposed`. §5 verlangt, dass der Architect sie auf `Accepted` setzt (mit Index und einer
-  Zeile in der Geschichte von [ADR-0002](../../adr/0002-distribution-ghcr-image.md)) oder dass der Auftraggeber
-  ablehnt.
+- **Vor dem Übergang nach `done/`:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) ist
+  `Accepted` (`1ad3ecef`, Auftraggeber „ja“, 2026-11-29), mit Index-Eintrag und einer Zeile in der Geschichte von
+  [ADR-0002](../../adr/0002-distribution-ghcr-image.md). Die Bedingung aus §5 ist erfüllt.
 - **Was hat funktioniert:** Der `pinsync`-Pin wird beim alten Stand von `tools/archive-wave` rot und ohne den Pin
   bleibt derselbe Stand grün (Verifikation, A8). Beide neuen Digests werden wirklich aufgelöst: Ein verfälschter Wert
   lässt `make tidy` und `make compile` scheitern.
@@ -284,7 +285,10 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   `make image-test-arm64` (auf diesem Rechner Exit 2,
   binfmt/QEMU fehlt; kein DoD-Punkt) und `--iidfile` auf einem klassischen Image-Store.
 - **Beobachtungs-Register (`../observations/`):** neu
-  [`BEO-ALL/bau-ohne-lokalen-cache-ungemessen`](../observations/BEO-ALL/bau-ohne-lokalen-cache-ungemessen/observation.md).
+  [`BEO-ALL/bau-ohne-lokalen-cache-ungemessen`](../observations/BEO-ALL/bau-ohne-lokalen-cache-ungemessen/observation.md)
+  und, aus der Annahme von [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md),
+  [`BEO-ALL/abloesung-fehlt-im-status-der-adr`](../observations/BEO-ALL/abloesung-fehlt-im-status-der-adr/observation.md)
+  (`offen`; der Widerspruch ist nicht aufgelöst).
   Je eine `evidence/slice-299.md` in
   [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md)
   (`offen`, jetzt über der Schwelle),

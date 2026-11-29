@@ -128,13 +128,14 @@ ist offen (unten). Den Ausgang des Eintrags setzt die Welle-Closure.
 
 Die Architect-Fragen zu `slice-299` sind im
 [Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) beantwortet.
+[ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) hat der Auftraggeber am 2026-11-29 angenommen
+(`Accepted`); das angekündigte CI-Gate fällt damit.
 
 **Offen vor der Umsetzung:**
 
 | An | Frage | Betrifft |
 |---|---|---|
 | Architect | Welche der vier Images haben eine abfragbare Versionsreihe, und aus welcher Quelle? Ist eine ADR nötig? Passt der Slice in einen Lauf, oder wird er geteilt? Zu klären vor der Beanspruchung. | 305 |
-| Auftraggeber | [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md): Das angekündigte CI-Gate auf digest-stabilen Bau fällt. Ein Nein ist bis zur Closure ohne Folge-ADR möglich. | 299 |
 | Architect | Eigene Anforderung oder Kriterium an einer bestehenden? Was gilt, wenn `--version` mit anderen Optionen zusammensteht? | 300 |
 | Architect | Brauchen die Scan-Ausschlüsse für Arbeitsbäume eine ADR ([`AGENTS.md`](../../../AGENTS.md) §3.6)? | 301 |
 | Architect | ADR für das neue Gate; Ausführungsort und Soll-Quelle des Checks; trifft die neue Anforderung den globalen Ausschluss „Build-Reproduzierbarkeits-Prüfung“ im Lastenheft §5? | 304 |
@@ -154,7 +155,7 @@ der Closure-Trigger unerreichbar wird.
   Kontext (A14).
 - Vertrauensgrenzen des Harness selbst (Prompt-Injection über Repo-Inhalte, Rechte des Agenten, Container).
 - Das CI-Gate auf digest-stabilen Bau, das [ADR-0002](../adr/0002-distribution-ghcr-image.md) ankündigt — es wird
-  nicht gebaut ([ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md), `Proposed`).
+  nicht gebaut ([ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md), `Accepted`).
 - Code-Kommentare, die noch den alten Spezifikations-Namen tragen.
 
 ## 7. Closure-Notiz
