@@ -19,8 +19,9 @@ Toolchain nebenbei ([`MR-046`](../conventions.md#mr-046)).
 Liste dessen, was Gate-Skripte rufen.** Die **Netz**-Targets holen sich
 mehr: [`fetch-baseline-cache.sh`](../../tools/harness/fetch-baseline-cache.sh)
 braucht `curl` und `unzip`,
-[`pin-freshness.sh`](../../tools/harness/pin-freshness.sh) braucht `curl`,
-[`nightly-state.sh`](../../tools/harness/nightly-state.sh) ebenso, und
+[`pin-freshness.sh`](../../tools/harness/pin-freshness.sh) braucht je
+Quellen-Form `curl`, Docker oder `git` mit Netz,
+[`nightly-state.sh`](../../tools/harness/nightly-state.sh) braucht `curl`, und
 [`image-scan.sh`](../../tools/image-scan.sh) braucht **Docker mit Netz**
 (Trivy zieht seine Vuln-DB). **Alle vier** stehen bewusst außerhalb von
 `gates`; wer sie fährt, fährt sie mit dieser zusätzlichen Erwartung. **Die

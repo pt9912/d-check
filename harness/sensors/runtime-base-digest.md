@@ -2,9 +2,11 @@
 
 ## Vertrag
 
-Sechs Achsen, ein Sensor: die drei `Dockerfile`-Stages, das semgrep-Gate-Image,
-das a-check-Image und das Trivy-Image des CVE-Scans. Sie beantworten eine
-**andere Frage** als die Versions-Achsen — nicht „gibt es einen neueren Tag",
+Zehn Achsen, ein Sensor: die drei `Dockerfile`-Stages, die Runtime-Basis von
+`tools/archive-wave/Dockerfile`, das Dockerfile-Frontend der `syntax`-Zeilen,
+die zwei Builder-Images in `release.yml` (BuildKit, binfmt), das
+semgrep-Gate-Image, das a-check-Image und das Trivy-Image des CVE-Scans. Sie
+beantworten eine **andere Frage** als die Versions-Achsen — nicht „gibt es einen neueren Tag",
 sondern „trägt derselbe Tag inzwischen einen anderen Digest".
 
 **Dass eine Versions-Achse darüber genügte, ist gemessen falsch:**
@@ -32,8 +34,18 @@ der Registries, nicht die Unmöglichkeit des Handbetriebs.
 4. **Fail-open** — jede Netz- oder Werkzeugstörung endet als `SKIP` mit Exit 0.
    Ein Sensor, der bei fremder Störung rot wird, wird abgeschaltet.
 5. **`trivy-digest` läuft nicht im Nachtlauf** — `upstream-drift.yml` führt die
-   anderen fünf Achsen; der Scanner-Digest wird nur gemeldet, wenn jemand die Achse
-   selbst ruft.
+   anderen neun Achsen; der Scanner-Digest wird nur gemeldet, wenn jemand die
+   Achse selbst ruft.
+6. **Für `gcr.io/distroless/static-debian12` wird keine neuere Version
+   gemeldet**, weder für die Wurzel noch für `tools/archive-wave`: das Image
+   führt keinen Tag in Versionsform. Neu ist dort ein anderer Image-Name mit der
+   nächsten Debian-Suite, und das ist keine Version des gepinnten Tags. Gemeldet
+   wird allein ein neuer Bau von `nonroot`.
+7. **Gelesen wird je eine Stelle** — bei den `FROM`-Achsen die erste passende
+   `FROM`-Zeile der Datei, bei BuildKit und binfmt die erste Stelle in
+   `release.yml` außerhalb einer Kommentarzeile, die Tag und Digest nennt, beim
+   Frontend die `syntax`-Zeile je Dockerfile. Findet eine Achse nichts, endet sie
+   als `SKIP`.
 
 Quelle, Digest-Form, Vergleich, fail-open und Exit legt
 [`SPEC-099`](../../spec/specification.md#7-festlegungen-der-harness-werkzeuge)
