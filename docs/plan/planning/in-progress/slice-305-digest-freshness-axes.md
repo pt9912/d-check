@@ -104,13 +104,13 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **Neuer Bau desselben Tags:** Je Bezug aus §1 gibt es eine meldende Achse nach dem Muster der vorhandenen
+- [x] **Neuer Bau desselben Tags:** Je Bezug aus §1 gibt es eine meldende Achse nach dem Muster der vorhandenen
       `*-digest`-Targets: Referenz und Pin aus der Datei, die pinnt, Vergleich über `pin-freshness.sh --digest`,
       fail-open, nicht in `make gates`. Das Makro `image-digest-axis` bekommt die Datei als Parameter; die drei
       vorhandenen Achsen verhalten sich danach gleich. Die Frontend-Achse prüft beide `syntax`-Zeilen: Meldet die erste
       Datei, läuft die zweite trotzdem; meldet eine, ist der Exit 3 (über `make` 2). Beleg je Achse: Der Lauf mit Netz endet mit
       `ok` oder `ABWEICHEND`, nicht mit `SKIP`; an einer Kopie mit verfälschtem Pin `ABWEICHEND`.
-- [ ] **Neuere Version:** Frontend, BuildKit und binfmt haben je eine meldende Achse über die neue Quellen-Form
+- [x] **Neuere Version:** Frontend, BuildKit und binfmt haben je eine meldende Achse über die neue Quellen-Form
       `pin-freshness.sh --git-tags <owner/repo> <Muster mit einer Fanggruppe>` mit der Reihe aus §1; Pin aus der Datei,
       die pinnt (der Frontend-Wert auf `X.Y` gekürzt), fail-open, nicht in `make gates`. `SKIP` mit Exit 0, wenn `git`
       fehlt, die Abfrage scheitert, kein Tag passt oder der Pin leer ist; davor `timeout` und `GIT_TERMINAL_PROMPT=0`.
@@ -119,7 +119,7 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       zwei Achsen schon so melden). Dazu einmal: ein nicht vorhandenes Repo ergibt `SKIP`, Exit 0. Für `distroless`
       steht in `harness/sensors/runtime-base-digest.md`, dass keine neuere Version gemeldet wird, und warum; der Satz
       gilt auch für das Image der Wurzel.
-- [ ] **Nachtlauf und Doku:** `upstream-drift.yml` ruft jede neue Achse (vier Digest-, drei Versions-Achsen) in einem
+- [x] **Nachtlauf und Doku:** `upstream-drift.yml` ruft jede neue Achse (vier Digest-, drei Versions-Achsen) in einem
       eigenen Schritt mit `if: always()`; sein Kopfkommentar nennt die neuen Achsen und Zahlen und führt die
       Builder-Images nicht mehr als ungewacht.
       [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) (neue Quellen-Form und
@@ -129,14 +129,14 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       `pin-freshness.sh` („DREI QUELLEN-FORMEN“, Werkzeug je Zweig), die Kommentare über den Achsen im `Makefile` und
       `harness/rules/docker-make-only.md` (`pin-freshness.sh` braucht dann auch `git`) führen die neuen Achsen samt
       ihren Grenzen. Beleg: `git grep` zeigt Schritt und Target je Achse.
-- [ ] `make gates` grün.
-- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+- [x] `make gates` grün.
+- [x] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
-- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
-- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
-- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+- [x] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [x] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [x] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [x] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
 
 ## 3. Plan (vor Code)
 
@@ -222,15 +222,26 @@ dasteht.
 
 - Eine Achse greift ihren Pin nicht und meldet dauerhaft `SKIP`; weil die Achsen fail-open sind, sieht das wie Grün
   aus. — **Ausgang:** *entfallen*, wenn jede Achse die Belege aus §2 liefert; sonst *eingetreten*.
+  **Befund bei der Closure:** *entfallen.* Alle sieben neuen Achsen liefern mit Netz ein Urteil, keine `SKIP`
+  ([Verifikation](../../../reviews/2026-11-29-slice-305-verify.md)). Das gilt für die heutigen Pins und diesen Rechner;
+  der Runner ist Risiko 5, die Form eines Pins ohne Zahl der Befund V-1 (§7).
 - Für einen der vier Bezüge gibt es keine brauchbare Versionsreihe; dann bleibt dort die neuere Version ungemeldet. —
   **Ausgang:** *entfallen*, wenn jeder Bezug eine Versions-Achse mit den Belegen aus §2 hat; sonst *weiter offen* →
   [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md).
   **Stand vor der Umsetzung:** Das tritt für `distroless` ein (Verdikt, M7); dort meldet nur die Digest-Achse.
+  **Befund bei der Closure:** *weiter offen* →
+  [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md).
+  Frontend, BuildKit und binfmt haben eine Versions-Achse, `distroless` nicht; eine neue Debian-Suite meldet keine
+  Achse (`harness/sensors/runtime-base-digest.md` Grenze 6).
 - Eine Versions-Achse vergleicht auf Gleichheit, ohne Versions-Ordnung
   ([`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge)), und meldet etwas als
   `VERALTET`, das nicht neuer ist. Dagegen stehen das am ganzen Tag-Namen verankerte Muster je Reihe und der Höchstwert
   (§1). — **Ausgang:** *entfallen*, wenn je Achse belegt ist, dass der gemeldete Upstream-Stand zur Reihe des Pins
   gehört; sonst *eingetreten*.
+  **Befund bei der Closure:** *entfallen.* Die gemeldeten Stände gehören zur Reihe: 1.29 aus `dockerfile/1.29.0`,
+  0.35.1 aus `v0.35.1`, 10.2.3 aus `deploy/v10.2.3-68`
+  ([Verifikation](../../../reviews/2026-11-29-slice-305-verify.md)). Liegt ein Pin darüber oder trägt er eine Variante,
+  meldet die Achse gewollt `VERALTET`; das Wort heißt „ungleich“, nicht „neuer“.
 - Eine Achse meldet schon beim Einbau `ABWEICHEND` oder `VERALTET`; dann ist der Nachtlauf rot, bis jemand den Pin
   hebt, und verdeckt neue Meldungen anderer Achsen (benannt im Kopf von `upstream-drift.yml`). — **Ausgang:**
   *entfallen*, wenn alle Achsen `ok` melden; sonst *eingetreten* mit Kennung des Vorgangs, der hebt.
@@ -238,12 +249,26 @@ dasteht.
   (`0.33.1` gegen `0.35.1`) melden `VERALTET` (Verdikt, M5). Der Auftraggeber hat am 2026-11-29 entschieden, beide
   direkt nach diesem Slice in eigenen kleinen Pin-Commits anzuheben, möglichst vor dem nächsten Push
   ([Welle](../wave-99-v700-adoption-and-version.md) §1). Diese Commits haben keine Slice-Kennung.
+  **Befund bei der Closure:** *eingetreten.* `make freshness-frontend` (1.7 gegen 1.29) und `make freshness-buildkit`
+  (0.33.1 gegen 0.35.1) melden `VERALTET`; alle zehn Digest-Achsen und die Achse für binfmt melden `ok`
+  ([Verifikation](../../../reviews/2026-11-29-slice-305-verify.md)). Der Vorgang, der hebt: die zwei vom Auftraggeber am
+  2026-11-29 freigegebenen Pin-Commits (Frontend, `moby/buildkit`) nach
+  [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md)
+  ([Welle](../wave-99-v700-adoption-and-version.md) §1, Entscheid 5). Sie folgen direkt nach dieser Closure und stehen
+  bei ihr noch aus. Es gibt dafür weder Carveout noch Folge-Slice-Kennung
+  ([`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)).
 - Der geänderte Nachtlauf ist erst nach dem Push auf GitHub zu sehen; der Push liegt beim Auftraggeber. —
   **Ausgang:** *entfallen*, wenn ein Lauf mit den neuen Schritten beobachtet ist; sonst *weiter offen* mit Nennung in
   §7.
+  **Befund bei der Closure:** *weiter offen* →
+  [`BEO-ALL/workflow-aenderung-vor-dem-push-ungelaufen`](../observations/BEO-ALL/workflow-aenderung-vor-dem-push-ungelaufen/observation.md).
+  Die Commits sind nicht gepusht; kein Lauf auf einem Runner hat die neuen Schritte gesehen. Genannt in §7.
 - Ein Spiegel der Achsen-Zahl bleibt stehen
   ([`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)).
   — **Ausgang:** *entfallen*, wenn Review und Verifikation keinen finden; sonst *eingetreten*.
+  **Befund bei der Closure:** *entfallen.* Review und Verifikation haben die Zahlen (acht Versions-Achsen, sieben im
+  Nachtlauf; zehn Digest-Achsen, neun im Nachtlauf) gegen `Makefile` und Workflow gezählt und keinen stehen gebliebenen
+  Spiegel gefunden.
 
 ## 7. Closure-Notiz
 
@@ -259,7 +284,72 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 (`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
 übernimmt).
 
-*(Wird bei der Closure gefüllt.)*
+- **Geliefert:** vier Digest-Achsen (`archive-wave-base-digest`, `frontend-digest`, `buildkit-digest`,
+  `binfmt-digest`) und drei Versions-Achsen (`freshness-frontend`, `freshness-buildkit`, `freshness-binfmt`) über die
+  neue Quellen-Form `pin-freshness.sh --git-tags`; `upstream-drift.yml` ruft alle sieben,
+  [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) und
+  [`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) führen sie. Kein Gate, kein Pin
+  gehoben. Belege: [Review](../../../reviews/2026-11-29-slice-305-review.md) (eine Runde, 0 HIGH, 2 MEDIUM) und
+  [Verifikation](../../../reviews/2026-11-29-slice-305-verify.md) (Stand `042ea97c`, keine DoD-Verletzung, `make gates`
+  Exit 0).
+- **Was hat funktioniert:** Die Plan-Änderung zu den Befunden stand vor dem Fix im Repo und suchte nach der Aussage,
+  nicht nach der zitierten Stelle; so wurde der Frontend-Auszug mit behoben, den der Review nicht genannt hatte.
+  Die drei vorhandenen Digest-Achsen verhalten sich nach dem Umbau des Makros gleich (Verifikation).
+- **Was ging anders als geplant:** Zwei MEDIUM aus dem Review. Ein Pin auf eine Vorabversion meldete `ok`, weil der
+  Auszug den Anhang abschnitt (F-2, behoben mit `042ea97c`). Zwei Kommentare begründeten das Wort `VERALTET` noch mit
+  „anders heißt neuer“ (F-1, behoben mit `857cd0e5`). Diese zwei Commits hat die Verifikation geprüft, kein Review.
+  Umfang: 250 Zeilen hinzu, 70 weg, geschätzt waren 150 bis 220.
+- **Steering-Loop-Eintrag:** **Neuer Sensor:** sieben meldende Frische-Achsen im Nachtlauf, kein Gate. Sie melden einen
+  neuen Bau desselben Tags und, außer für `distroless`, eine abweichende Version. Sie stammen aus dem Plan, nicht aus
+  dem Steering-Loop; deshalb steht kein Zielort-Feld.
+  **Lernsignal, mit Ursache:** Die Belege aus §2 gaben den Versions-Achsen nur Pins in der Form der Reihe: den
+  gemeldeten Stand und eine verfälschte Zahl. Sie waren erfüllt, während ein Pin auf eine Vorabversion `ok` meldete,
+  **weil** der Plan die Reihe nur von der Upstream-Seite festlegte (Muster am ganzen Tag-Namen, `-rc` fällt heraus) und
+  für die Pin-Seite dieselbe Strenge nicht verlangte. Vergleicht eine Achse zwei Auszüge, nennt die DoD für **beide**
+  Seiten mindestens einen Wert außerhalb der Form und das erwartete Ergebnis. Auch nach dem Fix fehlte ein solcher Wert:
+  einer ohne Zahl (V-1).
+- **Befunde ohne Umsetzung** (Vorgabe der Welle: nur HIGH und MEDIUM; F- aus dem Review, V- aus der Verifikation):
+
+  | Befund | Was offen bleibt |
+  |---|---|
+  | V-1, LOW | Der Satz „ein Pin mit Vorabversion oder Variante meldet `VERALTET`“ ([`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), `harness/sensors/freshness-go.md` Grenze 6, `Makefile`-Kommentar) gilt nur, wenn der Tag eine Zahl in der Form der Reihe trägt. `docker/dockerfile:1`, `1-labs` und `labs` enden als `SKIP`. Heute ohne Wirkung (Pin 1.7). |
+  | V-2, Hinweis | Der Kopf von `upstream-drift.yml` sagt, keines der zwei Wörter sage, welche Seite neuer ist; `baseline-freshness` zählt dort zu den Versions-Achsen, sortiert aber. |
+  | F-3, INFO | Nicht als Grenze aufgeschrieben: Führt Upstream neue Stände unter einer anderen Tag-Form, bleibt der alte Höchstwert und die Achse meldet `ok`. |
+  | F-4, INFO | Ungemessen: `git ls-remote` läuft im Nachtlauf mit den Anmeldedaten aus dem Checkout. Würde die Anmeldung abgewiesen, wären die drei Versions-Schritte `SKIP` und grün. |
+  | F-5, INFO | Die Meldung „PINNED ist leer — SKIP“ nennt weder Achse noch Datei. |
+
+- **Nicht belegt:** ein Lauf von `upstream-drift.yml` mit den neuen Schritten (nicht gepusht); die Aufrufe von
+  `sort -V` und `timeout` auf einem BSD-Host; ein wiederholbarer Test für die Pin-Auszüge und `--git-tags` (die Belege
+  sind Handläufe, §3).
+- **Beobachtungs-Register (`../observations/`):** neu
+  [`BEO-ALL/workflow-aenderung-vor-dem-push-ungelaufen`](../observations/BEO-ALL/workflow-aenderung-vor-dem-push-ungelaufen/observation.md)
+  (Risiko 5, `offen`). Je eine `evidence/slice-305.md` in
+  [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md)
+  (`offen`, Rest `distroless`),
+  [`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)
+  (`offen`),
+  [`BEO-ALL/spec-randbedingung-ohne-test`](../observations/BEO-ALL/spec-randbedingung-ohne-test/observation.md)
+  (`offen`, jetzt über der Schwelle),
+  [`BEO-ALL/erkennungs-regex-nur-gegen-positivfaelle-getestet`](../observations/BEO-ALL/erkennungs-regex-nur-gegen-positivfaelle-getestet/observation.md)
+  (F-2),
+  [`BEO-ALL/begruendung-traegt-entscheidung-nicht`](../observations/BEO-ALL/begruendung-traegt-entscheidung-nicht/observation.md)
+  (F-1) und
+  [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
+  (V-1; die letzten drei `verkörpert`, erneut nach der Regel).
+- **Trigger:** Berührt ist der erste Re-Evaluierungs-Trigger von
+  [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) („ein Image-Update, Digest mitheben“) für Frontend und
+  BuildKit; die Antwort sind die zwei Pin-Commits. Das volle Trigger-Audit macht die Closure der Welle.
+- **Nächste Schritte, in dieser Reihenfolge:** die zwei Pin-Commits (beide `syntax`-Zeilen, `moby/buildkit` in
+  `release.yml`; Digests beim Heben neu lesen), möglichst vor dem Push. Bis dahin sind zwei Schritte des Nachtlaufs
+  nach einem Push rot. BuildKit ist erst mit dem nächsten Release-Lauf belegt. Danach der nächste Slice der Welle.
+- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für die Einträge über
+  der Schwelle (`digest-pin-ohne-frische-achse`, `eingetreten-ohne-folge-kennung`, `spec-randbedingung-ohne-test`);
+  die drei Paarungen; Push, danach im ersten Nachtlauf die drei Versions-Schritte lesen: Sie müssen `ok` oder
+  `VERALTET` zeigen, ein grüner Schritt mit `SKIP` belegt nichts.
+- **Folge-Slices:** keine neuen.
+- **Release:** keiner mit diesem Slice.
+- **Risiken aus §6:** 1 *entfallen*, 2 *weiter offen*, 3 *entfallen*, 4 *eingetreten*, 5 *weiter offen*, 6
+  *entfallen* — Begründung je Risiko in §6.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 
