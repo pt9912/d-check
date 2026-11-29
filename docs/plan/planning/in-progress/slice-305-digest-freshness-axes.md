@@ -156,6 +156,20 @@ Aussagen-Berührung steht hier gar nicht.
 | `harness/rules/docker-make-only.md` | update | `pin-freshness.sh` braucht dann neben `curl` auch `git` |
 | `Dockerfile`, `tools/archive-wave/Dockerfile`, `.github/workflows/release.yml` | nur gelesen | hier stehen die Pins; für die Builder-Images dasselbe Muster wie in `make versions` |
 
+**Plan-Änderung (2026-11-29, nach Review-Runde 1, Befunde F-1 und F-2):** Beide Befunde sind nach ihrer Aussage
+gesucht, nicht nur an der zitierten Stelle. Alle berührten Dateien stehen schon in der Tabelle.
+
+- **F-1** („ungleich heißt neuer“): die Kommentare in `tools/harness/pin-freshness.sh` (beim Urteilswort und die erste
+  Kopfzeile „meldet, wenn upstream einen NEUEREN Stand führt“) und der Kopf von `upstream-drift.yml`. Titel,
+  Hilfetexte und Zeilen, die nur die Frage einer Achse nennen („gibt es einen neueren Stand“), bleiben; die Bedeutung
+  von `VERALTET` steht in der Grenze der Sensor-Datei.
+- **F-2** (Pin-Auszug schneidet einen Anhang ab, Ergebnis `ok`): außer bei BuildKit und binfmt trifft das auch den
+  Frontend-Auszug (`1.30.0-rc1` wird zu `1.30`). Alle drei Auszüge werden gleich behandelt: Es fällt nur weg, was die
+  Reihe nicht zählt (Patch-Nummer beim Frontend, Build-Nummer bei binfmt); jeder andere Anhang bleibt am Wert. Die
+  übrigen Versions-Achsen übernehmen den Pin ganz (gezählt mit `grep -n 'PINNED=' Makefile`). Die Grenze steht in
+  [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), in
+  `harness/sensors/freshness-go.md` und im Kommentar im `Makefile`.
+
 **Größe: M** — passt in einen Lauf und eine Review-Sitzung, grob 150 bis 220 geänderte Zeilen (Verdikt, Frage 4).
 **Keine ADR:** Die Achsen sind Werkzeuge, kein Gate (Verdikt, Frage 3).
 
