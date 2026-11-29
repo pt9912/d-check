@@ -25,12 +25,13 @@ mit einem Arbeitsbaum unter `.claude/worktrees/`, when `make gates` läuft, then
 Tool-/Versions-Check und der Lauf endet mit Exit 0.*
 
 **Freigegebener Schnitt** (Auftraggeber, 2026-11-29, „ja“ auf diese Tabelle samt Empfehlungen), in dieser Reihenfolge.
-Die Zeile *nach 1* kam am selben Tag als eigener Entscheid dazu (unten, Entscheid 3):
+Die Zeilen *nach 1* und *nach 305* kamen am selben Tag als eigene Entscheide dazu (unten, Entscheide 3 und 5):
 
 | Nr | Gegenstand (Zeilen der Vorlage) | Slice |
 |---|---|---|
 | 1 | Pins: Digests für das BuildKit-Frontend und das `make tidy`-Image (A1), `harness/image-hash.txt` (A5), Go-Digest in `tools/archive-wave` samt `pinsync`-Pin (A8) | `299` <!-- d-check:ignore (Beleg-Datei, nicht versioniert) --> |
-| nach 1 | Frische-Achse: meldende Achsen für das BuildKit-Frontend, die zwei Builder-Images in `release.yml` und den `distroless`-Digest in `tools/archive-wave` — neuer Bau desselben Tags und neuere Version (Entscheid 4) | `305` |
+| nach 1 | Frische-Achse: meldende Achsen für das BuildKit-Frontend, die zwei Builder-Images in `release.yml` und den `distroless`-Digest in `tools/archive-wave` — neuer Bau desselben Tags (alle vier) und neuere Version (drei; `distroless` hat keine Versionsreihe) (Entscheid 4) | `305` |
+| nach 305 | Pin-Commits außerhalb des Slice-Umfangs: BuildKit-Frontend `docker/dockerfile` und `moby/buildkit` anheben (Entscheid 5) | ohne Slice |
 | 2 | `--version`: „kleinste Fassung: eine Zeile `d-check 0.93.0` (der vorhandene Wert `cli.version`) auf stdout, Exit 0, es wird nichts gescannt“; Anforderung ins Lastenheft, dazu Spezifikation, Hilfe, Handbuch, Test; wirkt mit dem nächsten Release | `300` |
 | 3 | Arbeitsbäume ausnehmen (5b), Handbuch-Satz zu den Globs (B1, kleinste Fassung), Beispiel-Pfade auf `specification.md` (B2, alle oder keine) | `301` |
 | 4 | Vertrauensgrenzen (4a, 4b, 7a, 7c): zuerst die Sicht, dann der Reviewer-Skill; 7b: nichts tun | `302` |
@@ -48,8 +49,15 @@ Die Zeile *nach 1* kam am selben Tag als eigener Entscheid dazu (unten, Entschei
    Den Umfang setzt Entscheid 4.
 4. **Umfang der Frische-Achse:** **„auch neuere Versionen melden“.** Die Achsen melden einen neuen Bau desselben Tags
    und eine neuere Version, weiter kein Gate. Das ersetzt die kleinste Fassung aus dem
-   [Architect-Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) (nur Digest-Achsen). Ob eine ADR
-   nötig ist, ist für diesen Umfang offen (§5).
+   [Architect-Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) (nur Digest-Achsen). Eine ADR
+   braucht dieser Umfang nicht; Versionsreihen haben drei der vier Bezüge
+   ([Verdikt zu den Frische-Achsen](../../reviews/2026-11-29-wave-99-freshness-axes-architect-verdikt.md)).
+5. **Hebung der zwei Stände, die ab Einbau `VERALTET` melden** (Frontend `1.7` gegen `1.29`, BuildKit `0.33.1` gegen
+   `0.35.1`; Entscheid vom 2026-11-29, „ja“ auf die Empfehlung): `docker/dockerfile` und `moby/buildkit` werden
+   **direkt nach `slice-305`** in eigenen kleinen Pin-Commits angehoben, möglichst vor dem nächsten Push. Das ist eine
+   freigegebene Ergänzung außerhalb des Slice-Umfangs. BuildKit ist erst mit dem nächsten Release-Lauf belegt.
+6. **`distroless` auf Debian 13** (Entscheid vom 2026-11-29, „ja“ auf die Empfehlung): **jetzt nichts tun.** Keine
+   Achse meldet die neue Debian-Suite; der Wechsel wäre ein eigener Vorgang mit Folge-ADR.
 
 **Vorgaben des Auftraggebers:** Spec-Arbeit bleibt klein (kleinste tragende Fassung, größere nur benannt). Je Slice
 höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM. Es kommt nichts dazu, was nicht freigegeben
@@ -101,7 +109,7 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 | Slice | Titel | Bezug |
 |---|---|---|
 | [slice-299](done/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md), [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) |
-| [slice-305](open/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (Größe offen, §5) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
+| [slice-305](open/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
 | [slice-300](open/slice-300-version-option.md) | Option `--version` (M) | [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel); neue Anforderung |
 | [slice-301](open/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
 | [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
@@ -113,8 +121,8 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 §Roadmap-Struktur: fünf Abschnitte.
 
-- **Reihenfolge:** 299, 305, dann 300 bis 304, ein Slice nach dem anderen. 305 setzt auf die Pins aus 299 auf. 303
-  muss vor 304 fertig sein; 304 setzt ebenfalls auf die Pins aus 299 auf.
+- **Reihenfolge:** 299, 305, die zwei Pin-Commits (§1, Entscheid 5), dann 300 bis 304, ein Slice nach dem anderen. 305
+  setzt auf die Pins aus 299 auf. 303 muss vor 304 fertig sein; 304 setzt ebenfalls auf die Pins aus 299 auf.
 - **Blockiert** nichts. Ein Release (für `--version` und B2 beim Konsumenten) ist ein eigener Vorgang danach.
 - **Wird blockiert von:** keiner Welle.
 
@@ -123,11 +131,14 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 Belege. `slice-299` pinnt weitere Digests, die kein `*-digest`-Target liest; damit erreicht der Eintrag **3×**. Der
 Kanon (`modul-06`, Eröffnung Schritt 2) sieht dafür einen eigenen Slice vor, spätestens die Welle-Closure muss dem
 Eintrag einen Ausgang geben. Der Slice ist [slice-305](open/slice-305-digest-freshness-axes.md) (§1, Entscheide 3
-und 4). Er soll den neuen Bau desselben Tags und die neuere Version melden; für welche Images eine Versions-Achse geht,
-ist offen (unten). Den Ausgang des Eintrags setzt die Welle-Closure.
+und 4). Er meldet den neuen Bau desselben Tags für alle vier Bezüge und die neuere Version für Frontend, BuildKit und
+binfmt. Den Ausgang des Eintrags setzt die Welle-Closure.
 
 Die Architect-Fragen zu `slice-299` sind im
 [Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) beantwortet.
+Die Fragen zu `slice-305` (Versionsreihen, Quelle, ADR, Größe) sind im
+[Verdikt zu den Frische-Achsen](../../reviews/2026-11-29-wave-99-freshness-axes-architect-verdikt.md) beantwortet,
+seine zwei Fragen an den Auftraggeber durch die Entscheide 5 und 6 (§1).
 [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) hat der Auftraggeber am 2026-11-29 angenommen
 (`Accepted`); das angekündigte CI-Gate fällt damit.
 
@@ -135,7 +146,6 @@ Die Architect-Fragen zu `slice-299` sind im
 
 | An | Frage | Betrifft |
 |---|---|---|
-| Architect | Welche der vier Images haben eine abfragbare Versionsreihe, und aus welcher Quelle? Ist eine ADR nötig? Passt der Slice in einen Lauf, oder wird er geteilt? Zu klären vor der Beanspruchung. | 305 |
 | Architect | Eigene Anforderung oder Kriterium an einer bestehenden? Was gilt, wenn `--version` mit anderen Optionen zusammensteht? | 300 |
 | Architect | Brauchen die Scan-Ausschlüsse für Arbeitsbäume eine ADR ([`AGENTS.md`](../../../AGENTS.md) §3.6)? | 301 |
 | Architect | ADR für das neue Gate; Ausführungsort und Soll-Quelle des Checks; trifft die neue Anforderung den globalen Ausschluss „Build-Reproduzierbarkeits-Prüfung“ im Lastenheft §5? | 304 |
@@ -156,6 +166,7 @@ der Closure-Trigger unerreichbar wird.
 - Vertrauensgrenzen des Harness selbst (Prompt-Injection über Repo-Inhalte, Rechte des Agenten, Container).
 - Das CI-Gate auf digest-stabilen Bau, das [ADR-0002](../adr/0002-distribution-ghcr-image.md) ankündigt — es wird
   nicht gebaut ([ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md), `Accepted`).
+- Der Wechsel von `distroless` auf Debian 13 (§1, Entscheid 6).
 - Code-Kommentare, die noch den alten Spezifikations-Namen tragen.
 
 ## 7. Closure-Notiz

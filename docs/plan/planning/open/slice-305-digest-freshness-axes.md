@@ -12,7 +12,10 @@ Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 **Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md),
-[ADR-0102](../../adr/0102-multi-arch-index-und-spiegel-per-index-digest.md).
+[ADR-0067](../../adr/0067-dependabot-als-hebender-kanal.md),
+[ADR-0102](../../adr/0102-multi-arch-index-und-spiegel-per-index-digest.md),
+[Architect-Verdikt zu den Frische-Achsen](../../../reviews/2026-11-29-wave-99-freshness-axes-architect-verdikt.md)
+(**keine neue ADR**).
 
 **Berührte Spec-Stellen:** [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge),
 [`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge).
@@ -36,8 +39,8 @@ zusammen mit der Begründungs-Pflicht je Punkt.
 Nachtlauf `upstream-drift.yml` ruft. Gemeldet wird **beides**: ein neuer Bau desselben Tags **und** eine neuere
 Version.
 
-Die vier Bezüge ([Architect-Verdikt](../../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md), §Aufteilung), mit
-den Tags, die am 2026-11-29 in den Dateien stehen:
+Die vier Bezüge ([Architect-Verdikt zu den Pins](../../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md),
+§Aufteilung), mit den Tags, die am 2026-11-29 in den Dateien stehen:
 
 1. `docker/dockerfile:1.7` — „beide `syntax`-Zeilen“ (den Digest setzt
    [slice-299](../done/slice-299-pin-digests-and-image-hash.md));
@@ -51,18 +54,30 @@ Grundlage: Der Auftraggeber hat den Slice am 2026-11-29 beschlossen, als Antwort
 Ebenfalls am 2026-11-29 hat er zum Umfang entschieden: **„auch neuere Versionen melden“**. Damit gilt nicht mehr die
 kleinste Fassung aus dem Verdikt (nur Digest-Achsen).
 
-**Zwei Arten von Achsen, beide nach vorhandenem Muster:**
+**Zwei Arten von Achsen:**
 
-- **Neuer Bau desselben Tags:** Vergleich des Pins mit dem Digest, den derselbe Tag heute trägt
+- **Neuer Bau desselben Tags** (alle vier Bezüge): Vergleich des Pins mit dem Digest, den derselbe Tag heute trägt
   ([`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge); Vorbild die
   `*-digest`-Targets).
-- **Neuere Version:** Vorbild sind die `freshness-*`-Targets. Sie vergleichen den Pin mit dem jüngsten Upstream-Stand
-  auf Gleichheit, ohne Versions-Ordnung; ihre Quellen sind heute der `releases/latest`-Verweis von GitHub und
-  `go.dev` ([`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge)).
+- **Neuere Version** (drei Bezüge): Quelle sind die **git-Tags** des Upstream-Repos
+  (`git ls-remote --refs --tags`), **nicht** `releases/latest`. Upstream ist der höchste Wert der Reihe (`sort -V`);
+  verglichen wird weiter auf Gleichheit
+  ([`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge)).
 
-**Nicht gemessen:** welche der vier Images eine abfragbare Versionsreihe haben und ob eine der zwei vorhandenen Quellen
-für sie passt (§4, Frage 1). Gemessen ist allein: `docker/dockerfile:1` trug am 2026-11-29 einen anderen Digest als
-`1.7` (Verdikt, M3).
+**Versionsreihen** (gemessen am 2026-11-29,
+[Verdikt](../../../reviews/2026-11-29-wave-99-freshness-axes-architect-verdikt.md), Frage 1; Muster am ganzen
+Tag-Namen verankert, `-rc` und `-labs` fallen heraus):
+
+| Bezug | Pin steht in | Pin-Wert | Reihe (Repo und Muster) | höchster Stand | beim Einbau |
+|---|---|---|---|---|---|
+| `docker/dockerfile` | beide `syntax`-Zeilen | `X.Y`, heute `1.7` | `moby/buildkit`: `dockerfile/([0-9]+\.[0-9]+)\.[0-9]+` | `1.29` | `VERALTET` |
+| `moby/buildkit` | `release.yml` | `X.Y.Z`, heute `0.33.1` | `moby/buildkit`: `v([0-9]+\.[0-9]+\.[0-9]+)` | `0.35.1` | `VERALTET` |
+| `tonistiigi/binfmt` | `release.yml` | `X.Y.Z` (QEMU), heute `10.2.3` | `tonistiigi/binfmt`: `deploy/v([0-9]+\.[0-9]+\.[0-9]+)-[0-9]+` | `10.2.3` | `ok` |
+| `distroless/static-debian12:nonroot` | `tools/archive-wave/Dockerfile` | — | **keine** | — | keine Versions-Achse |
+
+Beim Frontend zählt die Minor-Reihe; neue Patches innerhalb der Reihe bewegen den Tag und fallen an der Digest-Achse
+auf. `distroless` hat keine Tags in Versionsform; ein neuer Image-Name mit der nächsten Debian-Suite ist keine Version
+des gepinnten Tags und wird nicht als Achse nachgebaut.
 
 **Ausdrücklich NICHT in diesem Slice** — je Punkt mit Begründung:
 
@@ -71,11 +86,16 @@ für sie passt (§4, Frage 1). Gemessen ist allein: `docker/dockerfile:1` trug a
 - Keine eigene Achse für den Go-Digest in `tools/archive-wave` und an `make tidy` — der `pinsync`-Pin aus
   [slice-299](../done/slice-299-pin-digests-and-image-hash.md) hält ihn an der Wurzel, und die liest `make go-base-digest`.
 - Kein weiterer `pinsync`-Pin (über `distroless` oder die `syntax`-Zeilen) — im Verdikt nur benannt.
-- Keine Hebung eines gemeldeten Stands (Digest oder Version) — die Hebung bleibt ein bewusster Akt mit eigenem Commit.
-- `make trivy-digest` und `make freshness-trivy` bleiben außerhalb des Nachtlaufs, die vorhandenen Achsen bleiben
-  unverändert — Bestand, nicht Gegenstand.
-- Der Satz in [ADR-0102](../../adr/0102-multi-arch-index-und-spiegel-per-index-digest.md) §Konsequenzen über die
-  fehlende Achse für die Builder-Images bleibt: Er beschreibt den Stand bei ihrer Annahme (Verdikt).
+- Keine Hebung eines gemeldeten Stands (Digest oder Version) in diesem Slice — die Hebung bleibt ein bewusster Akt mit
+  eigenem Commit. Für Frontend und BuildKit ist sie freigegeben und folgt **nach** dem Slice
+  ([Welle](../wave-99-v700-adoption-and-version.md) §1).
+- Kein Wechsel von `distroless` auf Debian 13 — Entscheid des Auftraggebers vom 2026-11-29 („jetzt nichts tun“); der
+  Wechsel wäre ein eigener Vorgang mit Folge-ADR.
+- `make trivy-digest` und `make freshness-trivy` bleiben außerhalb des Nachtlaufs, die vorhandenen Achsen verhalten
+  sich unverändert — Bestand, nicht Gegenstand.
+- Die Sätze in [ADR-0102](../../adr/0102-multi-arch-index-und-spiegel-per-index-digest.md) §Konsequenzen („keine
+  Frische-Achse“) und [ADR-0067](../../adr/0067-dependabot-als-hebender-kanal.md) §Entscheidung 4 („fünf
+  Digest-Achsen“) bleiben: Sie beschreiben den Stand bei ihrer Annahme (Verdikt).
 
 ## 2. Definition of Done
 
@@ -86,20 +106,29 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
 - [ ] **Neuer Bau desselben Tags:** Je Bezug aus §1 gibt es eine meldende Achse nach dem Muster der vorhandenen
       `*-digest`-Targets: Referenz und Pin aus der Datei, die pinnt, Vergleich über `pin-freshness.sh --digest`,
-      fail-open, nicht in `make gates`. Die Frontend-Achse liest beide `syntax`-Zeilen. Beleg je Achse: Der Lauf mit
-      Netz endet mit `ok` oder `ABWEICHEND`, nicht mit `SKIP`; an einer Kopie mit verfälschtem Pin `ABWEICHEND`.
-- [ ] **Neuere Version:** Je Bezug aus §1, für den der Architect eine Versionsreihe samt Quelle benennt (§4, Frage 1),
-      gibt es eine meldende Achse nach dem Muster der vorhandenen `freshness-*`-Targets: Pin aus der Datei, die pinnt,
-      fail-open, nicht in `make gates`. Beleg je Achse: Der Lauf mit Netz endet mit `ok` oder `VERALTET`, nicht mit
-      `SKIP`; an einer Kopie mit verfälschtem Pin `VERALTET`. Für einen Bezug ohne Versionsreihe steht in der
-      Sensor-Datei, dass dort keine neuere Version gemeldet wird, und warum.
-- [ ] **Nachtlauf und Doku:** `upstream-drift.yml` ruft jede neue Achse in einem eigenen Schritt mit `if: always()`;
-      der Kopfkommentar nennt die neuen Achsen und führt die Builder-Images nicht mehr als ungewacht.
-      [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) und
-      [`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) samt Historie-Zeile, die
-      Werkzeug-Zeilen in `harness/README.md`, `harness/sensors/freshness-go.md` („Fünf Versions-Achsen“) und
-      `harness/sensors/runtime-base-digest.md` („Sechs Achsen“) führen die neuen Achsen samt ihren Grenzen. Beleg:
-      `git grep` zeigt Schritt und Target je Achse.
+      fail-open, nicht in `make gates`. Das Makro `image-digest-axis` bekommt die Datei als Parameter; die drei
+      vorhandenen Achsen verhalten sich danach gleich. Die Frontend-Achse prüft beide `syntax`-Zeilen: Meldet die erste
+      Datei, läuft die zweite trotzdem; meldet eine, ist der Exit 3 (über `make` 2). Beleg je Achse: Der Lauf mit Netz endet mit
+      `ok` oder `ABWEICHEND`, nicht mit `SKIP`; an einer Kopie mit verfälschtem Pin `ABWEICHEND`.
+- [ ] **Neuere Version:** Frontend, BuildKit und binfmt haben je eine meldende Achse über die neue Quellen-Form
+      `pin-freshness.sh --git-tags <owner/repo> <Muster mit einer Fanggruppe>` mit der Reihe aus §1; Pin aus der Datei,
+      die pinnt (der Frontend-Wert auf `X.Y` gekürzt), fail-open, nicht in `make gates`. `SKIP` mit Exit 0, wenn `git`
+      fehlt, die Abfrage scheitert, kein Tag passt oder der Pin leer ist; davor `timeout` und `GIT_TERMINAL_PROMPT=0`.
+      Belege je Achse: Der Lauf mit Netz endet mit `ok` oder `VERALTET`, nicht mit `SKIP`; an einer Kopie mit dem Pin
+      auf dem gemeldeten Stand `ok`; an einer Kopie mit verfälschtem Pin `VERALTET` (allein belegt das nichts, weil
+      zwei Achsen schon so melden). Dazu einmal: ein nicht vorhandenes Repo ergibt `SKIP`, Exit 0. Für `distroless`
+      steht in `harness/sensors/runtime-base-digest.md`, dass keine neuere Version gemeldet wird, und warum; der Satz
+      gilt auch für das Image der Wurzel.
+- [ ] **Nachtlauf und Doku:** `upstream-drift.yml` ruft jede neue Achse (vier Digest-, drei Versions-Achsen) in einem
+      eigenen Schritt mit `if: always()`; sein Kopfkommentar nennt die neuen Achsen und Zahlen und führt die
+      Builder-Images nicht mehr als ungewacht.
+      [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) (neue Quellen-Form und
+      Höchstwert) und [`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) samt
+      Historie-Zeile, die Werkzeug-Zeilen in `harness/README.md`, `harness/sensors/freshness-go.md` („Fünf
+      Versions-Achsen“) und `harness/sensors/runtime-base-digest.md` („Sechs Achsen“), der Kopf von
+      `pin-freshness.sh` („DREI QUELLEN-FORMEN“, Werkzeug je Zweig), die Kommentare über den Achsen im `Makefile` und
+      `harness/rules/docker-make-only.md` (`pin-freshness.sh` braucht dann auch `git`) führen die neuen Achsen samt
+      ihren Grenzen. Beleg: `git grep` zeigt Schritt und Target je Achse.
 - [ ] `make gates` grün.
 - [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
@@ -118,13 +147,21 @@ Aussagen-Berührung steht hier gar nicht.
 
 | Datei / Komponente | Änderungs-Art | Begründung |
 |---|---|---|
-| `Makefile` | update | die neuen Achsen samt `.PHONY` und Hilfetext; die Namen wählt die Umsetzung |
+| `Makefile` | update | sieben neue Achsen samt `.PHONY`, Hilfetext und Kommentaren; Datei-Parameter am Makro `image-digest-axis`; die Namen wählt die Umsetzung (Vorschlag im Verdikt, Frage 2) |
+| `tools/harness/pin-freshness.sh` | update | neue Quellen-Form `--git-tags` (rund 30 Zeilen) und Kopfkommentar |
 | `.github/workflows/upstream-drift.yml` | update | ein Schritt je Achse; Kopfkommentar (Zahl der Achsen, `GRENZE`) |
-| `spec/specification.md` | update | [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) und Historie-Zeile; ohne ADR-, Slice- und Wellen-Bezug ([`AGENTS.md`](../../../../AGENTS.md) §3.4) |
+| `spec/specification.md` | update | [`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) (Achsen-Liste, Quelle, Pin-Herkunft, Satz zum Nachtlauf) und Historie-Zeile; ohne ADR-, Slice- und Wellen-Bezug ([`AGENTS.md`](../../../../AGENTS.md) §3.4) |
 | `harness/README.md` | update | Werkzeug-Zeilen; `make gate-consistency` hält Index und Makefile in beide Richtungen |
-| `harness/sensors/freshness-go.md`, `harness/sensors/runtime-base-digest.md` | update | Zahl der Achsen, Quellen, Grenze |
-| `tools/harness/pin-freshness.sh` | offen | nur falls eine Versions-Achse eine Quelle oder Vergleichsform braucht, die das Skript nicht hat (§4, Frage 1) |
-| `Dockerfile`, `tools/archive-wave/Dockerfile`, `.github/workflows/release.yml` | nur gelesen | hier stehen die Pins |
+| `harness/sensors/freshness-go.md`, `harness/sensors/runtime-base-digest.md` | update | Zahl der Achsen, Quellen, Grenze; der Satz zu `distroless` |
+| `harness/rules/docker-make-only.md` | update | `pin-freshness.sh` braucht dann neben `curl` auch `git` |
+| `Dockerfile`, `tools/archive-wave/Dockerfile`, `.github/workflows/release.yml` | nur gelesen | hier stehen die Pins; für die Builder-Images dasselbe Muster wie in `make versions` |
+
+**Größe: M** — passt in einen Lauf und eine Review-Sitzung, grob 150 bis 220 geänderte Zeilen (Verdikt, Frage 4).
+**Keine ADR:** Die Achsen sind Werkzeuge, kein Gate (Verdikt, Frage 3).
+
+**Hingenommen** (Verdikt): Ein git-Tag kann kurz vor dem Image erscheinen; die Achse meldet dann zu früh, sie baut
+nichts. Hängt das Netz bei vielen Achsen, kann der Nachtlauf-Job seine 15 Minuten überschreiten; er ist dann rot,
+nicht still grün.
 
 Für Shell- oder Makefile-Achsen gibt es keinen Testlauf in `make test`; die Belege sind die Läufe aus §2.
 
@@ -135,17 +172,13 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 
 **Beim Auftraggeber beantwortet** (2026-11-29): „auch neuere Versionen melden“ (§1).
 
-**Vor der Beanspruchung** (`open` → `next`) — **offene Fragen an den Architect:**
+**Vom Architect beantwortet** (2026-11-29, vor der Beanspruchung,
+[Verdikt](../../../reviews/2026-11-29-wave-99-freshness-axes-architect-verdikt.md)):
 
-1. Welche der vier Images haben eine abfragbare Versionsreihe, aus welcher Quelle, und womit wird der Pin verglichen
-   (die Tags haben verschiedene Formen, §1)? Was gilt für ein Image ohne Versionsreihe?
-2. Ist eine ADR nötig? Das „keine ADR“ aus dem
-   [Verdikt](../../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) galt der kleinsten Fassung (meldende
-   Digest-Achsen); für die Versions-Achsen ist es nicht beantwortet
-   ([`AGENTS.md`](../../../../AGENTS.md) §3.6).
-3. Wie groß ist der Slice: Passt er in einen Lauf und eine Review-Sitzung, oder wird er geteilt?
-
-Die Antworten stehen im Verdikt und sind hier und in §2, §3 eingetragen, bevor der Slice beansprucht wird.
+1. Versionsreihen haben Frontend, BuildKit und binfmt, Quelle sind die git-Tags; `distroless` hat keine (Tabelle in
+   §1).
+2. Keine ADR.
+3. Ein Lauf, Größe M, keine Teilung.
 
 **Start** (`next` → `in-progress`): [slice-299](../done/slice-299-pin-digests-and-image-hash.md) liegt in `done/`; die drei
 Fragen sind beantwortet; `in-progress/` trägt keinen Slice.
@@ -154,7 +187,7 @@ Fragen sind beantwortet; `in-progress/` trägt keinen Slice.
 
 - `in-progress` → `next`: Der Review passt nicht in eine Sitzung — dann zuerst die Digest-Achsen, die
   Versions-Achsen als eigener Slice.
-- `in-progress` → `open`: Eine der vier Referenzen oder eine benannte Versionsquelle lässt sich nicht abfragen, und die
+- `in-progress` → `open`: Eine der vier Referenzen oder eine Versionsquelle lässt sich nicht abfragen, und die
   Ursache ist nicht in diesem Slice zu beheben.
 
 ## 5. Closure-Trigger
@@ -178,13 +211,19 @@ dasteht.
 - Für einen der vier Bezüge gibt es keine brauchbare Versionsreihe; dann bleibt dort die neuere Version ungemeldet. —
   **Ausgang:** *entfallen*, wenn jeder Bezug eine Versions-Achse mit den Belegen aus §2 hat; sonst *weiter offen* →
   [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md).
+  **Stand vor der Umsetzung:** Das tritt für `distroless` ein (Verdikt, M7); dort meldet nur die Digest-Achse.
 - Eine Versions-Achse vergleicht auf Gleichheit, ohne Versions-Ordnung
   ([`SPEC-098`](../../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge)), und meldet etwas als
-  `VERALTET`, das nicht neuer ist. — **Ausgang:** *entfallen*, wenn je Achse belegt ist, dass der gemeldete
-  Upstream-Stand zur Reihe des Pins gehört; sonst *eingetreten*.
+  `VERALTET`, das nicht neuer ist. Dagegen stehen das am ganzen Tag-Namen verankerte Muster je Reihe und der Höchstwert
+  (§1). — **Ausgang:** *entfallen*, wenn je Achse belegt ist, dass der gemeldete Upstream-Stand zur Reihe des Pins
+  gehört; sonst *eingetreten*.
 - Eine Achse meldet schon beim Einbau `ABWEICHEND` oder `VERALTET`; dann ist der Nachtlauf rot, bis jemand den Pin
   hebt, und verdeckt neue Meldungen anderer Achsen (benannt im Kopf von `upstream-drift.yml`). — **Ausgang:**
   *entfallen*, wenn alle Achsen `ok` melden; sonst *eingetreten* mit Kennung des Vorgangs, der hebt.
+  **Stand vor der Umsetzung:** Das tritt ein, sobald die Achsen stehen: Frontend (`1.7` gegen `1.29`) und BuildKit
+  (`0.33.1` gegen `0.35.1`) melden `VERALTET` (Verdikt, M5). Der Auftraggeber hat am 2026-11-29 entschieden, beide
+  direkt nach diesem Slice in eigenen kleinen Pin-Commits anzuheben, möglichst vor dem nächsten Push
+  ([Welle](../wave-99-v700-adoption-and-version.md) §1). Diese Commits haben keine Slice-Kennung.
 - Der geänderte Nachtlauf ist erst nach dem Push auf GitHub zu sehen; der Push liegt beim Auftraggeber. —
   **Ausgang:** *entfallen*, wenn ein Lauf mit den neuen Schritten beobachtet ist; sonst *weiter offen* mit Nennung in
   §7.
@@ -227,27 +266,35 @@ Hälften.
 > **Sub-Area-Wahl prüfen.** Jede Sub-Area, die der Slice als berührt führt,
 > muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
 
-**Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist der Default `*` (`Makefile`, `.github/workflows/`, `spec/`,
-`harness/`). Ob `tools/harness/` dazukommt, hängt an §4, Frage 1 (`pin-freshness.sh`); dann wird diese Prüfung neu
-geführt.
+**Vorgelagert — Sub-Area-Wahl prüfen** (neu geführt am 2026-11-29, nach dem Verdikt): berührt sind der Default `*`
+(`Makefile`, `.github/workflows/`, `spec/`, `harness/`) und die Sub-Area `tools/harness/` (`HARN`,
+`pin-freshness.sh`). `HARN` ist in [`harness/conventions.md`](../../../../harness/conventions.md#modus-deklaration-pro-sub-area)
+deklariert und erfüllt alle drei Achsen: eigene Regeln möglich und vorhanden
+([`MR-004`](../../../../harness/conventions.md#mr-004)), Skript und Sensor-Beschreibung als abgleichbares Paar, eigenes
+Verzeichnis.
 
 <!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
 
 > **Offene Beobachtungen sichten.** Das
 
 **Vorgelagert — offene Beobachtungen sichten:** Register durchgegangen (Stand 2026-11-29, Zähler = Dateien unter
-`evidence/`). Treffer:
+`evidence/`). Treffer in `*`:
 [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md)
 (offen, 3× einschließlich [slice-299](../done/slice-299-pin-digests-and-image-hash.md)),
 [`BEO-ALL/pin-bump-mirrors-ungated`](../observations/BEO-ALL/pin-bump-mirrors-ungated/observation.md) (ohne
 formgültigen Ausgang, 8×),
 [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
-(verkörpert, 4×),
+(verkörpert, 5×),
 [`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)
-(verkörpert, 22×).
+(verkörpert, 23×). Treffer in `HARN`:
+[`BEO-HARN/gnu-coreutils-annahme-bricht-auf-bsd-host`](../observations/BEO-HARN/gnu-coreutils-annahme-bricht-auf-bsd-host/observation.md)
+(offen, 1×; die neue Quellen-Form ruft `sort -V` und `timeout` — beim Umsetzen mitlesen, auf BSD ist nichts gemessen),
+[`BEO-HARN/check-latest-blind-before-pin`](../observations/BEO-HARN/check-latest-blind-before-pin/observation.md)
+(offen, 1×; anderes Skript und andere Quelle). Die zwei übrigen `HARN`-Einträge (`commit-msg`-Hook,
+`make slice-mv`) berühren diesen Gegenstand nicht.
 
 **Vorgelagert — Nachtlauf-Stand lesen** ([`MR-053`](../../../../harness/conventions.md#mr-053)):
-`make nightly-state` am 2026-11-29: `upstream-drift` grün (Lauf 2026-11-28T08:36:46Z), `image-scan` grün (Lauf
-2026-11-28T11:51:06Z). Beim Beanspruchen neu lesen.
+`make nightly-state` am 2026-11-29, beim Beanspruchen neu gelesen: `upstream-drift` grün (Lauf 2026-11-29T08:12:17Z),
+`image-scan` grün (Lauf 2026-11-28T11:51:06Z).
 
 **Modus-Begründungsblock:** alle berührten Sub-Areas GF.
