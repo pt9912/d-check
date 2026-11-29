@@ -37,7 +37,7 @@ der Nachtlauf `upstream-drift.yml` ruft.
 Die vier Bezüge ([Architect-Verdikt](../../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md), §Aufteilung):
 
 1. `docker/dockerfile:1.7` — „beide `syntax`-Zeilen“ (den Digest setzt
-   [slice-299](../open/slice-299-pin-digests-and-image-hash.md));
+   [slice-299](../next/slice-299-pin-digests-and-image-hash.md));
 2. `moby/buildkit` in `release.yml`;
 3. `tonistiigi/binfmt` in `release.yml`;
 4. der `distroless`-Digest in `tools/archive-wave/Dockerfile` (`make runtime-base-digest` liest nur die Wurzel).
@@ -60,7 +60,7 @@ obwohl neuere Versionen da sind.
 - Kein Gate und keine ADR — das Verdikt: „Der Folge-Slice braucht keine ADR: meldende Werkzeuge, kein Gate, keine
   Senkung, kein Widerspruch zu [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md).“
 - Keine eigene Achse für den Go-Digest in `tools/archive-wave` und an `make tidy` — der `pinsync`-Pin aus
-  [slice-299](../open/slice-299-pin-digests-and-image-hash.md) hält ihn an der Wurzel, und die liest `make go-base-digest`.
+  [slice-299](../next/slice-299-pin-digests-and-image-hash.md) hält ihn an der Wurzel, und die liest `make go-base-digest`.
 - Kein weiterer `pinsync`-Pin (über `distroless` oder die `syntax`-Zeilen) — im Verdikt nur benannt.
 - Keine Hebung eines gemeldeten Digests — die Hebung bleibt ein bewusster Akt mit eigenem Commit.
 - `make trivy-digest` bleibt außerhalb des Nachtlaufs, die vorhandenen Achsen bleiben unverändert — Bestand, nicht
@@ -122,7 +122,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 (neuer Bau desselben Tags), oder will er die größere (zusätzlich Versions-Achsen für diese Images)? Die Antwort steht
 hier, bevor der Slice beansprucht wird. Bei der größeren Fassung wird der Plan neu geschnitten. *Antwort: offen.*
 
-**Start** (`next` → `in-progress`): [slice-299](../open/slice-299-pin-digests-and-image-hash.md) liegt in `done/`; die Frage
+**Start** (`next` → `in-progress`): [slice-299](../next/slice-299-pin-digests-and-image-hash.md) liegt in `done/`; die Frage
 oben ist beantwortet; `in-progress/` trägt keinen Slice.
 
 **Rückführungen:**
@@ -208,7 +208,7 @@ Hälften.
 **Vorgelagert — offene Beobachtungen sichten:** Register durchgegangen (Stand 2026-11-29, Zähler = Dateien unter
 `evidence/`). Treffer:
 [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md)
-(offen, 2×; mit [slice-299](../open/slice-299-pin-digests-and-image-hash.md) 3×),
+(offen, 2×; mit [slice-299](../next/slice-299-pin-digests-and-image-hash.md) 3×),
 [`BEO-ALL/pin-bump-mirrors-ungated`](../observations/BEO-ALL/pin-bump-mirrors-ungated/observation.md) (ohne
 formgültigen Ausgang, 8×),
 [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
