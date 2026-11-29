@@ -29,8 +29,8 @@ Die Zeile *nach 1* kam am selben Tag als eigener Entscheid dazu (unten, Entschei
 
 | Nr | Gegenstand (Zeilen der Vorlage) | Slice |
 |---|---|---|
-| 1 | Pins: Digests für das BuildKit-Frontend und das `make tidy`-Image (A1), `harness/image-hash.txt` (A5), Go-Digest in `tools/archive-wave` samt `pinsync`-Pin (A8) | `299` <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
-| nach 1 | Frische-Achse: meldende Digest-Achsen für das BuildKit-Frontend, die zwei Builder-Images in `release.yml` und den `distroless`-Digest in `tools/archive-wave` | `305` |
+| 1 | Pins: Digests für das BuildKit-Frontend und das `make tidy`-Image (A1), `harness/image-hash.txt` (A5), Go-Digest in `tools/archive-wave` samt `pinsync`-Pin (A8) | `299` <!-- d-check:ignore (Beleg-Datei, nicht versioniert) --> |
+| nach 1 | Frische-Achse: meldende Achsen für das BuildKit-Frontend, die zwei Builder-Images in `release.yml` und den `distroless`-Digest in `tools/archive-wave` — neuer Bau desselben Tags und neuere Version (Entscheid 4) | `305` |
 | 2 | `--version`: „kleinste Fassung: eine Zeile `d-check 0.93.0` (der vorhandene Wert `cli.version`) auf stdout, Exit 0, es wird nichts gescannt“; Anforderung ins Lastenheft, dazu Spezifikation, Hilfe, Handbuch, Test; wirkt mit dem nächsten Release | `300` |
 | 3 | Arbeitsbäume ausnehmen (5b), Handbuch-Satz zu den Globs (B1, kleinste Fassung), Beispiel-Pfade auf `specification.md` (B2, alle oder keine) | `301` |
 | 4 | Vertrauensgrenzen (4a, 4b, 7a, 7c): zuerst die Sicht, dann der Reviewer-Skill; 7b: nichts tun | `302` |
@@ -45,9 +45,11 @@ Die Zeile *nach 1* kam am selben Tag als eigener Entscheid dazu (unten, Entschei
    (`AGENTS.md` mit 362 Zeilen): **den Text von §3.3 nach `harness/rules/` auslagern; die Schwelle 400 wird nicht
    angehoben.** Umsetzung vor Punkt 5.
 3. **Eigener Slice für die Frische-Achse** ([slice-305](open/slice-305-digest-freshness-axes.md)), direkt nach Punkt 1.
-   Geschnitten ist die kleinste Fassung aus dem
-   [Architect-Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md): nur meldende Digest-Achsen, kein
-   Gate, keine ADR. Sie melden einen neuen Bau desselben Tags, keine neuere Version.
+   Den Umfang setzt Entscheid 4.
+4. **Umfang der Frische-Achse:** **„auch neuere Versionen melden“.** Die Achsen melden einen neuen Bau desselben Tags
+   und eine neuere Version, weiter kein Gate. Das ersetzt die kleinste Fassung aus dem
+   [Architect-Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) (nur Digest-Achsen). Ob eine ADR
+   nötig ist, ist für diesen Umfang offen (§5).
 
 **Vorgaben des Auftraggebers:** Spec-Arbeit bleibt klein (kleinste tragende Fassung, größere nur benannt). Je Slice
 höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM. Es kommt nichts dazu, was nicht freigegeben
@@ -99,7 +101,7 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 | Slice | Titel | Bezug |
 |---|---|---|
 | [slice-299](in-progress/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md), [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) |
-| [slice-305](open/slice-305-digest-freshness-axes.md) | Frische-Achse für Digest-Pins ohne Leser (S) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
+| [slice-305](open/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (Größe offen, §5) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
 | [slice-300](open/slice-300-version-option.md) | Option `--version` (M) | [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel); neue Anforderung |
 | [slice-301](open/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
 | [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
@@ -120,8 +122,9 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 [`BEO-ALL/digest-pin-ohne-frische-achse`](observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md) hat zwei
 Belege. `slice-299` pinnt weitere Digests, die kein `*-digest`-Target liest; damit erreicht der Eintrag **3×**. Der
 Kanon (`modul-06`, Eröffnung Schritt 2) sieht dafür einen eigenen Slice vor, spätestens die Welle-Closure muss dem
-Eintrag einen Ausgang geben. Der Slice ist [slice-305](open/slice-305-digest-freshness-axes.md) (§1, Entscheid 3). Er
-deckt den neuen Bau desselben Tags, nicht die neuere Version; den Ausgang des Eintrags setzt die Welle-Closure.
+Eintrag einen Ausgang geben. Der Slice ist [slice-305](open/slice-305-digest-freshness-axes.md) (§1, Entscheide 3
+und 4). Er soll den neuen Bau desselben Tags und die neuere Version melden; für welche Images eine Versions-Achse geht,
+ist offen (unten). Den Ausgang des Eintrags setzt die Welle-Closure.
 
 Die Architect-Fragen zu `slice-299` sind im
 [Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) beantwortet.
@@ -130,7 +133,7 @@ Die Architect-Fragen zu `slice-299` sind im
 
 | An | Frage | Betrifft |
 |---|---|---|
-| Auftraggeber | Reicht für die Frische-Achse die kleinste Fassung, oder will er auch Versions-Achsen? Zu klären vor der Beanspruchung. | 305 |
+| Architect | Welche der vier Images haben eine abfragbare Versionsreihe, und aus welcher Quelle? Ist eine ADR nötig? Passt der Slice in einen Lauf, oder wird er geteilt? Zu klären vor der Beanspruchung. | 305 |
 | Auftraggeber | [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md): Das angekündigte CI-Gate auf digest-stabilen Bau fällt. Ein Nein ist bis zur Closure ohne Folge-ADR möglich. | 299 |
 | Architect | Eigene Anforderung oder Kriterium an einer bestehenden? Was gilt, wenn `--version` mit anderen Optionen zusammensteht? | 300 |
 | Architect | Brauchen die Scan-Ausschlüsse für Arbeitsbäume eine ADR ([`AGENTS.md`](../../../AGENTS.md) §3.6)? | 301 |
@@ -145,7 +148,7 @@ der Closure-Trigger unerreichbar wird.
 
 - Release, Tag, Push, GHCR, Release-Prep (`CHANGELOG.md`, READMEs, Handbuch-Kopf).
 - Zeile 7b in beiden Teilen; Zeile 5a (parallele Läufe).
-- Die größeren Fassungen, nur benannt: Versions-Achsen für die Images der Frische-Achse; Pin über die Versions-Zeilen
+- Die größeren Fassungen, nur benannt: Pin über die Versions-Zeilen
   in `tools/archive-wave` (A8); Tausch der Default-Globs oder mehrere Präfixe (B1); `--suggest-config` erkennt den
   Dateinamen selbst (B2); mehr Angaben in `--version`; Durchsicht aller Bedrohungen je Grenze (4a); Probe im leeren
   Kontext (A14).
