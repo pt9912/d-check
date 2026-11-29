@@ -325,25 +325,28 @@ binfmt-digest: ## Neueren Digest fuer denselben binfmt-Tag melden (Netz, NICHT i
 # waehlt die Reihe: moby/buildkit fuehrt die Frontend-Reihe (`dockerfile/`) und
 # die eigene (`v`), tonistiigi/binfmt neben `deploy/` weitere. Verglichen wird,
 # was die Reihe zaehlt: beim Frontend die Minor-Reihe `X.Y`, bei binfmt die
-# QEMU-Version `X.Y.Z` ohne Build-Nummer. GRENZE: distroless fuehrt keinen Tag
-# in Versionsform und hat keine Versions-Achse.
+# QEMU-Version `X.Y.Z` ohne Build-Nummer. Die Pin-Auszuege lassen nur die Patch-
+# (Frontend) bzw. die Build-Nummer (binfmt) weg; jeder andere Anhang am Tag
+# bleibt am Wert. GRENZE: ein Pin mit Vorabversion oder Variante (`-rc1`,
+# `-rootless`, `-labs`) meldet deshalb nie ok, sondern VERALTET. distroless
+# fuehrt keinen Tag in Versionsform und hat keine Versions-Achse.
 freshness-frontend: ## Neuere Dockerfile-Frontend-Reihe als in beiden syntax-Zeilen melden (Netz, NICHT in gates, fail-open).
 	@rc=0; for f in $(FRONTEND_FILES); do \
 	  NAME="docker/dockerfile ($$f)" \
-	    PINNED="$$(sed -nE 's|^# *syntax *= *docker/dockerfile:([0-9]+\.[0-9]+).*|\1|p' $$f | head -1)" \
+	    PINNED="$$(sed -nE 's|^# *syntax *= *docker/dockerfile:([0-9]+\.[0-9]+)(\.[0-9]+)?([^@ ]*).*|\1\3|p' $$f | head -1)" \
 	    ADVICE="syntax-Zeile in $$f heben, Tag und Digest (ADR-0011)." \
 	    bash tools/harness/pin-freshness.sh --git-tags moby/buildkit 'dockerfile/([0-9]+\.[0-9]+)\.[0-9]+' || rc=$$?; \
 	done; exit $$rc
 
 freshness-buildkit: ## Neueren buildkit-Release als den Builder-Pin in release.yml melden (Netz, NICHT in gates, fail-open).
 	@NAME='moby/buildkit' \
-	  PINNED="$$($(call release-builder-ref,moby/buildkit) | sed -nE 's/^[^:]*:v([0-9]+\.[0-9]+\.[0-9]+)[-@].*/\1/p')" \
+	  PINNED="$$($(call release-builder-ref,moby/buildkit) | sed -nE 's/^[^:]*:v([0-9]+\.[0-9]+\.[0-9]+[^@]*)@.*/\1/p')" \
 	  ADVICE='Tag und Digest von moby/buildkit in .github/workflows/release.yml heben (ADR-0011/ADR-0102).' \
 	  bash tools/harness/pin-freshness.sh --git-tags moby/buildkit 'v([0-9]+\.[0-9]+\.[0-9]+)'
 
 freshness-binfmt: ## Neuere QEMU-Version von binfmt als den Pin in release.yml melden (Netz, NICHT in gates, fail-open).
 	@NAME='tonistiigi/binfmt' \
-	  PINNED="$$($(call release-builder-ref,tonistiigi/binfmt) | sed -nE 's/^[^:]*:qemu-v([0-9]+\.[0-9]+\.[0-9]+)[-@].*/\1/p')" \
+	  PINNED="$$($(call release-builder-ref,tonistiigi/binfmt) | sed -nE -e 's/-[0-9]+@/@/' -e 's/^[^:]*:qemu-v([0-9]+\.[0-9]+\.[0-9]+[^@]*)@.*/\1/p')" \
 	  ADVICE='Tag und Digest von tonistiigi/binfmt in .github/workflows/release.yml heben (ADR-0011/ADR-0102).' \
 	  bash tools/harness/pin-freshness.sh --git-tags tonistiigi/binfmt 'deploy/v([0-9]+\.[0-9]+\.[0-9]+)-[0-9]+'
 

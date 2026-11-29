@@ -38,7 +38,10 @@ fest; diese Datei führt sie nicht ein zweites Mal.
 6. **Gezählt wird nur, was die Reihe zählt** — beim Frontend die Minor-Reihe
    `X.Y`, bei binfmt die QEMU-Version `X.Y.Z` ohne Build-Nummer. Ein neuer Patch
    oder Build bleibt hier unsichtbar; zieht er den gepinnten Image-Tag mit,
-   meldet ihn die Digest-Achse.
+   meldet ihn die Digest-Achse. Jeder **andere** Anhang am gepinnten Tag gehört
+   zum Pin-Wert: Mit Vorabversion oder Variante (`-rc1`, `-rootless`, `-labs`)
+   gepinnt, meldet die Achse nie `ok`, sondern `VERALTET` — auch bei einer
+   aktuellen Variante.
 7. **Der Pin kommt aus einer Textextraktion** — bei BuildKit und binfmt aus der
    ersten Stelle in `release.yml` außerhalb einer Kommentarzeile, die Tag
    **und** Digest nennt; ohne eine solche Stelle oder bei einem Tag ohne
