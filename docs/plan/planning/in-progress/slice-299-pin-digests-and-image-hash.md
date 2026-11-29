@@ -232,6 +232,6 @@ formgültigen Ausgang, 8×),
 
 **Vorgelagert — Nachtlauf-Stand lesen** ([`MR-053`](../../../../harness/conventions.md#mr-053)):
 `make nightly-state` am 2026-11-29: `upstream-drift` grün (Lauf 2026-11-28T08:36:46Z), `image-scan` grün (Lauf
-2026-11-28T11:51:06Z). Beim Beanspruchen neu lesen.
+2026-11-28T11:51:06Z). Beim Beanspruchen am 2026-11-29 neu gelesen: dieselben zwei Läufe, beide grün.
 
 **Modus-Begründungsblock:** alle berührten Sub-Areas GF.
