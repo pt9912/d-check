@@ -45,7 +45,7 @@ Die Zeilen *nach 1* und *nach 305* kamen am selben Tag als eigene Entscheide daz
 2. **Re-Evaluierungs-Trigger von [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md)**
    (`AGENTS.md` mit 362 Zeilen): **den Text von §3.3 nach `harness/rules/` auslagern; die Schwelle 400 wird nicht
    angehoben.** Umsetzung vor Punkt 5.
-3. **Eigener Slice für die Frische-Achse** ([slice-305](in-progress/slice-305-digest-freshness-axes.md)), direkt nach Punkt 1.
+3. **Eigener Slice für die Frische-Achse** ([slice-305](done/slice-305-digest-freshness-axes.md)), direkt nach Punkt 1.
    Den Umfang setzt Entscheid 4.
 4. **Umfang der Frische-Achse:** **„auch neuere Versionen melden“.** Die Achsen melden einen neuen Bau desselben Tags
    und eine neuere Version, weiter kein Gate. Das ersetzt die kleinste Fassung aus dem
@@ -109,7 +109,7 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 | Slice | Titel | Bezug |
 |---|---|---|
 | [slice-299](done/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md), [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) |
-| [slice-305](in-progress/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
+| [slice-305](done/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
 | [slice-300](open/slice-300-version-option.md) | Option `--version` (M) | [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel); neue Anforderung |
 | [slice-301](open/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
 | [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
@@ -130,7 +130,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 [`BEO-ALL/digest-pin-ohne-frische-achse`](observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md) hat zwei
 Belege. `slice-299` pinnt weitere Digests, die kein `*-digest`-Target liest; damit erreicht der Eintrag **3×**. Der
 Kanon (`modul-06`, Eröffnung Schritt 2) sieht dafür einen eigenen Slice vor, spätestens die Welle-Closure muss dem
-Eintrag einen Ausgang geben. Der Slice ist [slice-305](in-progress/slice-305-digest-freshness-axes.md) (§1, Entscheide 3
+Eintrag einen Ausgang geben. Der Slice ist [slice-305](done/slice-305-digest-freshness-axes.md) (§1, Entscheide 3
 und 4). Er meldet den neuen Bau desselben Tags für alle vier Bezüge und die neuere Version für Frontend, BuildKit und
 binfmt. Den Ausgang des Eintrags setzt die Welle-Closure.
 
