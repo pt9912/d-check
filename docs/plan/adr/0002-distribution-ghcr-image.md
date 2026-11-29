@@ -78,3 +78,4 @@ macht ein statisches Binary verfügbar.
 | Datum | Ereignis |
 |---|---|
 | 2026-06-10 | Proposed → Accepted (slice-001) |
+| 2026-11-29 | Teil-superseded durch [ADR-0118](0118-image-hash-lokaler-beleg-ohne-ci-gate.md): Der erste Punkt unter §Fitness Function (CI-Gate auf digest-stabilen Bau samt Beleg-Manifest) gilt nicht mehr; Entscheidung 1 bis 5 und der zweite Punkt bleiben |

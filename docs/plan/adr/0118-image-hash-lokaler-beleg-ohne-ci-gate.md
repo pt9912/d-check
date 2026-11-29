@@ -1,6 +1,6 @@
 # ADR-0118: Der Image-Hash ist ein lokaler, nicht versionierter Beleg — das CI-Gate auf digest-stabilen Bau wird nicht gebaut
 
-**Status:** Proposed
+**Status:** Accepted
 
 **Datum:** 2026-11-29
 
@@ -112,3 +112,4 @@ auch ohne ihn.
 |---|---|---|
 | 2026-11-29 | Proposed: Architect-Verdikt vor der Umsetzung; `Accepted` mit der Closure des Vorgangs, nach Review und Verifikation | slice-299 <!-- d-check:status-provenance --> |
 | 2026-11-29 | Weiter `Proposed`: Aussagen und Probe zum Build-Kontext nach einem Review-Befund neu gemessen und berichtigt; die Punkte 1 bis 4 der Entscheidung sind unverändert | slice-299 <!-- d-check:status-provenance --> |
+| 2026-11-29 | `Accepted`: Der Auftraggeber hat die ADR angenommen (Antwort „ja“ auf die Frage „ADR-0118 annehmen?“), nach Review und Verifikation | slice-299 <!-- d-check:status-provenance --> |
