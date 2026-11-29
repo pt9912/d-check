@@ -40,7 +40,7 @@ Die vier Bezüge ([Architect-Verdikt](../../../reviews/2026-11-29-wave-99-pins-a
 den Tags, die am 2026-11-29 in den Dateien stehen:
 
 1. `docker/dockerfile:1.7` — „beide `syntax`-Zeilen“ (den Digest setzt
-   [slice-299](../in-progress/slice-299-pin-digests-and-image-hash.md));
+   [slice-299](../done/slice-299-pin-digests-and-image-hash.md));
 2. `moby/buildkit:v0.33.1` in `release.yml`;
 3. `tonistiigi/binfmt:qemu-v10.2.3` in `release.yml`;
 4. `gcr.io/distroless/static-debian12:nonroot` in `tools/archive-wave/Dockerfile` (`make runtime-base-digest` liest nur
@@ -69,7 +69,7 @@ für sie passt (§4, Frage 1). Gemessen ist allein: `docker/dockerfile:1` trug a
 - Kein Gate — die Achsen melden, wie die vorhandenen `freshness-*`- und `*-digest`-Targets. Der Entscheid des
   Auftraggebers weitet, was gemeldet wird, nicht was blockiert.
 - Keine eigene Achse für den Go-Digest in `tools/archive-wave` und an `make tidy` — der `pinsync`-Pin aus
-  [slice-299](../in-progress/slice-299-pin-digests-and-image-hash.md) hält ihn an der Wurzel, und die liest `make go-base-digest`.
+  [slice-299](../done/slice-299-pin-digests-and-image-hash.md) hält ihn an der Wurzel, und die liest `make go-base-digest`.
 - Kein weiterer `pinsync`-Pin (über `distroless` oder die `syntax`-Zeilen) — im Verdikt nur benannt.
 - Keine Hebung eines gemeldeten Stands (Digest oder Version) — die Hebung bleibt ein bewusster Akt mit eigenem Commit.
 - `make trivy-digest` und `make freshness-trivy` bleiben außerhalb des Nachtlaufs, die vorhandenen Achsen bleiben
@@ -147,7 +147,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 
 Die Antworten stehen im Verdikt und sind hier und in §2, §3 eingetragen, bevor der Slice beansprucht wird.
 
-**Start** (`next` → `in-progress`): [slice-299](../in-progress/slice-299-pin-digests-and-image-hash.md) liegt in `done/`; die drei
+**Start** (`next` → `in-progress`): [slice-299](../done/slice-299-pin-digests-and-image-hash.md) liegt in `done/`; die drei
 Fragen sind beantwortet; `in-progress/` trägt keinen Slice.
 
 **Rückführungen:**
@@ -238,7 +238,7 @@ geführt.
 **Vorgelagert — offene Beobachtungen sichten:** Register durchgegangen (Stand 2026-11-29, Zähler = Dateien unter
 `evidence/`). Treffer:
 [`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md)
-(offen, 3× einschließlich [slice-299](../in-progress/slice-299-pin-digests-and-image-hash.md)),
+(offen, 3× einschließlich [slice-299](../done/slice-299-pin-digests-and-image-hash.md)),
 [`BEO-ALL/pin-bump-mirrors-ungated`](../observations/BEO-ALL/pin-bump-mirrors-ungated/observation.md) (ohne
 formgültigen Ausgang, 8×),
 [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
