@@ -111,6 +111,23 @@ Kommentar.
 Version des Digests. Das Feld `Schärft:` von [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) und
 `make versions` führen Frontend und `make tidy` weiter nicht.
 
+**Plan-Änderung (2026-11-29, vor dem Code)** — Ergebnis des Spiegel-Greps
+([`MR-025`](../../../../harness/conventions.md#mr-025)) über `pinsync`, `Doppel-Pin`, `golang:`, `syntax=` und
+`image-hash`:
+
+- **Zusätzlich zur Zeile `Makefile`:** Die Hinweistexte (`ADVICE`) von `make freshness-go` und der Digest-Achsen
+  (`image-digest-axis`) nennen für eine Go-Hebung nur den `Dockerfile`. Sie nennen ab jetzt auch
+  `tools/archive-wave/Dockerfile` und `make tidy`. Kein neues Target, kein neuer Vergleich.
+- **Nennung der Beleg-Datei:** in `harness/README.md` als eigener Absatz unter den Gate-Tabellen, nicht in einer
+  Tabellenzeile. Der Hilfetext von `make build` nennt die Datei ebenfalls.
+- **Treffer, die unverändert bleiben:** `README.md` und `README.de.md` („paired pins“ / „Doppel-Pins“) — Sache der
+  Release-Prep ([`AGENTS.md`](../../../../AGENTS.md) §5 Zeile 17) und damit ein offener Spiegel;
+  `spec/lastenheft.md`, Kriterium „Eigener Bestand“ („die zwei Pins“) — die zwei Versions-Pins gibt es weiter, der
+  Satz bleibt wahr; [ADR-0113](../../adr/0113-pinsync-modul.md) — immutabel (Verdikt, Frage 1);
+  [`MR-081`](../../../../harness/conventions.md#mr-081) — Verlauf; `harness/sensors/runtime-base-digest.md` — Messsatz zu
+  `golang:1.27.0`, die Datei gehört [slice-305](../open/slice-305-digest-freshness-axes.md);
+  `.github/dependabot.yml` — der Kommentar zu `FROM golang:` bleibt wahr.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
