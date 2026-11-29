@@ -37,8 +37,17 @@ containerd):
   kommen.
 - Mit `--provenance=false` bleibt sie bei Cache-Treffern gleich. Zwei Bauten ohne Cache (`--no-cache`,
   `--provenance=false`) liefern ein **byte-gleiches Binary**, aber **zwei verschiedene Image-IDs**.
-- Liegt die geschriebene Datei im Build-Kontext, trifft `COPY . .` den Cache nicht mehr: Die Go-Stufe wird bei jedem
-  Bau neu übersetzt.
+
+Zum Build-Kontext, gemessen am 2026-11-29 an einem Wegwerf-Klon (Stand `53f76a4a`, gleiche Umgebung):
+
+- Liegt die Datei im Build-Kontext, bricht sie den Cache von Bauten **ohne** `--iidfile`: Nach `make compile` und
+  `make build` übersetzt das nächste `make compile` die Go-Stufe neu. Mit dem Eintrag in `.dockerignore` nicht.
+- `make build` selbst ist davon nicht betroffen, auch ohne den Eintrag: `--iidfile` entfernt die alte Datei, bevor der
+  Kontext gelesen wird. Ein zweiter `make build` trifft den Cache.
+- Die Stufen von `make lint`, `make test`, `make coverage-gate` und `make abdeckung` werden ohnehin neu ausgewertet
+  (`--no-cache-filter` im `Makefile`).
+- `.git` und `.harness/state/` liegen ebenfalls im Kontext. Nach einem Commit, nach einem Neuschreiben des Git-Index
+  und nach neuem Inhalt unter `.harness/state/` übersetzt `make build` neu, auch mit dem Eintrag.
 
 ## Entscheidung
 
@@ -49,6 +58,9 @@ containerd):
    ([ADR-0011](0011-digest-pins-build-gate-images.md)).
 4. Ein CI-Gate auf digest-stabilen Bau wird **nicht** gebaut. Die Ankündigung in
    [ADR-0002](0002-distribution-ghcr-image.md) gilt insoweit nicht mehr.
+
+Der Eintrag in `.dockerignore` (Punkt 2) hat einen engen Zweck: Der Beleg, den diese Entscheidung einführt, soll nicht
+selbst ein Grund für eine Neuübersetzung sein. Gegen andere Änderungen im Kontext hält er den Cache nicht.
 
 ## Verglichene Alternativen
 
@@ -68,6 +80,10 @@ containerd):
   `arm64`-Variante, nicht der Release-Index (dessen Digest nennt der Release-Lauf).
 - Negativ, hingenommen: Ein frischer Klon hat die Datei erst nach dem ersten Bau; nach `make clean` kann sie ein
   entferntes Image nennen.
+- Negativ, hingenommen: `.git` und `.harness/state/` bleiben im Build-Kontext. Der Eintrag nützt deshalb nur zwischen
+  Bauten, zwischen denen sich dort nichts ändert. Der Preis ist eine Neuübersetzung der Go-Stufe (gemessen 6 bis 7 s);
+  die Verzeichnisse auszuschließen ist nicht Gegenstand dieser Entscheidung, und ob eine Stufe sie liest, ist nicht
+  geprüft.
 - Folgepflicht: bei `Accepted` führt der ADR-Index [ADR-0002](0002-distribution-ghcr-image.md) als teil-superseded,
   und deren `## Geschichte` bekommt eine Zeile.
 
@@ -77,7 +93,12 @@ Kein Gate. Probe beim Einbau (slice-299 <!-- d-check:status-provenance -->):
 
 | Tooling | Regel | Make-Target |
 |---|---|---|
-| Probe von Hand | der Datei-Inhalt ist gleich `docker image inspect d-check:latest --format '{{.Id}}'`; `git status` zeigt die Datei nicht; ein zweiter Bau ohne Änderung übersetzt nichts neu | `make build` |
+| Probe von Hand | der Datei-Inhalt ist gleich `docker image inspect d-check:latest --format '{{.Id}}'`; `git status` zeigt die Datei nicht; von `make compile`, `make build`, `make compile` übersetzt der dritte Lauf nichts neu | `make build` · `make compile` |
+
+Die dritte Regel prüft den Eintrag in `.dockerignore`: Ohne ihn übersetzt der dritte Lauf neu. Sie gilt nur, wenn sich
+zwischen den drei Läufen sonst nichts im Kontext ändert (kein Commit, kein Git-Befehl, der den Index neu schreibt, kein
+neuer Inhalt unter `.harness/state/`). Ein zweiter `make build` allein prüft den Eintrag nicht: Er trifft den Cache
+auch ohne ihn.
 
 ## Re-Evaluierungs-Trigger
 
@@ -90,3 +111,4 @@ Kein Gate. Probe beim Einbau (slice-299 <!-- d-check:status-provenance -->):
 | Datum | Ereignis | Verweis |
 |---|---|---|
 | 2026-11-29 | Proposed: Architect-Verdikt vor der Umsetzung; `Accepted` mit der Closure des Vorgangs, nach Review und Verifikation | slice-299 <!-- d-check:status-provenance --> |
+| 2026-11-29 | Weiter `Proposed`: Aussagen und Probe zum Build-Kontext nach einem Review-Befund neu gemessen und berichtigt; die Punkte 1 bis 4 der Entscheidung sind unverändert | slice-299 <!-- d-check:status-provenance --> |
