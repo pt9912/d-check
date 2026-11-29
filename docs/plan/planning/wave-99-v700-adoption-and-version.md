@@ -24,24 +24,30 @@ und [`AGENTS.md`](../../../AGENTS.md) §3.3 ist ausgelagert. Prüfbar ist das so
 mit einem Arbeitsbaum unter `.claude/worktrees/`, when `make gates` läuft, then läuft zuerst der
 Tool-/Versions-Check und der Lauf endet mit Exit 0.*
 
-**Freigegebener Schnitt** (Auftraggeber, 2026-11-29, „ja“ auf diese Tabelle samt Empfehlungen), in dieser Reihenfolge:
+**Freigegebener Schnitt** (Auftraggeber, 2026-11-29, „ja“ auf diese Tabelle samt Empfehlungen), in dieser Reihenfolge.
+Die Zeile *nach 1* kam am selben Tag als eigener Entscheid dazu (unten, Entscheid 3):
 
 | Nr | Gegenstand (Zeilen der Vorlage) | Slice |
 |---|---|---|
 | 1 | Pins: Digests für das BuildKit-Frontend und das `make tidy`-Image (A1), `harness/image-hash.txt` (A5), Go-Digest in `tools/archive-wave` samt `pinsync`-Pin (A8) | `299` <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| nach 1 | Frische-Achse: meldende Digest-Achsen für das BuildKit-Frontend, die zwei Builder-Images in `release.yml` und den `distroless`-Digest in `tools/archive-wave` | `305` |
 | 2 | `--version`: „kleinste Fassung: eine Zeile `d-check 0.93.0` (der vorhandene Wert `cli.version`) auf stdout, Exit 0, es wird nichts gescannt“; Anforderung ins Lastenheft, dazu Spezifikation, Hilfe, Handbuch, Test; wirkt mit dem nächsten Release | `300` |
 | 3 | Arbeitsbäume ausnehmen (5b), Handbuch-Satz zu den Globs (B1, kleinste Fassung), Beispiel-Pfade auf `specification.md` (B2, alle oder keine) | `301` |
 | 4 | Vertrauensgrenzen (4a, 4b, 7a, 7c): zuerst die Sicht, dann der Reviewer-Skill; 7b: nichts tun | `302` |
 | vor 5 | `AGENTS.md` §3.3 nach `harness/rules/` auslagern | `303` |
 | 5 | Umgebungs-Zusage, große Fassung (A3, A6, A7; A9 bis A20 folgen daraus), mit 10a und 10b | `304` |
 
-**Zwei neue Entscheide des Auftraggebers (2026-11-29, bindend):**
+**Neue Entscheide des Auftraggebers (2026-11-29, bindend):**
 
 1. **Zeile 7b, zweite Frage** (HIGH-Anker „Sicherheits-Anti-Pattern“ im Reviewer-Skill): **nicht jetzt.** Nachgetragen
    in der Vorlage, Zeile 7b.
 2. **Re-Evaluierungs-Trigger von [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md)**
    (`AGENTS.md` mit 362 Zeilen): **den Text von §3.3 nach `harness/rules/` auslagern; die Schwelle 400 wird nicht
    angehoben.** Umsetzung vor Punkt 5.
+3. **Eigener Slice für die Frische-Achse** ([slice-305](open/slice-305-digest-freshness-axes.md)), direkt nach Punkt 1.
+   Geschnitten ist die kleinste Fassung aus dem
+   [Architect-Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md): nur meldende Digest-Achsen, kein
+   Gate, keine ADR. Sie melden einen neuen Bau desselben Tags, keine neuere Version.
 
 **Vorgaben des Auftraggebers:** Spec-Arbeit bleibt klein (kleinste tragende Fassung, größere nur benannt). Je Slice
 höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM. Es kommt nichts dazu, was nicht freigegeben
@@ -58,7 +64,7 @@ dieser Welle**: Steht er in der Slice-Liste unten, ist er falsch platziert.
 - [wave-98](done/wave-98-results.md) ist geschlossen: ihre Ergebnisnotiz liegt unter `done/`.
 - Der Auftraggeber hat den Schnitt in §1 freigegeben.
 - Am Stand `153885c4`: `in-progress/` trägt nur die Roadmap, `next/` ist leer, `open/` bekommt nur die sechs Slices
-  dieser Welle. `git rev-list --left-right --count origin/main...HEAD` ergab nach `git fetch` `0 11` (nichts
+  des Eröffnungs-Schnitts (der siebte kam danach dazu, §1). `git rev-list --left-right --count origin/main...HEAD` ergab nach `git fetch` `0 11` (nichts
   nachzuholen; der Push liegt beim Auftraggeber).
 
 ## 3. Closure-Trigger (Welle schließt)
@@ -67,7 +73,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 §Wann Arbeit eine Welle braucht — der Trigger muss das *Mehr* gegenüber den
 einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
 
-- Alle sechs Slices sind `done/`.
+- Alle sieben Slices sind `done/`.
 - `make fullbuild` Exit 0 am Endstand, und noch einmal nach dem Archivieren (dort auch `completeness-check`: die neuen
   Anforderungen sind keine Waisen).
 - **Das Mehr gegenüber den Slice-DoDs**, gemessen am Endstand:
@@ -92,7 +98,8 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 
 | Slice | Titel | Bezug |
 |---|---|---|
-| [slice-299](open/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md) |
+| [slice-299](open/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md), [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) |
+| [slice-305](open/slice-305-digest-freshness-axes.md) | Frische-Achse für Digest-Pins ohne Leser (S) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
 | [slice-300](open/slice-300-version-option.md) | Option `--version` (M) | [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel); neue Anforderung |
 | [slice-301](open/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
 | [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
@@ -104,8 +111,8 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 §Roadmap-Struktur: fünf Abschnitte.
 
-- **Reihenfolge:** 299 bis 304, ein Slice nach dem anderen. 303 muss vor 304 fertig sein; 304 setzt auf die Pins aus
-  299 auf.
+- **Reihenfolge:** 299, 305, dann 300 bis 304, ein Slice nach dem anderen. 305 setzt auf die Pins aus 299 auf. 303
+  muss vor 304 fertig sein; 304 setzt ebenfalls auf die Pins aus 299 auf.
 - **Blockiert** nichts. Ein Release (für `--version` und B2 beim Konsumenten) ist ein eigener Vorgang danach.
 - **Wird blockiert von:** keiner Welle.
 
@@ -113,15 +120,18 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 [`BEO-ALL/digest-pin-ohne-frische-achse`](observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md) hat zwei
 Belege. `slice-299` pinnt weitere Digests, die kein `*-digest`-Target liest; damit erreicht der Eintrag **3×**. Der
 Kanon (`modul-06`, Eröffnung Schritt 2) sieht dafür einen eigenen Slice vor, spätestens die Welle-Closure muss dem
-Eintrag einen Ausgang geben. Ein eigener Slice ist **nicht
-freigegeben** und deshalb nicht geschnitten.
+Eintrag einen Ausgang geben. Der Slice ist [slice-305](open/slice-305-digest-freshness-axes.md) (§1, Entscheid 3). Er
+deckt den neuen Bau desselben Tags, nicht die neuere Version; den Ausgang des Eintrags setzt die Welle-Closure.
+
+Die Architect-Fragen zu `slice-299` sind im
+[Verdikt](../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) beantwortet.
 
 **Offen vor der Umsetzung:**
 
 | An | Frage | Betrifft |
 |---|---|---|
-| Auftraggeber | Welchen Ausgang bekommt die Beobachtung oben (eigener Slice für eine Frische-Achse, oder Entscheid bei der Closure)? | 299, Closure |
-| Architect | Braucht der neue `pinsync`-Pin eine ADR? Kommt der Digest an `make tidy` als dritte Quelle in diesen Pin? Wird `harness/image-hash.txt` committet oder ignoriert, und welches Target schreibt sie? | 299 <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| Auftraggeber | Reicht für die Frische-Achse die kleinste Fassung, oder will er auch Versions-Achsen? Zu klären vor der Beanspruchung. | 305 |
+| Auftraggeber | [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md): Das angekündigte CI-Gate auf digest-stabilen Bau fällt. Ein Nein ist bis zur Closure ohne Folge-ADR möglich. | 299 |
 | Architect | Eigene Anforderung oder Kriterium an einer bestehenden? Was gilt, wenn `--version` mit anderen Optionen zusammensteht? | 300 |
 | Architect | Brauchen die Scan-Ausschlüsse für Arbeitsbäume eine ADR ([`AGENTS.md`](../../../AGENTS.md) §3.6)? | 301 |
 | Architect | ADR für das neue Gate; Ausführungsort und Soll-Quelle des Checks; trifft die neue Anforderung den globalen Ausschluss „Build-Reproduzierbarkeits-Prüfung“ im Lastenheft §5? | 304 |
@@ -135,12 +145,13 @@ der Closure-Trigger unerreichbar wird.
 
 - Release, Tag, Push, GHCR, Release-Prep (`CHANGELOG.md`, READMEs, Handbuch-Kopf).
 - Zeile 7b in beiden Teilen; Zeile 5a (parallele Läufe).
-- Die größeren Fassungen, nur benannt: eine Frische-Achse für die neuen Digests (A1); Pin über die Versions-Zeilen in
-  `tools/archive-wave` (A8); Tausch der Default-Globs oder mehrere Präfixe (B1); `--suggest-config` erkennt den
+- Die größeren Fassungen, nur benannt: Versions-Achsen für die Images der Frische-Achse; Pin über die Versions-Zeilen
+  in `tools/archive-wave` (A8); Tausch der Default-Globs oder mehrere Präfixe (B1); `--suggest-config` erkennt den
   Dateinamen selbst (B2); mehr Angaben in `--version`; Durchsicht aller Bedrohungen je Grenze (4a); Probe im leeren
   Kontext (A14).
 - Vertrauensgrenzen des Harness selbst (Prompt-Injection über Repo-Inhalte, Rechte des Agenten, Container).
-- Das CI-Gate auf digest-stabilen Bau, das [ADR-0002](../adr/0002-distribution-ghcr-image.md) ankündigt.
+- Das CI-Gate auf digest-stabilen Bau, das [ADR-0002](../adr/0002-distribution-ghcr-image.md) ankündigt — es wird
+  nicht gebaut ([ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md), `Proposed`).
 - Code-Kommentare, die noch den alten Spezifikations-Namen tragen.
 
 ## 7. Closure-Notiz

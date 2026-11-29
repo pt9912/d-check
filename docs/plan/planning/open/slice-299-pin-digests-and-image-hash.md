@@ -13,6 +13,7 @@ Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 
 **Bezug:** [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md),
 [ADR-0002](../../adr/0002-distribution-ghcr-image.md), [ADR-0113](../../adr/0113-pinsync-modul.md),
+[ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) (`Proposed`),
 [`DC-QA-02`](../../../../spec/lastenheft.md#dc-qa-02--determinismus),
 [`DC-FA-PSYNC-001`](../../../../spec/lastenheft.md#dc-fa-psync-001--gleichheit-eines-wertes-an-mehreren-stellen-modul-pinsync-opt-in).
 
@@ -40,11 +41,15 @@ Grundlage: [Entscheidungsvorlage](../baseline-v700-neuerungen.md), Zeilen A1, A5
 
 **Ausdrücklich NICHT in diesem Slice:**
 
-- Keine Frische-Achse für die neuen Digests und kein neues Gate — A1 nennt als kleinste Antwort nur die Digests.
-- Kein Pin über die Versions-Zeilen in `tools/archive-wave` — der Pin aus A8 hält die zwei Digests gleich, nicht den
-  Tag zum Digest. Die größere Fassung ist nur benannt.
-- Kein CI-Gate auf digest-stabilen Bau — [ADR-0002](../../adr/0002-distribution-ghcr-image.md) kündigt es an, A5 löst
-  es nicht ein.
+- Keine Frische-Achse und kein neues `*-digest`-Target — die Achse gehört dem Folge-Slice
+  [slice-305](../open/slice-305-digest-freshness-axes.md); hier entstehen die Pins, der `pinsync`-Pin und die Beleg-Datei.
+  Kein neues Gate: A1 nennt als kleinste Antwort nur die Digests.
+- Kein Pin über die Versions-Zeilen in `tools/archive-wave` — der `pinsync`-Pin aus A8 hält die Digests gleich, nicht
+  die Version zum Digest. Die größere Fassung ist nur benannt; ebenso ein Pin über den `distroless`-Digest oder über
+  die zwei `syntax`-Zeilen.
+- Kein CI-Gate auf digest-stabilen Bau — es wird nicht gebaut
+  ([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) löst die Ankündigung aus
+  [ADR-0002](../../adr/0002-distribution-ghcr-image.md) ab, sobald sie `Accepted` ist).
 
 ## 2. Definition of Done
 
@@ -53,14 +58,21 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **A1:** Die zwei `# syntax=`-Zeilen (`Dockerfile`, `tools/archive-wave/Dockerfile`) und die Image-Zeile von
-      `make tidy` tragen den Index-Digest ([ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) Entscheidung 3).
-      Beleg: `git grep -n '^# syntax='` zeigt zwei Zeilen mit `@sha256:`; `make tidy` läuft und ändert nichts.
-- [ ] **A5:** `harness/image-hash.txt` wird beim Bau geschrieben und in `harness/README.md` genannt. Beleg: Der Inhalt <!-- d-check:ignore (geplante Datei, noch nicht angelegt) -->
-      ist gleich `docker image inspect d-check:latest --format '{{.Id}}'`.
-- [ ] **A8:** `tools/archive-wave` steht auf Version und Digest der Wurzel, und `.d-check.yml` trägt einen
-      `pinsync`-Pin über die zwei Basis-Digests. Beleg: Mit dem Pin und dem alten Stand meldet `make doc-check`
-      `pinsync-mismatch`, nach dem Heben nichts; `make archive-wave-test` Exit 0.
+- [ ] **A1:** Die zwei `# syntax=`-Zeilen (`Dockerfile`, `tools/archive-wave/Dockerfile`) tragen
+      `docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e` (Index-Digest,
+      [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) Entscheidung 3). Die Image-Zeile von `make tidy`
+      trägt **denselben** Digest wie die `FROM`-Zeile der Wurzel (`golang:$(GO_VERSION)@sha256:…`). Beide Werte beim
+      Umsetzen neu nachsehen. Beleg: `git grep -n '^# syntax='` zeigt zwei Zeilen mit `@sha256:`; `make tidy` läuft und
+      ändert nichts.
+- [ ] **A5:** `make build` schreibt die Image-ID in `harness/image-hash.txt`; die Datei steht in `.gitignore` und in <!-- d-check:ignore (geplante Datei, noch nicht angelegt) -->
+      `.dockerignore` und ist in `harness/README.md` genannt. Belege: Der Inhalt ist gleich
+      `docker image inspect d-check:latest --format '{{.Id}}'`; `git status` zeigt die Datei nicht; ein zweiter
+      `make build` ohne Änderung übersetzt nichts neu.
+- [ ] **A8:** `tools/archive-wave` steht auf Version und Digest der Wurzel (`go.mod` des Werkzeugs bleibt), und
+      `.d-check.yml` trägt **einen** `pinsync`-Pin über den Go-Digest mit **drei** Quellen (`Dockerfile`,
+      `tools/archive-wave/Dockerfile`, `Makefile`). Beleg: Stehen Pin und Digest an `make tidy`, während
+      `tools/archive-wave` noch alt ist, meldet `make doc-check` `pinsync-mismatch`; nach dem Heben 0 Befunde;
+      `make archive-wave-test` Exit 0.
 - [ ] `make gates` grün.
 - [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
@@ -80,19 +92,35 @@ Aussagen-Berührung steht hier gar nicht.
 | Datei / Komponente | Änderungs-Art | Begründung |
 |---|---|---|
 | `Dockerfile`, `tools/archive-wave/Dockerfile` | update | Frontend-Digest; im zweiten dazu Version und Basis-Digest |
-| `Makefile`, `tools/archive-wave/Makefile` | update | Digest an `make tidy`; Schreiben der Beleg-Datei; Go-Version des Werkzeugs |
-| `harness/image-hash.txt`, ggf. `.gitignore` | neu | Beleg-Datei; ob committet oder ignoriert, sagt das Architect-Verdikt <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
-| `.d-check.yml` | update | dritter `pinsync`-Pin |
-| `harness/README.md`, `harness/sensors/doc-check.md`, Hilfetext von `make doc-check` | update | Spiegel: sie nennen heute zwei Doppel-Pins ([`MR-025`](../../../../harness/conventions.md#mr-025)); Nennung der Beleg-Datei |
+| `Makefile`, `tools/archive-wave/Makefile` | update | Digest an `make tidy`; `make build` schreibt die Beleg-Datei (`--iidfile`); Go-Version des Werkzeugs |
+| `harness/image-hash.txt` | neu (nicht versioniert) | Beleg-Datei, geschrieben von `make build` ([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md)) <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| `.gitignore` | update | die Beleg-Datei wird nicht versioniert |
+| `.dockerignore` | neu | eine Zeile: Die Beleg-Datei bleibt aus dem Build-Kontext, sonst bricht der Layer-Cache <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
+| `.d-check.yml` | update | der `pinsync`-Pin mit drei Quellen; auch der Kommentar über dem `pinsync`-Block („nicht die Digests der Basis-Images“), mit Zeiger auf [ADR-0113](../../adr/0113-pinsync-modul.md) und [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) |
+| `harness/sensors/doc-check.md` | update | Grenze 5 („zwei Paare“, ungeprüfte Digests der Basis-Images) ([`MR-025`](../../../../harness/conventions.md#mr-025)) |
+| `harness/README.md`, Hilfetext von `make doc-check` | update | Spiegel: Zeile `make doc-check` („die zwei Doppel-Pins“); Nennung der Beleg-Datei mit `d-check:ignore`-Marker (im frischen Klon fehlt sie vor dem ersten Bau) |
+| [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md), [ADR-Index](../../adr/README.md), `## Geschichte` von [ADR-0002](../../adr/0002-distribution-ghcr-image.md) | update bei der Closure (Architect) | Status auf `Accepted`, Index-Eintrag, eine Zeile in der Geschichte der abgelösten ADR |
+
+Mögliche Regex-Form der Quellen (an Kopien erprobt,
+[Architect-Verdikt](../../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md), Frage 2; der Pin-Name ist frei):
+`^FROM .*golang:\$\{GO_VERSION\}@(sha256:[0-9a-f]{64})` in beiden `Dockerfile`,
+`golang:\$\(GO_VERSION\)@(sha256:[0-9a-f]{64})` im `Makefile` — dort darf genau eine Zeile treffen, auch kein
+Kommentar.
+
+**Hingenommen** (aus dem Verdikt): Wer `GO_VERSION` ohne Digest hebt oder beim Aufruf überschreibt, bekommt weiter die
+Version des Digests. Das Feld `Schärft:` von [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) und
+`make versions` führen Frontend und `make tidy` weiter nicht.
 
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 §Trigger je Lifecycle-Übergang und WIP-Limit.
 
-**Start** (`next` → `in-progress`): Das Architect-Verdikt liegt unter `docs/reviews/` und beantwortet: Braucht der
-neue Pin eine ADR? Kommt der Digest an `make tidy` als dritte Quelle in denselben Pin? Wird die Beleg-Datei committet
-oder ignoriert, und welches Target schreibt sie? `in-progress/` trägt keinen Slice.
+**Start** (`next` → `in-progress`): Das
+[Architect-Verdikt](../../../reviews/2026-11-29-wave-99-pins-architect-verdikt.md) liegt vor und beantwortet die drei
+Fragen: Der neue Pin braucht keine ADR; der Digest an `make tidy` ist die dritte Quelle desselben Pins; die
+Beleg-Datei wird ignoriert, `make build` schreibt sie
+([ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md)). `in-progress/` trägt keinen Slice.
 
 **Rückführungen:**
 
@@ -106,7 +134,9 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 §Closure- und Lerneintrag-Regeln — zwei beobachtbare Kriterien **und** ein
 Lerneintrag; ohne ihn ist der Slice nur abgelegt.
 
-DoD vollständig (§2); Review- und Verifikations-Report liegen unter `docs/reviews/`; Closure-Notiz mit Lerneintrag.
+DoD vollständig (§2); Review- und Verifikations-Report liegen unter `docs/reviews/`; Closure-Notiz mit Lerneintrag;
+der Architect hat [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) auf `Accepted` gesetzt oder der
+Auftraggeber hat abgelehnt (§6).
 **Vorgabe der Welle:** höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM.
 
 ## 6. Risiken und offene Punkte
@@ -116,25 +146,35 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 **einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
 dasteht.
 
-- Die Digests an Frontend und `make tidy` liest weder Dependabot noch ein `*-digest`-Target
+- Den neuen Frontend-Digest liest weder Dependabot noch ein `*-digest`-Target
   ([`BEO-ALL/digest-pin-ohne-frische-achse`](../observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md),
-  zwei Belege; mit diesem Slice drei). — **Ausgang:** *weiter offen* → Register; den Ausgang bei 3× klärt der
-  Auftraggeber.
-- Die Tests von `tools/archive-wave` laufen mit dem neuen Go nicht — nicht gemessen. — **Ausgang:** *entfallen*, wenn
-  `make archive-wave-test` Exit 0 ist; sonst *eingetreten*.
+  zwei Belege; mit diesem Slice drei). Der Digest an `make tidy` hängt über den `pinsync`-Pin an der Wurzel, die
+  `make go-base-digest` liest. — **Ausgang:** *eingetreten* → [slice-305](../open/slice-305-digest-freshness-axes.md). Er
+  meldet einen neuen Bau desselben Tags, keine neuere Version (dort §1).
+- Die Tests von `tools/archive-wave` laufen mit dem neuen Go nicht. Vorab an einer Kopie gemessen: Exit 0
+  (Verdikt, M5); im Repo noch zu belegen. — **Ausgang:** *entfallen*, wenn `make archive-wave-test` Exit 0 ist; sonst
+  *eingetreten*.
 - Nicht gemessen sind ein Bau mit leerem Layer-Cache und der Bau für beide Plattformen. — **Ausgang:** *entfallen*,
   wenn beides gefahren ist; sonst *weiter offen* mit Nennung in §7.
-- Eine geschriebene Beleg-Datei macht den Gate-Nachweis ungültig oder veraltet mit jedem Commit. — **Ausgang:**
-  *entfallen*, wenn nach `make gates` der Arbeitsbaum sauber ist und der Stop-Hook nicht blockt; sonst *eingetreten*.
+- Eine geschriebene Beleg-Datei macht den Gate-Nachweis ungültig, veraltet mit jedem Commit oder bricht den
+  Layer-Cache. Vorab an einer Kopie gemessen: ohne `.dockerignore` übersetzt die Go-Stufe bei jedem Bau neu, mit
+  Eintrag trifft der Cache (Verdikt, M8); im Repo noch zu belegen. — **Ausgang:** *entfallen*, wenn nach `make gates`
+  der Arbeitsbaum sauber ist, der Stop-Hook nicht blockt und der zweite Bau nichts neu übersetzt; sonst
+  *eingetreten*.
 - Ein Spiegel der Pin-Zahl bleibt stehen
   ([`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)).
   — **Ausgang:** *entfallen*, wenn Review und Verifikation keinen finden; sonst *eingetreten*.
 
+**Offen beim Auftraggeber, kein Risiko:** [ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) lässt
+das angekündigte CI-Gate fallen. Sie bleibt bis zur Closure `Proposed`; ein Nein ist bis dahin ohne Folge-ADR möglich.
+
 **Vor der Umsetzung mitlesen** (aus [wave-98](../done/wave-98-results.md)): N-1 — die gebundenen Stellen von
 [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) nennen Frontend und `make tidy` nicht; die Zeile A1 ist
-kein Verstoß gegen sie. N-2, N-3 — der Digest an `make tidy` ist eine weitere, unbewachte Stelle des Go-Digests.
-R2-1 — das angekündigte CI-Gate bleibt offen. F-12 — siehe §1. Das Trigger-Audit von wave-98 führt
-[ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) als fällig; A8 ist die Antwort darauf.
+kein Verstoß gegen sie. N-2, N-3 — der Digest an `make tidy` ist eine weitere Stelle des Go-Digests; der
+`pinsync`-Pin hält sie jetzt. R2-1 — das angekündigte CI-Gate: beantwortet durch
+[ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md). F-12 — siehe §1. Das Trigger-Audit von wave-98
+führt [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md) als fällig; A8 ist die Antwort darauf, die ADR ist
+bestätigt (Verdikt, Frage 4).
 
 ## 7. Closure-Notiz
 
@@ -172,7 +212,8 @@ Hälften.
 > muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
 
 **Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist der Default `*` (`Dockerfile`, `Makefile`,
-`tools/archive-wave/`, `.d-check.yml`, `harness/`). `tools/harness/` bleibt unberührt.
+`tools/archive-wave/`, `.d-check.yml`, `.gitignore`, `.dockerignore`, `harness/`, `docs/plan/adr/`). <!-- d-check:ignore (geplante Datei, noch nicht angelegt) -->
+`tools/harness/` bleibt unberührt.
 
 <!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
 
