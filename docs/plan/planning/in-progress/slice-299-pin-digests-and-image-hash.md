@@ -137,6 +137,15 @@ Version des Digests. Das Feld `Schärft:` von [ADR-0011](../../adr/0011-digest-p
 - Die Liste der nicht verglichenen Digests dort:
   `git grep -nE '@sha256:[0-9a-f]{64}|_DIGEST:-sha256' -- Dockerfile 'tools/*Dockerfile' 'tools/*.sh' .github/workflows a-check.mk Makefile`.
 
+**Plan-Änderung (2026-11-29, beim Beleg zu A5)** — wozu `.dockerignore` gebraucht wird, ist anders als in der
+Tabelle und in §6 beschrieben. `docker build --iidfile` entfernt die alte Datei, bevor es den Kontext liest. Ein
+zweiter `make build` trifft den Cache deshalb **auch ohne** die Zeile; er belegt sie nicht. Die Zeile wirkt bei
+Bauten ohne `--iidfile`: An einem Wegwerf-Klon (`make build`, `make compile`, `make build`, `make compile`) übersetzt
+der letzte Lauf ohne die Zeile neu und mit ihr nicht. Zusätzlicher Beleg zu A5 ist deshalb diese Folge. Die
+Entscheidung (Datei nicht im Build-Kontext) bleibt. Der Satz in
+[ADR-0118](../../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) §Kontext („bei jedem Bau neu übersetzt“) ist für
+`make build` so nicht zutreffend — Befund an den Architect, solange die ADR `Proposed` ist.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
