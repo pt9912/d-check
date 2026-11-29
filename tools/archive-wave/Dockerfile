@@ -13,10 +13,10 @@
 # Repo-Wurzel -- siehe das `archive-wave`-Target im Wurzel-Makefile.
 # ---------------------------------------------------------------------------
 
-ARG GO_VERSION=1.27.0
+ARG GO_VERSION=1.27.4
 
 # ---- deps -------------------------------------------------------------------
-FROM golang:${GO_VERSION}@sha256:4013ae0f9e7994f8535c58c811f8f863fbed38b72e0d51e6592156f758d66146 AS deps
+FROM golang:${GO_VERSION}@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666 AS deps
 
 WORKDIR /src
 ENV GOFLAGS="-mod=readonly -buildvcs=false" \

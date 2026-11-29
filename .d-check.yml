@@ -1123,11 +1123,13 @@ mentions:
     - docs/plan/adr/README.md
   match: basename
 
-# pinsync (DC-FA-PSYNC-001, ADR-0113): dieselbe Version an zwei Stellen. Beide Pins
-# stehen im Dockerfile (ARG) und im Makefile (?=); das "v?" von golangci-lint steht
-# ausserhalb der Fanggruppe, damit "v2.15.0" und "2.15.0" als gleich gelten.
+# pinsync (DC-FA-PSYNC-001, ADR-0113): derselbe Wert an mehreren Stellen. Die zwei
+# Versions-Pins stehen im Dockerfile (ARG) und im Makefile (?=); das "v?" von
+# golangci-lint steht ausserhalb der Fanggruppe, damit "v2.15.0" und "2.15.0" als
+# gleich gelten. GO_IMAGE_DIGEST haelt den Digest des Go-Images in beiden Dockerfile
+# und am tidy-Rezept des Makefile gleich (ADR-0011), nicht die Version zum Digest.
 # Gegenstand ist die Wertgleichheit, nicht die Aktualitaet (die tragen die
-# freshness-Targets) und nicht die Digests der Basis-Images.
+# freshness-Targets); die Digests anderer Images vergleicht kein Pin.
 pinsync:
   pins:
     - name: GO_VERSION
@@ -1142,3 +1144,11 @@ pinsync:
           pattern: '^ARG GOLANGCI_LINT_VERSION=v?(\S+)$'
         - file: Makefile
           pattern: '^GOLANGCI_LINT_VERSION\s*\?=\s*v?(\S+)$'
+    - name: GO_IMAGE_DIGEST
+      sources:
+        - file: Dockerfile
+          pattern: '^FROM .*golang:\$\{GO_VERSION\}@(sha256:[0-9a-f]{64})'
+        - file: tools/archive-wave/Dockerfile
+          pattern: '^FROM .*golang:\$\{GO_VERSION\}@(sha256:[0-9a-f]{64})'
+        - file: Makefile
+          pattern: 'golang:\$\(GO_VERSION\)@(sha256:[0-9a-f]{64})'

@@ -166,7 +166,7 @@ COMPLETE_FLAGS = --trace --require-complete
 # Zugleich die automatisierte DC-QA-03-Messmethode (slice-008):
 # read-only-Mount + --network none — alle Module außer external aktiv,
 # der Lauf beweist Seiteneffektfreiheit und Netzlosigkeit.
-doc-check: build ## Links, Anker, Kennungs-Linkpflicht, Referenzmatrix, Inline-Code-Pfade, Spans, Host-Pfade, Versions-Pins, Abschnitts-Invarianten, Diagramm-Kennungen, Zitate und die Gleichheit der Doppel-Pins (pinsync) via d-check selbst (Dogfooding; netzlos: DC-QA-03).
+doc-check: build ## Links, Anker, Kennungs-Linkpflicht, Referenzmatrix, Inline-Code-Pfade, Spans, Host-Pfade, Versions-Pins, Abschnitts-Invarianten, Diagramm-Kennungen, Zitate und die Gleichheit der Versions-Pins und des Go-Image-Digests (pinsync) via d-check selbst (Dogfooding; netzlos: DC-QA-03).
 	$(DCHECK_RUN)
 
 # Dogfooding-Render (kein Gate): die Requirements Traceability Matrix
@@ -249,7 +249,7 @@ baseline-verify: ## Vendorte Baseline gegen SHA256SUMS: Integrität + Manifest-D
 # bewusster Akt, und beim Go-Bump zieht das golangci-Pendant mit.
 freshness-go: ## Neuere stabile Go-Version als GO_VERSION melden (Netz, Quelle go.dev, NICHT in gates, fail-open).
 	@NAME='go' PINNED='$(GO_VERSION)' \
-	  ADVICE='GO_VERSION (Makefile) heben, Dockerfile-Digest nachziehen; das golangci-Pendant zieht mit.' \
+	  ADVICE='GO_VERSION (Makefile) heben; Digest in Dockerfile, tools/archive-wave/Dockerfile und make tidy nachziehen, in tools/archive-wave auch die Version; das golangci-Pendant zieht mit.' \
 	  bash tools/harness/pin-freshness.sh --godev
 
 freshness-golangci: ## Neueren golangci-lint-Release als GOLANGCI_LINT_VERSION melden (Netz, NICHT in gates, fail-open).
@@ -271,7 +271,7 @@ freshness-golangci: ## Neueren golangci-lint-Release als GOLANGCI_LINT_VERSION m
 image-digest-axis = @set -- $$(awk -v p='$(1)' '$$1=="FROM" { i=2; while (substr($$i,1,2)=="--") i++; if (index($$i,p)==1) { r=$$i; d=r; sub(/.*@/,"",d); sub(/@.*/,"",r); print r, d; exit } }' Dockerfile \
 	  | sed -e 's|$${GO_VERSION}|$(GO_VERSION)|' -e 's|$${GOLANGCI_LINT_VERSION}|$(GOLANGCI_LINT_VERSION)|'); \
 	NAME="$$1" PINNED="$$2" \
-	  ADVICE='Dockerfile-Digest der Stage nachziehen (ADR-0011); make versions zeigt den Stand.' \
+	  ADVICE='Dockerfile-Digest der Stage nachziehen (ADR-0011), den Go-Digest auch in tools/archive-wave/Dockerfile und make tidy; make versions zeigt den Stand.' \
 	  bash tools/harness/pin-freshness.sh --digest "$$1"
 
 runtime-base-digest: ## Neueren Digest fuer denselben Runtime-Basis-Tag melden (Netz, NICHT in gates, fail-open).
@@ -444,11 +444,15 @@ abdeckung: ## Abdeckungs-Dateien der RTM aus den Testquellen schreiben (docs/use
 # erneuert go.sum. Bewusster Akt am Dependency-Stand, kein Routine-Gate —
 # go.sum ist der Reproduzierbarkeits-Anker, die deps-Stage prüft ihn beim
 # Build (`-mod=readonly`).
+# Das Image ist das der FROM-Zeile im Dockerfile (ADR-0011): pinsync hält die
+# Digests gleich (Pin GO_IMAGE_DIGEST, .d-check.yml). Der Digest gilt, nicht
+# der Tag — ein GO_VERSION-Override wechselt das Image nicht. Kopplung: der
+# Ausdruck des Pins darf im Makefile genau eine Zeile treffen.
 tidy: ## go.mod/go.sum aufräumen (go mod tidy in Docker; Dependency-Pflege).
 	docker run --rm -u "$$(id -u):$$(id -g)" \
 	    -e HOME=/tmp -e GOCACHE=/tmp/gc -e GOMODCACHE=/tmp/gm \
 	    -e GOTOOLCHAIN=local -e GOFLAGS=-mod=mod \
-	    -v "$(CURDIR)":/src -w /src golang:$(GO_VERSION) \
+	    -v "$(CURDIR)":/src -w /src golang:$(GO_VERSION)@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666 \
 	    go mod tidy
 
 # SLICE_MV_DONE_UNTERORDNER — d-check-Anpassung · seit slice-245: d-checks done/

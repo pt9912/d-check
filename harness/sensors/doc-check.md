@@ -42,16 +42,22 @@ die automatisierte Messmethode für
    [`.d-check.yml`](../../.d-check.yml) — die vendorte Baseline und ihr Cache
    (Fremdinhalt) und die Fixtures der [Black-Box-Probe](blackbox-probe.md),
    die absichtlich kaputte Links tragen.
-5. **`pinsync` bewacht zwei Paare, nicht alle Pins** — `GO_VERSION` und
-   `GOLANGCI_LINT_VERSION` in `Dockerfile` und `Makefile`
+5. **`pinsync` bewacht drei Werte, nicht alle Pins** — `GO_VERSION` und
+   `GOLANGCI_LINT_VERSION` in `Dockerfile` und `Makefile`, dazu den Digest des
+   Go-Images in `Dockerfile`, `tools/archive-wave/Dockerfile` und am
+   `tidy`-Rezept des `Makefile`
    ([`DC-FA-PSYNC-001`](../../spec/lastenheft.md#dc-fa-psync-001--gleichheit-eines-wertes-an-mehreren-stellen-modul-pinsync-opt-in),
    [ADR-0113](../../docs/plan/adr/0113-pinsync-modul.md)). Das Modul vergleicht die
-   Werte beider Dateien auf Gleichheit; ob der Wert aktuell ist, sagen die
-   `freshness-*`-Targets, und die Digests der Basis-Images und weitere Spiegel einer
-   Pin-Hebung bleiben ungeprüft. Die Quellen liest es außerhalb der Scan-Menge
-   (`scan.roots`, `scan.ignore` gelten dort nicht). Es liest den Dateistand: das
-   `Makefile` setzt beide Werte mit `?=`, und ein Aufruf mit `GO_VERSION=…` oder eine
-   Umgebungsvariable überschreibt sie zur Laufzeit, ohne dass das Modul es sieht.
+   Werte auf Gleichheit; ob ein Wert aktuell ist, sagt es nicht. Die Digests aller
+   anderen Images (BuildKit-Frontend, Lint, Runtime-Basis, semgrep, a-check, Trivy,
+   Release-Builder) und weitere Spiegel einer Pin-Hebung bleiben ungeprüft, ebenso
+   die zwei Versions-Zeilen in `tools/archive-wave`. **Digest und Version hält kein
+   Pin zusammen:** Docker löst über den Digest auf, wer also `GO_VERSION` ohne
+   Digest hebt, baut mit dem alten Image weiter. Die Quellen liest das Modul
+   außerhalb der Scan-Menge (`scan.roots`, `scan.ignore` gelten dort nicht). Es
+   liest den Dateistand: das `Makefile` setzt beide Versionen mit `?=`, und ein
+   Aufruf mit `GO_VERSION=…` oder eine Umgebungsvariable überschreibt sie zur
+   Laufzeit, ohne dass das Modul es sieht.
 **Wie groß der Ausschnitt ist, sagt das Kommando:** `make doc-check` nennt die
 geprüfte Dateizahl in seiner Schluss-Zeile.
 
