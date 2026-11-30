@@ -44,7 +44,8 @@ func TestCLI001_VersionVorrang(t *testing.T) {
 	}
 }
 
-// DC-FA-CLI-001: ein Nutzungsfehler bleibt Exit 2 ohne Versions-Zeile.
+// DC-FA-CLI-001: ein Fehler, den das Lesen der Optionen erkennt, bleibt
+// Exit 2 ohne Versions-Zeile.
 func TestCLI001_VersionNutzungsfehler(t *testing.T) {
 	for name, args := range map[string][]string{
 		"unbekannte Option": {"--version", "--gibt-es-nicht"},

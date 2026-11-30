@@ -73,13 +73,17 @@ Reihenfolge:
 1. `-h`/`--help` geht vor: Der Parser bricht dort mit der Hilfe ab. Exit 2
    bleibt, was er davor findet (etwa eine unbekannte Option links davon oder ein
    wertnehmendes Flag ohne Wert).
-2. Nutzungsfehler bleiben Exit 2 ohne Versions-Zeile: unbekannte Option, Option
-   ohne Wert, zweites Pfad-Argument, leeres `--config`, jede unzulässige
-   Options-Kombination.
+2. Exit 2 ohne Versions-Zeile bleiben allein die Fehler, die schon das Lesen
+   der Optionen erkennt: unbekannte oder falsch geschriebene Option, Option
+   ohne Wert, ungültiger Wert eines Schalters (etwa `--json=ja`), zweites
+   Pfad-Argument, leeres `--config`, leerer `--manual`-Begriff, jede
+   unzulässige Options-Kombination.
 3. Sonst gewinnt `--version` vor `--manual`, `--print-config`, `--print-mk`,
    `--suggest-config`, `--trace`, `--commit-msg` und dem Prüflauf: eine Zeile
    `d-check <version>` auf stdout, stderr leer, Exit 0 — ohne Scan-Wurzel,
-   Konfiguration, git oder Netz.
+   Konfiguration, git oder Netz. Was erst danach auffiele (etwa unbekannter
+   Modulname, fehlende `--config`-Datei oder Quelle, ungültiges
+   `--id-prefix`), wird nicht geprüft.
 
 ### DC-FA-CLI-002.a — Modul-Auflösung
 
@@ -107,8 +111,8 @@ ihren Optionen als kommentierte Beispiele (`ids.link-policy`,
 `exempt-paths`, `<modul>.scope` u. a.). Trifft `--print-config` mit
 weiteren Optionen oder einem Pfad-Argument zusammen, gewinnt der
 Kurzschluss (die übrigen Angaben bleiben wirkungslos) — ausgenommen
-`--version`, `-h`/`--help` und Nutzungsfehler
-([DC-FA-CLI-001.a](#dc-fa-cli-001a--ablauf-eines-prüflaufs)).
+`--version`, `-h`/`--help` und die Fehler aus Punkt 2 zu `--version` in
+[DC-FA-CLI-001.a](#dc-fa-cli-001a--ablauf-eines-prüflaufs).
 
 ### DC-FA-CLI-006.a — Konfigurations-Vorschlag
 
@@ -4353,6 +4357,7 @@ steht bei ihm, nicht hier.
 
 | Datum | Änderung |
 |---|---|
+| 2026-11-30 | Nachzug nach Review an §[`DC-FA-CLI-001.a`](specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs) und §[`DC-FA-CLI-005.a`](specification.md#dc-fa-cli-005a--konfigurations-gerüst) ([`DC-FA-CLI-001`](lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) 0.116.1): statt „Nutzungsfehler“ stehen die Fehler, die mit `--version` Exit 2 bleiben; keine Verhaltensänderung |
 | 2026-11-30 | §[`DC-FA-CLI-001.a`](specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs): Reihenfolge zu `--version` ([`DC-FA-CLI-001`](lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) 0.116.0); §[`DC-FA-CLI-005.a`](specification.md#dc-fa-cli-005a--konfigurations-gerüst): `--version`, `-h`/`--help` und Nutzungsfehler vom Vorrang des `--print-config`-Kurzschlusses ausgenommen |
 | 2026-11-29 | §[7](#7-festlegungen-der-harness-werkzeuge): [`SPEC-098`](#7-festlegungen-der-harness-werkzeuge) um die Quelle der git-Tags (höchster Wert der Reihe) und die Versions-Achsen für Dockerfile-Frontend, BuildKit und binfmt erweitert; [`SPEC-099`](#7-festlegungen-der-harness-werkzeuge) um die Digest-Achsen für Dockerfile-Frontend, BuildKit, binfmt und die Runtime-Basis von `tools/archive-wave` |
 | 2026-11-24 | Nachzug nach Review an §[`DC-FA-LLEN-001.a`](specification.md#dc-fa-llen-001a--zeilenlänge-in-markdown-dateien-linelength) Schritt 4 ([`DC-FA-LLEN-001`](lastenheft.md#dc-fa-llen-001--zeilenlänge-in-markdown-dateien-modul-linelength-opt-in) 0.115.1): `tableRowLine` lesen `targets`, `planning.waves` und `structure`, nicht „die übrigen Module“ |
