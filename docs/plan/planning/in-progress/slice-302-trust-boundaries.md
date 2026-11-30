@@ -99,8 +99,8 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       Design-Review:* Berührt der Schnitt eine Vertrauensgrenze, und hat dort eine Bedrohung keinen Ausgang? — MEDIUM.
       Auf der zweiten Ebene: Der Befund nennt die Bedrohung beim Namen; „Auflösungs-Trigger: permanent“. (2) Der
       Kontext-Eingang nennt die Sicht, die aktiven ADRs der berührten `ARC-*` und die Slices in `open/`, die sie nennen
-      — samt Grenze: Heute nennt nur [ADR-0112](../../adr/0112-metrics-modul.md) eine `ARC-*`; ältere ADRs findet der
-      Reviewer darüber nicht. (3) Die Zahl „zwanzig“ in der Überschrift der Prüffragen wird gestrichen (die Tabelle
+      — samt Grenze, mit Kommando statt Zahl: Darüber findet der Reviewer nur ADRs und Slices, die eine `ARC-*` nennen
+      (Plan-Änderung in §3). (3) Die Zahl „zwanzig“ in der Überschrift der Prüffragen wird gestrichen (die Tabelle
       hat schon 21 Zeilen): zweimal in `.harness/skills/reviewer.md`, einmal in `.claude/agents/reviewer.md`. Version
       und Datum des Skills hochgezählt.
 - [ ] **ADR zu T1 bis T3:** Eine ADR akzeptiert alle drei Bedrohungen („d-check traut dem geprüften Repository; die
@@ -128,6 +128,16 @@ Aussagen-Berührung steht hier gar nicht.
 | `.harness/skills/reviewer.md` | update | 7a, 7c |
 | `.claude/agents/reviewer.md` | update | die Zahl „zwanzig“ streichen |
 | neue ADR unter `docs/plan/adr/`, `docs/plan/adr/README.md` | neu / update | T1 bis T3 akzeptiert (§1); schreibt der Architect (`Proposed`), vor der Closure |
+
+**Plan-Änderung (2026-11-30, Implementer, vor dem Schreiben):**
+
+1. Zeile [`ARC-005`](../../../../spec/architecture.md#1-komponenten-übersicht) der Tabelle nennt in *Was kreuzt* auch die **Index-Stände**: Der VCS-Adapter liest nicht nur
+   Commits, sondern auch den git-Index (`grep -n 'Storer.Index' internal/adapter/driven/git/git.go`). Es bleibt bei
+   fünf Grenzen. Gezählt am Code: `ls internal/hexagon/port/driven` (vier Ports; der Workflow-Parser bekommt Daten, die
+   über den Filesystem-Port gelesen sind) und `grep -rnE 'os\.(Args|Stdin|ReadFile|Getenv|LookupEnv|Environ)' cmd internal
+   --include=*.go | grep -v _test.go` (außerhalb der Ports: Argumente, Standardeingabe und die Message-Datei im CLI).
+2. Die Grenze des Kontext-Eingangs nennt ein Kommando statt einer Zahl: Seit [ADR-0119](../../adr/0119-checked-repository-is-trusted.md) stimmt „nur [ADR-0112](../../adr/0112-metrics-modul.md) nennt eine
+   `ARC-*`“ nicht mehr (`grep -l 'ARC-[0-9]' docs/plan/adr/*.md`).
 
 ## 4. Trigger
 
