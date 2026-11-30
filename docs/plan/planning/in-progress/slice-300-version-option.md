@@ -130,6 +130,26 @@ Wortlaut-Vorschlag für das Lastenheft: dort Frage 1. Randformen: dort Frage 2. 
 - Gate-Index [`harness/README.md`](../../../../harness/README.md), Zeile `make image-test`: bleibt unverändert, ihre
   Kennungs-Liste führt die Sensor-Seite.
 
+**Plan-Änderung (2026-11-30, Review-Befund F-1):** „Ein Nutzungsfehler bleibt Exit 2“ ist zu weit; mit `--version`
+bleiben nur die Fehler Exit 2, die schon das Lesen der Optionen erkennt. Nur der Wortlaut ändert sich. Die Aussage
+steht in `spec/lastenheft.md` (Kriterium; Version und Historie nach
+[`MR-032`](../../../../harness/conventions.md#mr-032)), `spec/specification.md`
+([`DC-FA-CLI-001.a`](../../../../spec/specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs),
+[`DC-FA-CLI-005.a`](../../../../spec/specification.md#dc-fa-cli-005a--konfigurations-gerüst), Historie),
+`docs/user/operations.md` und im Kommentar über `TestCLI001_VersionNutzungsfehler`
+(`grep -rniI 'nutzungsfehler' spec docs/user internal`). DoD und das Verdikt-Zitat oben bleiben, wie sie sind.
+
+Gezählt am Code unter `internal/adapter/driving/cli/`:
+
+- 4 Ausgänge mit Exit 2 vor `--version` (`grep -c 'return options{}, 2, true' cli.go`): Parser, zweites Pfad-Argument,
+  leeres `--config`, Kombination.
+- Kombination: 7 Fälle in `comboError` und `gitComboError`
+  (`awk '/^func comboError\(/,/^}/;/^func gitComboError\(/,/^}/' cli.go | grep -c 'case o\.'`), dazu 2 in
+  `manualComboError` (`awk '/^func manualComboError\(/,/^}/' manual.go | grep -c 'return "--manual'`: leerer Begriff,
+  anderer Modus).
+- Die Arten des Parsers (unbekannte oder falsch geschriebene Option, Option ohne Wert, ungültiger Wert eines
+  Schalters) stammen aus der Go-Standardbibliothek und sind am Image gemessen, nicht am Repo-Code gezählt.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
