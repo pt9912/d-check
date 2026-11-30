@@ -62,29 +62,29 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **5b:** Vier Zeilen in drei Dateien, Muster genau `.claude/worktrees/**`: `.d-check.yml` (`scan.ignore` und
+- [x] **5b:** Vier Zeilen in drei Dateien, Muster genau `.claude/worktrees/**`: `.d-check.yml` (`scan.ignore` und
       `citations.scope.ignore`), `.a-check.yml` (`exclude`) und `.gitignore` nehmen die Arbeitsbäume aus. Die zwei
       Kommentare in `.d-check.yml` ziehen mit (der Kopplungs-Satz am `citations`-Scope spricht von „beiden“
       Ausschlüssen). Beleg: Wegwerf-Klon mit echtem `git worktree` unter `.claude/worktrees/w1` — vorher rot, nachher
       `make gates` Exit 0, und `make semgrep` nennt dieselbe Dateizahl wie ohne Arbeitsbaum (`semgrep` wäre auch bei
       fehlender `.gitignore`-Zeile grün).
-- [ ] **B1:** Das Handbuch sagt im Abschnitt zum Modul `planning` (Wellen-Register), was bei `wave-<NN>` gilt (rund
+- [x] **B1:** Das Handbuch sagt im Abschnitt zum Modul `planning` (Wellen-Register), was bei `wave-<NN>` gilt (rund
       12 Zeilen, kein Verhalten ändert sich), in drei Fällen: ohne Glob sieht die Prüfung die `wave-`-Namen nicht, ohne
       `welle-`-Bestand daneben also 0 Befunde und Exit 0, unter `mode: one` nur mit Ruhe-Marker, und mit genau einem
       offenen `welle-`-Dokument umgekehrt (§3, Plan-Änderungen); nur `planning.waves.glob` oder nur `results-glob` gibt
       Exit 2 (Präfixe passen nicht); **beide** gesetzt prüft `wave-` (`wave-drift`, `wave-results-missing`, Exit 1 bei
       Befund) und den `welle-`-Bestand nicht mehr. Die Kennung braucht Ziffern.
-- [ ] **B2:** Alle acht Zeilen in vier Dateien nennen `spec/specification.md`, oder keine
+- [x] **B2:** Alle acht Zeilen in vier Dateien nennen `spec/specification.md`, oder keine
       ([`MR-025`](../../../../harness/conventions.md#mr-025)). Beleg: `git grep -c 'spec/spezifikation\.md'` über die
       vier Dateien aus §3 ist leer; `make test` grün.
-- [ ] `make gates` grün.
-- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+- [x] `make gates` grün.
+- [x] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
-- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
-- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
-- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+- [x] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [x] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [x] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [x] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
 
 ## 3. Plan (vor Code)
 
@@ -175,10 +175,22 @@ dasteht.
   `review-coverage` und `gates` als Ganzes. Nicht gefahren: `image-test`, `bench`, `trace-check`, `adr-check`,
   `blackbox-probe`, `selbstpruefung`. Gemessen ist nur ein sauberer Arbeitsbaum auf demselben Commit. —
   **Ausgang:** *weiter offen* → Register, falls es auftritt; sonst *entfallen* mit der Liste der gefahrenen Targets.
+  **Befund bei der Closure:** *entfallen.* Es ist nicht aufgetreten. Die
+  [Verifikation](../../../reviews/2026-11-30-slice-301-worktree-exclude-verify.md) hat am Stand `5bc56ef2` mit
+  Arbeitsbaum gefahren: `gates`, `verify-closure-notes`, `completeness-check`, `review-coverage`, `mention-coverage`,
+  je Exit 0. Für die sechs nicht gefahrenen Targets ist nichts belegt.
 - Ein Konsument mit dem alten Namen `spec/spezifikation.md` bekommt mit dem neuen Vorschlag keinen Befund (in der
   Vorlage benannt, nicht eigens gemessen). — **Ausgang:** *weiter offen*, Nennung für die Release-Prep.
+  **Befund bei der Closure:** *weiter offen.* Die
+  [Verifikation](../../../reviews/2026-11-30-slice-301-worktree-exclude-verify.md) hat es jetzt gemessen: Bei
+  `spezifikation.md` gibt der Vorschlag aus `f44fcdf9` `matrix-downward` mit Exit 1, der aus `5bc56ef2` 0 Befunde.
+  Register:
+  [`BEO-ALL/vorgeschlagener-pfad-ohne-treffer-ist-still`](../observations/BEO-ALL/vorgeschlagener-pfad-ohne-treffer-ist-still/observation.md).
+  Nennung für die Release-Prep in §7.
 - Der Ausschluss senkt ein Gate ohne Träger. — **Ausgang:** *entfallen*, wenn das Muster genau
   `.claude/worktrees/**` ist (Verdikt, §1); sonst *eingetreten*.
+  **Befund bei der Closure:** *entfallen.* Das Muster ist an allen vier Stellen das des Verdikts
+  ([Verifikation](../../../reviews/2026-11-30-slice-301-worktree-exclude-verify.md), Abschnitt 5b).
 
 ## 7. Closure-Notiz
 
@@ -194,7 +206,64 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 (`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
 übernimmt).
 
-*(Wird bei der Closure gefüllt.)*
+- **Geliefert:** Ein Arbeitsbaum unter `.claude/worktrees/` macht `make gates` nicht mehr rot (`5c088015`). Das
+  Benutzerhandbuch sagt, was bei `wave-<NN>` gilt (`6e1b359f`, `5bc56ef2`). Die Beispiel-Pfade von `--print-config` und
+  `--suggest-config`, Spezifikation und Handbuch nennen `spec/specification.md` (`92f2b813`). Belege:
+  [Review](../../../reviews/2026-11-30-slice-301-review.md) (eine Runde über `f44fcdf9..92f2b813`, 0 HIGH, 2 MEDIUM,
+  0 LOW, 0 INFO) und
+  [Verifikation](../../../reviews/2026-11-30-slice-301-worktree-exclude-verify.md) (Stand `5bc56ef2`, `make gates`
+  Exit 0, die drei Liefer-Punkte erfüllt).
+- **Nach dem Review:** `5bc56ef2`, die Einarbeitung von F-1 und F-2 in den Handbuch-Absatz, **hat kein Review
+  gesehen**. Die Verifikation hat seine Aussagen am Image nachgemessen. Das ist kein Review. Der Commit ändert nur
+  `docs/user/benutzerhandbuch.md`.
+- **Was hat funktioniert:** Jede der vier Ausschluss-Zeilen ist einzeln belegt: Ohne `scan.ignore`,
+  `citations.scope.ignore` oder den Eintrag in `.a-check.yml` wird ein Gate rot; ohne die Zeile in `.gitignore` bleibt
+  `semgrep` grün, liest aber 150 statt 75 Dateien. Die Plan-Änderungen zu B1 standen vor dem jeweiligen Commit am
+  Handbuch im Repo.
+- **Was ging anders als geplant:** Der Handbuch-Satz zu B1 brauchte zweimal weitere Bedingungen. Vor dem Code fiel auf,
+  dass „ohne Glob 0 Befunde“ unter `mode: one` nur mit Ruhe-Marker gilt (`a2457cf9`). Das Review fand danach, dass ein
+  `welle-`-Dokument daneben das Ergebnis umkehrt (F-2) und dass der Absatz nicht sagte, dass beide Globs den
+  `welle-`-Bestand nicht mehr prüfen (F-1). Beides ist behoben (`fec2d15a`, `5bc56ef2`).
+- **Steering-Loop-Eintrag:** **Geschärfte Regel**, gezählt und nicht verkörpert, deshalb kein Zielort-Feld. Eine
+  Grenz-Aussage zu einem Schalter, der zwischen zwei Schreibweisen wählt, wird vor dem Schreiben als Matrix gemessen:
+  Bestand (nur neu, nur alt, gemischt) mal Schalter (aus, an) mal Modus. Je Feld steht auch, was ein grüner Lauf dort
+  nicht mehr prüft. **Ursache:** Beide Befunde entstanden, **weil** an nur einem Bestand gemessen wurde. Die Tabelle im
+  [Verdikt](../../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md) lief unter `mode: many` mit
+  `wave-`-Namen, und die DoD übernahm sie; die erste Plan-Änderung ergänzte den Modus, nicht den `welle-`-Bestand. Die
+  Lücke aus F-1 stand schon in [ADR-0117](../../adr/0117-wellen-namen-ueber-die-konfiguration.md) und als Kommentar in
+  `.d-check.yml`.
+- **Befunde ohne Umsetzung:**
+  - Kein Test hält die Beispiel-Pfade (B2): Mit den vier Dateien auf `f44fcdf9` bleibt `make test` grün. Der Beleg ist
+    nur der `git grep`; ein Rückfall auf den alten Namen fiele keinem Sensor auf.
+  - Der Handbuch-Absatz nennt den Fall mit **zwei** offenen `welle-`-Dokumenten unter `mode: one` nicht. Er behauptet
+    dazu auch nichts Falsches (dort gilt wieder der erste Fall).
+  - `.dockerignore` nimmt die Arbeitsbäume nicht aus, und eine per `git add -f` getrackte Datei dort prüfen `d-check`
+    und a-check nicht (beides im Verdikt benannt und angenommen).
+- **Nicht belegt:** ein Arbeitsbaum auf einem anderen Stand als der Klon, die sechs Targets aus §6 (Risiko 1) mit
+  Arbeitsbaum und ein CI-Lauf auf diesen Commits (nicht gepusht).
+- **Release:** keiner mit diesem Slice. **Hinweis an die Release-Prep:** `CHANGELOG.md` nennt, dass `--print-config` und
+  `--suggest-config` jetzt `spec/specification.md` statt `spec/spezifikation.md` vorschlagen, und dazu die Folge: Wer
+  den neuen Vorschlag in ein Repo übernimmt, dessen Datei `spezifikation.md` heißt, bekommt für sie keinen
+  `matrix`-Befund mehr und auch keinen Hinweis; er muss den Pfad anpassen. Bis zum nächsten Release nennen Handbuch und
+  Spezifikation auf `main` den neuen Pfad, das empfohlene Image gibt noch den alten aus.
+- **Beobachtungs-Register (`../observations/`):** neu angelegt
+  [`BEO-ALL/vorgeschlagener-pfad-ohne-treffer-ist-still`](../observations/BEO-ALL/vorgeschlagener-pfad-ohne-treffer-ist-still/observation.md)
+  (`offen`, 1×; Risiko 2). Je eine `evidence/slice-301.md` in
+  [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
+  (`verkörpert`: erneut nach der Regel; Plan-Änderung vor dem Code und F-2) und
+  [`BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen`](../observations/BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen/observation.md)
+  (`verkörpert`: erneut; F-1). Kein neuer Beleg bei
+  [`BEO-ALL/praefix-umstellung-schaltet-waechter-der-anderen-schreibweise-ab`](../observations/BEO-ALL/praefix-umstellung-schaltet-waechter-der-anderen-schreibweise-ab/observation.md):
+  Der Slice hat keine Umstellung vorgenommen, er beschreibt die aus `slice-298`.
+- **Trigger:** Der Diff ändert weder `AGENTS.md` noch eine ADR noch `.github/`; `docs/plan/carveouts/` führt keinen
+  offenen Carveout. Das volle Trigger-Audit macht die Closure der Welle.
+- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Closure-Trigger (b) fährt den
+  Klon-Lauf mit Arbeitsbaum am Endstand erneut; Trigger (c) nennt die B2-Abweichung der Black-Box-Probe schon. Den
+  Hinweis an die Release-Prep in die Ergebnisnotiz übernehmen.
+- **Folge-Slices:** keine neuen.
+- **Risiken aus §6:** 1 *entfallen*, 2 *weiter offen*, 3 *entfallen* — Begründung je Risiko in §6.
+- **Paarungen:** kein Zielort-Feld, kein genannter Folge-Slice; die drei Register-Verzeichnisse mit Beleg aus diesem
+  Slice bestehen. Die Welle-Closure prüft sie noch einmal.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 

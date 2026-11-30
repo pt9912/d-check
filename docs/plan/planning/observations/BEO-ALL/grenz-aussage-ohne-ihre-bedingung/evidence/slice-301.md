@@ -1,0 +1,2 @@
+**Vorgang:** slice-301
+**Fund:** Nach der Verkörperung (Regel 13) erneut, zweimal am selben Handbuch-Satz zu `planning.waves` ohne Glob. „0 Befunde, Exit 0“ galt unter `mode: one` nur mit Ruhe-Marker; die Messung im Architect-Verdikt lief unter `mode: many`, und die DoD übernahm sie ohne diese Bedingung (vor dem Code behoben, `a2457cf9`). Danach fehlte, dass ein offenes `welle-`-Dokument daneben das Ergebnis umkehrt (Review F-2, behoben mit `5bc56ef2`).

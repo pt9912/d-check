@@ -1,0 +1,2 @@
+**Vorgang:** slice-301
+**Fund:** Die Beispiel-Pfade von `--print-config` und `--suggest-config` nennen jetzt `spec/specification.md` statt `spec/spezifikation.md`. Gemessen an zwei Mini-Repos mit einem Abwärtsverweis Lastenheft → Spezifikation: Bei `spezifikation.md` gibt der Vorschlag des Images aus `f44fcdf9` `matrix-downward` mit Exit 1, der aus `5bc56ef2` 0 Befunde; bei `specification.md` umgekehrt. Kein Test hält die Beispiel-Pfade.

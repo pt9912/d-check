@@ -1,0 +1,2 @@
+**Vorgang:** slice-301
+**Fund:** Der Handbuch-Absatz nannte, was ohne Glob und mit nur einem Glob gilt, nicht aber die größte Lücke: Mit beiden Globs auf `wave-` wird der `welle-`-Bestand nicht mehr geprüft — derselbe Bestand gibt mit den Defaults 3 Befunde, mit beiden Globs 0 (Review F-1, behoben mit `5bc56ef2`). Die Lücke stand schon in [ADR-0117](../../../../../adr/0117-wellen-namen-ueber-die-konfiguration.md) und als Kommentar in `.d-check.yml`.
