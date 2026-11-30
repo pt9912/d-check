@@ -17,7 +17,7 @@ mit `ARC-*` führt); Baseline-Regelwerk `modul-04-adrs.md` §Bedrohung, Grenze, 
 
 **Berührte Spec-Stellen:** `spec/architecture.md`, neuer Abschnitt §6 mit den `ARC-*` aus §1 und §3.
 
-**Verantwortlich:** —
+**Verantwortlich:** pt9912
 
 **Autor:** pt9912. **Datum:** 2026-11-29.
 
