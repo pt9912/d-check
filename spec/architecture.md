@@ -155,3 +155,16 @@ sequenceDiagram
 Der Kern wirft keine I/O-Fehler selbst — sie erreichen ihn als
 Port-Ergebnisse; das geprüfte Repository wird nie beschrieben
 ([`DC-QA-03`](lastenheft.md#dc-qa-03--seiteneffektfreiheit-und-netzwerk-sparsamkeit)).
+
+## 6. Vertrauensgrenzen und Datenflüsse
+
+Eine Vertrauensgrenze liegt dort, wo Daten oder Steuerung von außen nach innen kommen.
+Die Tabelle führt Grenzen, keine Bedrohungen und keinen Minderungsstand; was nur hinausgeht (Bericht, Patch, erzeugtes Gerüst), führt sie nicht.
+
+| Grenze | Außen | Innen | Was kreuzt |
+|---|---|---|---|
+| `ARC-001` | Aufrufer (Mensch, git-Hook, CI) | CLI | Argumente, Optionen; Commit-Message aus Datei oder Standardeingabe |
+| `ARC-003` | geprüftes Repository | Kern | Verzeichnisbaum, Dateinamen, Inhalte, symbolische Links |
+| `ARC-006` / `ARC-008` | Konfiguration aus dem geprüften Repository | Kern | **Steuerung:** Modulwahl (auch die Netz-Module), Muster, Pfade, URLs |
+| `ARC-004` / `ARC-009` | fremde Server | Kern | Statuscode, Weiterleitung, Antwort-Inhalt (hinaus gehen URLs aus dem Repository) |
+| `ARC-005` / `ARC-010` | git-Verzeichnis des geprüften Repositorys | Kern | Commit- und Index-Stände, Pfade, Inhalte, Messages |
