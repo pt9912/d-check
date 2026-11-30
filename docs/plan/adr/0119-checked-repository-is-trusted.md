@@ -89,10 +89,12 @@ Wir akzeptieren T1, T2 und T3.
 
 - Der Aufruf muss von außerhalb der geprüften Änderung kommen. Stehen `Makefile`, `d-check.mk` oder der Workflow in der
   Änderung, setzt ihr Autor die Grenze selbst.
-- **Eigene Konfiguration:** `--config` nimmt nur eine Datei innerhalb der Wurzel, keinen Link. Die CI löscht nach dem
-  Checkout, was unter dem gewählten Namen in der Wurzel liegt (`rm -rf`), kopiert ihre Datei von außerhalb dorthin und
-  ruft `--config <name>` auf. Ohne das Löschen schreibt `cp` durch einen Link des Autors in eine vorhandene Datei
-  außerhalb des Baums.
+- **Eigene Konfiguration:** `--config` nimmt nur eine Datei innerhalb der Wurzel, keinen Link. Der gewählte Name muss
+  ein Dateiname direkt in der Wurzel sein, ohne Verzeichnisanteil. Die CI löscht nach dem Checkout, was unter diesem
+  Namen in der Wurzel liegt (`rm -rf`), kopiert ihre Datei von außerhalb dorthin und ruft `--config <name>` auf. Ohne
+  das Löschen schreibt `cp` durch einen Link des Autors in eine vorhandene Datei außerhalb des Baums. Mit
+  Verzeichnisanteil (`ci/own.yml`) folgen `rm -rf` und `cp` einem Link `ci` des Autors: Gemessen wurde eine
+  gleichnamige Datei außerhalb des Baums gelöscht und durch die eigene ersetzt; erst `d-check` brach ab (Exit 2).
 - Die eigene Datei nicht über `.d-check.yml` einhängen: Ist `.d-check.yml` im Repository ein Link, wird die eigene
   Datei nicht gelesen, und ohne Meldung gelten die Vorgaben (gemessen: Exit 0). Fehlt `.d-check.yml`, startet bei nur
   lesend eingehängtem Repository der Container nicht.
