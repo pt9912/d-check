@@ -215,8 +215,9 @@ reproduzierbare Läufe auf den Image-Digest (siehe
 Repository und ist kein Prüfer dagegen. Dessen `.d-check.yml` kann die
 Netz-Module einschalten; symbolische Links und konfigurierte Pfade können
 Dateien außerhalb lesen lassen, Teile davon erscheinen in den Befunden; und
-Steuerzeichen aus dem Repository erreichen die Ausgabe. Wer ein fremdes
-Repository trotzdem prüft, etwa Änderungen Dritter in der CI, begrenzt den
+Steuerzeichen aus dem Repository erreichen die Ausgabe. **Ein grüner Lauf sagt
+dort nichts:** Das Repository kann die Prüfung selbst abschalten. Wer ein fremdes
+Repository trotzdem prüft, begrenzt den
 Schaden über den Aufruf: `--network none`, nur das Repository und nur lesend
 einhängen, keine Zugangsdaten in den Container geben (auch nicht unter
 `.git/`), den Arbeitsspeicher begrenzen und die Ausgabe wie fremden Text
