@@ -69,7 +69,8 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       `make gates` Exit 0, und `make semgrep` nennt dieselbe Dateizahl wie ohne Arbeitsbaum (`semgrep` wäre auch bei
       fehlender `.gitignore`-Zeile grün).
 - [ ] **B1:** Das Handbuch sagt im Abschnitt zum Modul `planning` (Wellen-Register), was bei `wave-<NN>` gilt (rund
-      8 Zeilen, kein Verhalten ändert sich), in drei Fällen: ohne Glob 0 Befunde und Exit 0; nur `planning.waves.glob`
+      8 Zeilen, kein Verhalten ändert sich), in drei Fällen: ohne Glob sieht die Prüfung die `wave-`-Namen nicht, also 0
+      Befunde und Exit 0, unter `mode: one` nur mit Ruhe-Marker (§3, Plan-Änderung); nur `planning.waves.glob`
       oder nur `results-glob` gibt Exit 2 (Präfixe passen nicht); **beide** gesetzt prüft (`wave-drift`,
       `wave-results-missing`, Exit 1 bei Befund). Die Kennung braucht Ziffern.
 - [ ] **B2:** Alle acht Zeilen in vier Dateien nennen `spec/specification.md`, oder keine
@@ -98,6 +99,23 @@ Aussagen-Berührung steht hier gar nicht.
 | `spec/specification.md` | update | B2 (zwei Zeilen) und Historie-Zeile (ohne den alten Pfad im Wortlaut) |
 | `internal/adapter/driving/cli/config_template.go` | update | B2: `--print-config` |
 | `internal/hexagon/core/app/suggest.go` | update | B2: `--suggest-config` |
+
+**Plan-Änderung (2026-11-30, Implementer, vor dem Code):** Der erste Fall von B1 gilt nicht ohne Bedingung. Gemessen
+mit `d-check:latest` aus `f44fcdf9` an Wegwerf-Verzeichnissen (`--network none`): `waves.dir` gesetzt, ein Dokument
+`wave-99-x.md`, eine Register-Zeile `wave-98` ohne Notiz, kein `glob`.
+
+| `mode` | Ruhe-Marker | Ergebnis |
+|---|---|---|
+| `many` | steht | 0 Befunde, Exit 0 |
+| `many` | fehlt, ein Slice liegt | 0 Befunde, Exit 0 |
+| `one` (Default) | steht | 0 Befunde, Exit 0 |
+| `one` (Default) | fehlt, ein Slice liegt | `wave-drift`, Exit 1 |
+
+Ursache, am Code gelesen: `waveDrift` vergleicht den Aktiv-Status mit der Zahl der erkannten Dokumente, und ohne `glob`
+ist sie null. Das Handbuch nennt die Bedingung mit
+([`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)).
+Fall zwei (Exit 2) und Fall drei (`wave-drift`, `wave-results-missing`, Exit 1) sind so gemessen wie geplant; ein
+`wave-cache-warmup.md` ohne Ziffern ergibt mit beiden Globs 0 Befunde. Dateien und Umfang bleiben.
 
 ## 4. Trigger
 
