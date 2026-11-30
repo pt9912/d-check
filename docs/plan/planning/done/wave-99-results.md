@@ -125,4 +125,7 @@ Stand `c82cd4dd`:
 - `make gates` Exit 0 in einem Wegwerf-Klon mit echtem Arbeitsbaum unter `.claude/worktrees/`.
 - `make blackbox-probe REF=153885c4`: byte-identisch über 20 Vergleiche. Hilfe, `--manual`, `--print-config` und
   `--suggest-config` deckt die Probe nicht ab.
-- Die Läufe nach dem Archivieren stehen unten.
+- Nach dem Archivieren: `make fullbuild` Exit 0, Image-Hash
+  `sha256:0eefa36ac027e9cbd8f9337fab187b037ba9a072b6378e1606cb44cf60e0260f`, 58 Anforderungen, 0 Waisen.
+- Paarungen: die vier Zielorte tragen `seit wave-99`; kein Folge-Slice genannt; die vier Register-Verzeichnisse
+  führen Belege.
