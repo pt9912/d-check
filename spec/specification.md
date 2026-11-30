@@ -66,6 +66,21 @@ Datei-Symlink erreichbare Markdown-Datei ist **keine** Kandidatin, in keinem
 Modul (Symlink-Ablehnung,
 [`DC-FA-LINK-002`](lastenheft.md#dc-fa-link-002--symlink-ablehnung)).
 
+**`--version`**
+([`DC-FA-CLI-001`](lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel)),
+Reihenfolge:
+
+1. `-h`/`--help` geht vor: Der Parser bricht dort mit der Hilfe ab. Exit 2
+   bleibt, was er davor findet (etwa eine unbekannte Option links davon oder ein
+   wertnehmendes Flag ohne Wert).
+2. Nutzungsfehler bleiben Exit 2 ohne Versions-Zeile: unbekannte Option, Option
+   ohne Wert, zweites Pfad-Argument, leeres `--config`, jede unzulässige
+   Options-Kombination.
+3. Sonst gewinnt `--version` vor `--manual`, `--print-config`, `--print-mk`,
+   `--suggest-config`, `--trace`, `--commit-msg` und dem Prüflauf: eine Zeile
+   `d-check <version>` auf stdout, stderr leer, Exit 0 — ohne Scan-Wurzel,
+   Konfiguration, git oder Netz.
+
 ### DC-FA-CLI-002.a — Modul-Auflösung
 
 Effektive Module = (`modules` aus Config, sonst `DEFAULT_MODULES`)
@@ -91,7 +106,9 @@ es führt die aktiven Default-Einstellungen und die übrigen Module mit
 ihren Optionen als kommentierte Beispiele (`ids.link-policy`,
 `exempt-paths`, `<modul>.scope` u. a.). Trifft `--print-config` mit
 weiteren Optionen oder einem Pfad-Argument zusammen, gewinnt der
-Kurzschluss (die übrigen Angaben bleiben wirkungslos).
+Kurzschluss (die übrigen Angaben bleiben wirkungslos) — ausgenommen
+`--version`, `-h`/`--help` und Nutzungsfehler
+([DC-FA-CLI-001.a](#dc-fa-cli-001a--ablauf-eines-prüflaufs)).
 
 ### DC-FA-CLI-006.a — Konfigurations-Vorschlag
 
@@ -4336,6 +4353,7 @@ steht bei ihm, nicht hier.
 
 | Datum | Änderung |
 |---|---|
+| 2026-11-30 | §[`DC-FA-CLI-001.a`](specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs): Reihenfolge zu `--version` ([`DC-FA-CLI-001`](lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) 0.116.0); §[`DC-FA-CLI-005.a`](specification.md#dc-fa-cli-005a--konfigurations-gerüst): `--version`, `-h`/`--help` und Nutzungsfehler vom Vorrang des `--print-config`-Kurzschlusses ausgenommen |
 | 2026-11-29 | §[7](#7-festlegungen-der-harness-werkzeuge): [`SPEC-098`](#7-festlegungen-der-harness-werkzeuge) um die Quelle der git-Tags (höchster Wert der Reihe) und die Versions-Achsen für Dockerfile-Frontend, BuildKit und binfmt erweitert; [`SPEC-099`](#7-festlegungen-der-harness-werkzeuge) um die Digest-Achsen für Dockerfile-Frontend, BuildKit, binfmt und die Runtime-Basis von `tools/archive-wave` |
 | 2026-11-24 | Nachzug nach Review an §[`DC-FA-LLEN-001.a`](specification.md#dc-fa-llen-001a--zeilenlänge-in-markdown-dateien-linelength) Schritt 4 ([`DC-FA-LLEN-001`](lastenheft.md#dc-fa-llen-001--zeilenlänge-in-markdown-dateien-modul-linelength-opt-in) 0.115.1): `tableRowLine` lesen `targets`, `planning.waves` und `structure`, nicht „die übrigen Module“ |
 | 2026-11-24 | §[`DC-FA-LLEN-001.a`](specification.md#dc-fa-llen-001a--zeilenlänge-in-markdown-dateien-linelength) Schritt 4, „Nicht Gegenstand“, „Grenzen, am Gegenstand gelesen“ und die Schema-Zeile `linelength.exempt-tables` in §2 ([`DC-FA-LLEN-001`](lastenheft.md#dc-fa-llen-001--zeilenlänge-in-markdown-dateien-modul-linelength-opt-in) 0.115.0): die Ausnahme (b) fragt „ist die Zeile Teil einer Tabelle und deshalb nicht umbrechbar“ und nimmt auch eine `\|`-Zeile mit null bis drei Leerzeichen (U+0020) davor aus; die Frage schließt `tableRowLine` ein, `tableRowLine` bleibt unverändert, `targets`, `planning.waves` und `structure` lesen eine eingerückte Zeile weiter nicht als Tabellenzeile. Die Grenzen nennen vier und mehr Leerzeichen, Tab, U+00A0, `> \|`, die eingerückte Zeile im Zaun, `- \| a \| b \|` und die Tabelle unter `10. ` mit ihrer Bedingung |
