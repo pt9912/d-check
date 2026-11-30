@@ -120,7 +120,7 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 | [slice-305](done/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
 | [slice-300](done/slice-300-version-option.md) | Option `--version` (M) | Kriterium an [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) |
 | [slice-301](done/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
-| [slice-302](next/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10`; neue ADR (Entscheid 7) |
+| [slice-302](in-progress/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10`; neue ADR (Entscheid 7) |
 | [slice-303](open/slice-303-move-agents-section-3-3.md) | `AGENTS.md` §3.3 auslagern (S) | [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md) |
 | [slice-304](open/slice-304-environment-promise-and-tool-check.md) | Umgebungs-Zusage und Tool-/Versions-Check (L) | neue Anforderung, neue ADR |
 

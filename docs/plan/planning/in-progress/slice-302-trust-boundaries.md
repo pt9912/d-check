@@ -203,22 +203,23 @@ Hälften.
 > **Sub-Area-Wahl prüfen.** Jede Sub-Area, die der Slice als berührt führt,
 > muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
 
-**Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist nur der Default `*` (`spec/architecture.md`, `.harness/skills/`).
+**Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist nur der Default `*` (`spec/architecture.md`, `.harness/skills/`,
+`.claude/agents/`, `docs/plan/adr/`).
 
 <!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
 
 > **Offene Beobachtungen sichten.** Das
 
-**Vorgelagert — offene Beobachtungen sichten:** Register durchgegangen (Stand 2026-11-29). Treffer:
+**Vorgelagert — offene Beobachtungen sichten:** Register durchgegangen (Stand 2026-11-30). Treffer:
 [`BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen`](../observations/BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen/observation.md)
-(verkörpert, 20×),
+(verkörpert, 21×),
 [`BEO-ALL/citation-stretched-beyond-scope`](../observations/BEO-ALL/citation-stretched-beyond-scope/observation.md)
 (verkörpert, 21×),
 [`BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass`](../observations/BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass/observation.md)
 (offen, 2×; kleinste Fassung, siehe §1).
 
 **Vorgelagert — Nachtlauf-Stand lesen** ([`MR-053`](../../../../harness/conventions.md#mr-053)):
-`make nightly-state` am 2026-11-29: `upstream-drift` grün (Lauf 2026-11-28T08:36:46Z), `image-scan` grün (Lauf
-2026-11-28T11:51:06Z). Beim Beanspruchen neu lesen.
+`make nightly-state` beim Beanspruchen am 2026-11-30: `upstream-drift` grün (Lauf 2026-11-29T08:12:17Z),
+`image-scan` grün (Lauf 2026-11-29T11:59:29Z).
 
 **Modus-Begründungsblock:** alle berührten Sub-Areas GF.
