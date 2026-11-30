@@ -2374,6 +2374,15 @@ Wellen-Kennung in der Abschnitts-Prosa als Zeiger — halten Sie erklärenden
 Text dort kennungsfrei. Ein anderer Wert als `one`/`many` — auch der
 explizit leere String — bricht mit Exit 2 ab.
 
+**Namen mit `wave-<NN>`.** Die Defaults erwarten `welle-<NN>`. Ohne Glob
+erkennt die Wellen-Prüfung weder Dateien noch Registerzeilen mit `wave-` und
+meldet zu ihnen nichts (0 Befunde, Exit 0) — unter `mode: one` nur, solange der
+Ruhe-Marker steht; fehlt er, meldet sie `wave-drift`. Nur `waves.glob` oder nur
+`waves.results-glob` auf `wave-` bricht mit Exit 2 ab (die Präfixe passen nicht
+zusammen). Erst **beide** (`'wave-*.md'` und `'wave-*-results.md'`) prüfen:
+`wave-drift`, `wave-results-missing` und die übrigen Aussagen, bei Befund
+Exit 1. Die Kennung braucht Ziffern: `wave-cache-warmup` wird nicht erkannt.
+
 Nur `roadmap` ist Pflicht;
 `heading`/`marker`/`slice-glob` sind für abweichende Layouts überschreibbar:
 
