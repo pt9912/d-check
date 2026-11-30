@@ -4,6 +4,31 @@ Alle nennenswerten Änderungen an diesem Projekt werden in dieser Datei
 dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionierung folgt [SemVer](https://semver.org/lang/de/).
 
+## [0.94.0] — 2026-11-30
+
+### Added
+
+- **`d-check --version`** gibt eine Zeile `d-check <version>` aus und endet mit Exit 0, ohne zu scannen
+  ([`DC-FA-CLI-001`](spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel), Lastenheft 0.116.2). Exit 2 bleiben
+  Fehler, die schon das Lesen der Optionen erkennt; `--help` geht vor.
+
+### Changed
+
+- **`--print-config` und `--suggest-config` schlagen `spec/specification.md` vor** statt `spec/spezifikation.md`. Wer
+  den neuen Vorschlag in ein Repo übernimmt, dessen Datei noch `spezifikation.md` heißt, bekommt für sie keinen
+  `matrix`-Befund mehr und auch keinen Hinweis; der Pfad ist anzupassen.
+- **`--manual` gibt die Spezifikation unter dem neuen Namen aus:** Die Kopfzeile lautet
+  `==> spec/specification.md:<n>`. Wer auf `==> spec/spezifikation.md:` filtert, muss das anpassen.
+- Handbuch: was die Wellen-Prüfung bei `wave-<NN>`-Namen sieht, und ein Hinweis zu Repositorys, denen man nicht
+  traut ([ADR-0119](docs/plan/adr/0119-checked-repository-is-trusted.md): `d-check` traut dem geprüften Repository).
+
+### Changed (Repo-intern)
+
+- Go-Basis-Image neu gebaut, Dockerfile-Frontend 1.29, `moby/buildkit` 0.35.1; Digests an Frontend und `make tidy`;
+  meldende Frische-Achsen für Digest-Pins ohne Leser ([ADR-0011](docs/plan/adr/0011-digest-pins-build-gate-images.md)).
+- Baseline `v7.0.0`; die Spezifikation heißt [`spec/specification.md`](spec/specification.md); neue Wellen heißen
+  `wave-<NN>` ([ADR-0117](docs/plan/adr/0117-wellen-namen-ueber-die-konfiguration.md)).
+
 ## [0.93.0] — 2026-11-24
 
 ### Added

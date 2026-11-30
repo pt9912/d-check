@@ -327,7 +327,7 @@ spec, and both are measured, not asserted:
   gate run — with the [self-configuration](.d-check.yml) fully
   built out (**thirteen** modules incl. reference matrix, span artifacts,
   host-path hygiene, version-pin consistency, structure invariants,
-  diagram identifiers, verbatim citations and value equality of paired pins).
+  diagram identifiers, verbatim citations and value equality of repeated pins).
 - **Container native-identical:** the image's finding output and exit code
   are byte-identical to native execution, tested automatically per platform
   (`linux/amd64`, `linux/arm64`)
@@ -345,7 +345,7 @@ works for both registries)
 ([`DC-FA-DIST-002`](spec/lastenheft.md#dc-fa-dist-002--docker-hub-spiegel)):
 
 ```bash
-docker run --rm -v "$PWD:/repo:ro" ghcr.io/pt9912/d-check:v0.93.0
+docker run --rm -v "$PWD:/repo:ro" ghcr.io/pt9912/d-check:v0.94.0
 ```
 
 CI pipelines pin to the digest from the release notes rather than to
