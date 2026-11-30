@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+**Welle:** [`wave-99-v700-adoption-and-version`](wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md),
 [ADR-0067](../../adr/0067-dependabot-als-hebender-kanal.md),
@@ -88,7 +88,7 @@ des gepinnten Tags und wird nicht als Achse nachgebaut.
 - Kein weiterer `pinsync`-Pin (über `distroless` oder die `syntax`-Zeilen) — im Verdikt nur benannt.
 - Keine Hebung eines gemeldeten Stands (Digest oder Version) in diesem Slice — die Hebung bleibt ein bewusster Akt mit
   eigenem Commit. Für Frontend und BuildKit ist sie freigegeben und folgt **nach** dem Slice
-  ([Welle](../wave-99-v700-adoption-and-version.md) §1).
+  ([Welle](wave-99-v700-adoption-and-version.md) §1).
 - Kein Wechsel von `distroless` auf Debian 13 — Entscheid des Auftraggebers vom 2026-11-29 („jetzt nichts tun“); der
   Wechsel wäre ein eigener Vorgang mit Folge-ADR.
 - `make trivy-digest` und `make freshness-trivy` bleiben außerhalb des Nachtlaufs, die vorhandenen Achsen verhalten
@@ -248,13 +248,13 @@ dasteht.
   **Stand vor der Umsetzung:** Das tritt ein, sobald die Achsen stehen: Frontend (`1.7` gegen `1.29`) und BuildKit
   (`0.33.1` gegen `0.35.1`) melden `VERALTET` (Verdikt, M5). Der Auftraggeber hat am 2026-11-29 entschieden, beide
   direkt nach diesem Slice in eigenen kleinen Pin-Commits anzuheben, möglichst vor dem nächsten Push
-  ([Welle](../wave-99-v700-adoption-and-version.md) §1). Diese Commits haben keine Slice-Kennung.
+  ([Welle](wave-99-v700-adoption-and-version.md) §1). Diese Commits haben keine Slice-Kennung.
   **Befund bei der Closure:** *eingetreten.* `make freshness-frontend` (1.7 gegen 1.29) und `make freshness-buildkit`
   (0.33.1 gegen 0.35.1) melden `VERALTET`; alle zehn Digest-Achsen und die Achse für binfmt melden `ok`
   ([Verifikation](../../../reviews/2026-11-29-slice-305-verify.md)). Der Vorgang, der hebt: die zwei vom Auftraggeber am
   2026-11-29 freigegebenen Pin-Commits (Frontend, `moby/buildkit`) nach
   [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md)
-  ([Welle](../wave-99-v700-adoption-and-version.md) §1, Entscheid 5). Sie folgen direkt nach dieser Closure und stehen
+  ([Welle](wave-99-v700-adoption-and-version.md) §1, Entscheid 5). Sie folgen direkt nach dieser Closure und stehen
   bei ihr noch aus. Es gibt dafür weder Carveout noch Folge-Slice-Kennung
   ([`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)).
 - Der geänderte Nachtlauf ist erst nach dem Push auf GitHub zu sehen; der Push liegt beim Auftraggeber. —
@@ -342,7 +342,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 - **Nächste Schritte, in dieser Reihenfolge:** die zwei Pin-Commits (beide `syntax`-Zeilen, `moby/buildkit` in
   `release.yml`; Digests beim Heben neu lesen), möglichst vor dem Push. Bis dahin sind zwei Schritte des Nachtlaufs
   nach einem Push rot. BuildKit ist erst mit dem nächsten Release-Lauf belegt. Danach der nächste Slice der Welle.
-- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für die Einträge über
+- **Aufgaben für die Closure von [`wave-99`](wave-99-v700-adoption-and-version.md):** Ausgang für die Einträge über
   der Schwelle (`digest-pin-ohne-frische-achse`, `eingetreten-ohne-folge-kennung`, `spec-randbedingung-ohne-test`);
   die drei Paarungen; Push, danach im ersten Nachtlauf die drei Versions-Schritte lesen: Sie müssen `ok` oder
   `VERALTET` zeigen, ein grüner Schritt mit `SKIP` belegt nichts.

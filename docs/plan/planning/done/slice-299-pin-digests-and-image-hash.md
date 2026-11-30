@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+**Welle:** [`wave-99-v700-adoption-and-version`](wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md),
 [ADR-0002](../../adr/0002-distribution-ghcr-image.md), [ADR-0113](../../adr/0113-pinsync-modul.md),
@@ -301,7 +301,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   und
   [`BEO-ALL/semantic-change-body-only-edges-stale`](../observations/BEO-ALL/semantic-change-body-only-edges-stale/observation.md)
   (alle drei `verkörpert`).
-- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für die zwei Einträge,
+- **Aufgaben für die Closure von [`wave-99`](wave-99-v700-adoption-and-version.md):** Ausgang für die zwei Einträge,
   die mit diesem Slice 3× erreichen; die drei Paarungen; Push und CI (dabei prüfen, ob ein CI-Lauf Risiko 3
   beantwortet; nicht geprüft ist, ob er ohne lokalen Cache baut).
 - **Folge-Slices:** [slice-305](../done/slice-305-digest-freshness-axes.md) (Frische-Achse, liegt in `open/`).

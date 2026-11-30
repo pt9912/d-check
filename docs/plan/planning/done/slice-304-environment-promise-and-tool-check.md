@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+**Welle:** [`wave-99-v700-adoption-and-version`](wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [ADR-0011](../../adr/0011-digest-pins-build-gate-images.md), [`MR-076`](../../../../harness/conventions.md#mr-076)
 (Gate-Nachweis im Rezept von `gates`), [`MR-040`](../../../../harness/conventions.md#mr-040). Neue Anforderung, neue

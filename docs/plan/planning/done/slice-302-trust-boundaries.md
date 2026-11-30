@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+**Welle:** [`wave-99-v700-adoption-and-version`](wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [ADR-0005](../../adr/0005-modul-layout-hexagon-ordner.md) (die Schichten, deren Schnittstellen die Sicht
 mit `ARC-*` führt); Baseline-Regelwerk `modul-04-adrs.md` §Bedrohung, Grenze, Ausgang und

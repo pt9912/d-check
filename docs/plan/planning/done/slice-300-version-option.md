@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+**Welle:** [`wave-99-v700-adoption-and-version`](wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) (`--version` wird ein
 Kriterium dieser Anforderung, keine neue Anforderung),
@@ -291,7 +291,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   (`verkörpert`: erneut nach der Regel; F-1, F-2).
 - **Trigger:** Der Diff ändert weder `AGENTS.md` noch eine ADR noch `.github/`; `docs/plan/carveouts/` führt keinen
   offenen Carveout. Das volle Trigger-Audit macht die Closure der Welle.
-- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für
+- **Aufgaben für die Closure von [`wave-99`](wave-99-v700-adoption-and-version.md):** Ausgang für
   `spec-randbedingung-ohne-test` und `eingetreten-ohne-folge-kennung`; dort entscheidet sich auch, ob die fehlenden
   Tests aus V-1 einen eigenen Vorgang bekommen. Den Hinweis an die Release-Prep in die Ergebnisnotiz übernehmen.
 - **Folge-Slices:** keine neuen.

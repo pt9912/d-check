@@ -9,7 +9,7 @@ aus `open/` oder `next/` nach `done/` — §7 nennt in der Zeile `Gegenstand:`
 Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 (§Ein Slice, dessen Gegenstand ein anderer übernimmt).
 
-**Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
+**Welle:** [`wave-99-v700-adoption-and-version`](wave-99-v700-adoption-and-version.md).
 
 **Bezug:** [`DC-FA-PLAN-001`](../../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in),
 [`DC-FA-CLI-005`](../../../../spec/lastenheft.md#dc-fa-cli-005--konfigurations-gerüst-ausgeben),
@@ -257,7 +257,7 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   Der Slice hat keine Umstellung vorgenommen, er beschreibt die aus `slice-298`.
 - **Trigger:** Der Diff ändert weder `AGENTS.md` noch eine ADR noch `.github/`; `docs/plan/carveouts/` führt keinen
   offenen Carveout. Das volle Trigger-Audit macht die Closure der Welle.
-- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Closure-Trigger (b) fährt den
+- **Aufgaben für die Closure von [`wave-99`](wave-99-v700-adoption-and-version.md):** Closure-Trigger (b) fährt den
   Klon-Lauf mit Arbeitsbaum am Endstand erneut; Trigger (c) nennt die B2-Abweichung der Black-Box-Probe schon. Den
   Hinweis an die Release-Prep in die Ergebnisnotiz übernehmen.
 - **Folge-Slices:** keine neuen.
