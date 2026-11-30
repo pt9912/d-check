@@ -2374,14 +2374,18 @@ Wellen-Kennung in der Abschnitts-Prosa als Zeiger — halten Sie erklärenden
 Text dort kennungsfrei. Ein anderer Wert als `one`/`many` — auch der
 explizit leere String — bricht mit Exit 2 ab.
 
-**Namen mit `wave-<NN>`.** Die Defaults erwarten `welle-<NN>`. Ohne Glob
-erkennt die Wellen-Prüfung weder Dateien noch Registerzeilen mit `wave-` und
-meldet zu ihnen nichts (0 Befunde, Exit 0) — unter `mode: one` nur, solange der
-Ruhe-Marker steht; fehlt er, meldet sie `wave-drift`. Nur `waves.glob` oder nur
-`waves.results-glob` auf `wave-` bricht mit Exit 2 ab (die Präfixe passen nicht
-zusammen). Erst **beide** (`'wave-*.md'` und `'wave-*-results.md'`) prüfen:
-`wave-drift`, `wave-results-missing` und die übrigen Aussagen, bei Befund
-Exit 1. Die Kennung braucht Ziffern: `wave-cache-warmup` wird nicht erkannt.
+**Namen mit `wave-<NN>`.** Die Defaults erwarten `welle-<NN>`. Ohne Glob sieht
+die Wellen-Prüfung weder Dateien noch Registerzeilen mit `wave-`; den
+`welle-`-Bestand prüft sie weiter. Ohne `welle-`-Bestand daneben ergibt das
+0 Befunde (Exit 0) — unter `mode: one` nur, solange der Ruhe-Marker steht; fehlt
+er, meldet sie `wave-drift`. Liegt unter `mode: one` genau ein offenes
+`welle-`-Dokument daneben, ist es umgekehrt: mit Ruhe-Marker `wave-drift`, ohne
+ihn nicht. Nur `waves.glob` oder nur `waves.results-glob` auf `wave-` bricht mit
+Exit 2 ab (die Präfixe passen nicht zusammen). **Beide** (`'wave-*.md'` und
+`'wave-*-results.md'`) prüfen `wave-` (`wave-drift`, `wave-results-missing` und
+die übrigen Aussagen, bei Befund Exit 1), **den `welle-`-Bestand dann aber nicht
+mehr** — weder Dateien noch Registerzeilen. Die Kennung braucht Ziffern:
+`wave-cache-warmup` wird nicht erkannt.
 
 Nur `roadmap` ist Pflicht;
 `heading`/`marker`/`slice-glob` sind für abweichende Layouts überschreibbar:
