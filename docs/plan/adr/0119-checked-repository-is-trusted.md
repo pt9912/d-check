@@ -1,6 +1,6 @@
 # ADR-0119: d-check traut dem geprüften Repository; die Grenze ist der Aufruf
 
-**Status:** Proposed
+**Status:** Accepted
 
 **Datum:** 2026-11-30
 
@@ -177,6 +177,8 @@ Kein Gate. Die Entscheidung ändert nichts am Code.
 |---|---|---|
 | 2026-11-30 | Proposed: nach der Entscheidung des Auftraggebers („akzeptieren“) zu T1 bis T3; die Schutzmaßnahmen am Image gemessen. Vorausgegangen ist das Architect-Verdikt vom selben Tag (unter `docs/reviews/`) | slice-302 <!-- d-check:status-provenance --> |
 | 2026-11-30 | Weiter Proposed, berichtigt nach dem Review vom selben Tag (unter `docs/reviews/`): von Docker eingehängte Dateien und gesetzte Variablen, eigene Konfiguration als Maßnahme, rohe Zeilen bei Exit 2, Lesen außerhalb der Wurzel ohne Link; nachgemessen | slice-302 <!-- d-check:status-provenance --> |
+| 2026-11-30 | Weiter Proposed, berichtigt nach der Verifikation vom selben Tag: Das Rezept für die eigene Konfiguration verlangt einen Dateinamen direkt in der Wurzel | slice-302 <!-- d-check:status-provenance --> |
+| 2026-11-30 | `Accepted`: Der Auftraggeber hat die ADR in dieser Fassung angenommen, samt den als hingenommen genannten Punkten | slice-302 <!-- d-check:status-provenance --> |
 
 Nach `Accepted` wird diese Datei **nicht mehr inhaltlich überschrieben**.
 Spätere Korrekturen oder Schärfungen entstehen als neue ADR mit
