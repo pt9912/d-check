@@ -11,13 +11,19 @@ Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 
 **Welle:** [`wave-99-v700-adoption-and-version`](../wave-99-v700-adoption-and-version.md).
 
-**Bezug:** [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel),
-[`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen),
+**Bezug:** [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) (`--version` wird ein
+Kriterium dieser Anforderung, keine neue Anforderung),
+[`DC-FA-CLI-005`](../../../../spec/lastenheft.md#dc-fa-cli-005--konfigurations-gerüst-ausgeben) (ein Satz der
+Spezifikation zieht mit),
+[`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
+(bleibt unverändert),
 [`DC-QA-02`](../../../../spec/lastenheft.md#dc-qa-02--determinismus),
-[`DC-QA-03`](../../../../spec/lastenheft.md#dc-qa-03--seiteneffektfreiheit-und-netzwerk-sparsamkeit). Die neue
-Anforderung bekommt ihre Kennung erst beim Schreiben ins Lastenheft; dann wird sie hier nachgetragen.
+[`DC-QA-03`](../../../../spec/lastenheft.md#dc-qa-03--seiteneffektfreiheit-und-netzwerk-sparsamkeit);
+[Architect-Verdikt](../../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md) (keine ADR).
 
-**Berührte Spec-Stellen:** `spec/lastenheft.md` §3; `spec/specification.md` §1.
+**Berührte Spec-Stellen:** [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel),
+[`DC-FA-CLI-001.a`](../../../../spec/specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs),
+[`DC-FA-CLI-005.a`](../../../../spec/specification.md#dc-fa-cli-005a--konfigurations-gerüst).
 
 **Verantwortlich:** —
 
@@ -39,7 +45,7 @@ zusammen mit der Begründungs-Pflicht je Punkt.
 Grundlage ist die Freigabe des Auftraggebers vom 2026-11-29: „kleinste Fassung: eine Zeile `d-check 0.93.0` (der
 vorhandene Wert `cli.version`) auf stdout, Exit 0, es wird nichts gescannt.“ Der Wert kommt aus dem Bau: Ein Release
 setzt ihn aus dem Tag ohne führendes `v`, ein lokaler Bau trägt `0.0.0-dev`. Die Option wirkt für Konsumenten mit dem
-nächsten Release.
+nächsten Release. Bis dahin beschreibt das Handbuch auf `main` eine Option, die das empfohlene Image noch nicht hat.
 
 **Ausdrücklich NICHT in diesem Slice:**
 
@@ -54,13 +60,23 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **Anforderung und Spezifikation:** Das Lastenheft sagt die Option mit prüfbaren Akzeptanzkriterien zu (eine
-      Zeile, Exit 0, kein Lesen des Repos — auch im Container-Aufruf mit Pfad-Argument), mit Version und Historie; die
-      Spezifikation legt Reihenfolge und Randformen fest. So kurz wie möglich.
-- [ ] **Verhalten und Test:** Die Option ist gebaut, ein Test nennt die Kennung in seinem Doc-Kommentar,
-      `make abdeckung` ist nachgezogen. Rot-Beleg: Ohne den neuen Zweig wird der Test rot.
-- [ ] **Hilfe und Handbuch:** `--help` führt die Option; Benutzerhandbuch (Körper) und die Optionen-Tabelle in
-      `docs/user/operations.md` nennen sie.
+- [ ] **Anforderung und Spezifikation:** Das Lastenheft trägt an
+      [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) einen Satz, zwei
+      Kriterien, den Out-of-Scope-Zusatz, Version und Historie. Die Spezifikation trägt die Reihenfolge (§3) in
+      [`DC-FA-CLI-001.a`](../../../../spec/specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs), die Ausnahme in
+      [`DC-FA-CLI-005.a`](../../../../spec/specification.md#dc-fa-cli-005a--konfigurations-gerüst) (`--version`,
+      `--help`, Nutzungsfehler) und die Historie. So kurz wie möglich.
+- [ ] **Verhalten und Test:** Die Option ist gebaut; die Tests nennen
+      [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) in ihrem Doc-Kommentar,
+      jeder mit Rot-Beleg; `make abdeckung` ist nachgezogen.
+  - Zeile exakt, stderr leer, Exit 0, mit Pfad vor der Option; die Wurzel fehlt oder trägt eine ungültige Config.
+  - Vorrang gegen `--manual` und gegen `--print-config` (rot, wenn der neue Fall hinter ihnen steht).
+  - Ein Nutzungsfehler bleibt Exit 2 (zweiter Pfad oder `--json --yaml`).
+  - `--help` führt `-version`.
+  - Ein Block in `tools/image-test.sh`: `--version` des Images ist gleich `d-check` plus Leerzeichen plus Label
+    `org.opencontainers.image.version`.
+- [ ] **Hilfe und Handbuch:** `--help` führt die Option; die Optionen-Tabelle in `docs/user/operations.md` und
+      Benutzerhandbuch §2 *Versionen und Tags* nennen sie — im Handbuch ohne Image-Tag und ohne feste Nummer.
 - [ ] `make gates` grün.
 - [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
@@ -78,15 +94,29 @@ nicht die Antwort: Pfad-Berührung ist nicht hinreichend, und eine
 Aussagen-Berührung steht hier gar nicht.
 
 Spiegel ([`MR-025`](../../../../harness/conventions.md#mr-025)): Der Implementer leitet sie vor dem Editieren per
-`grep` nach `--print-mk` ab.
+`grep` nach `--print-mk` ab. Die Liste des Architect, auch was nicht mitzieht, steht im
+[Verdikt](../../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md), Frage 4.
+
+Wortlaut-Vorschlag für das Lastenheft: dort Frage 1. Randformen: dort Frage 2. Die Reihenfolge, wörtlich:
+
+<!-- d-check:cite docs/reviews/2026-11-30-wave-99-version-option-architect-verdikt.md:71-75 -->
+
+> 1. `-h`/`--help` gewinnt wie heute (der Parser bricht dort ab, M9). Dafür ist nichts zu bauen.
+> 2. **Nutzungsfehler bleiben Exit 2** ohne Versions-Zeile: unbekannte Option, Option ohne Wert, zweites
+>    Pfad-Argument, leeres `--config`, jede heute schon unzulässige Kombination.
+> 3. Sonst gewinnt `--version`: vor `--manual`, `--print-config`, `--print-mk`, `--suggest-config`, `--trace`,
+>    `--commit-msg` und dem Prüflauf. Keine Scan-Wurzel, keine Config, kein git, kein Netz; stderr bleibt leer.
 
 | Datei / Komponente | Änderungs-Art | Begründung |
 |---|---|---|
-| `spec/lastenheft.md` | update | Anforderung, Version, Historie |
-| `spec/specification.md` | update | Festlegung und Historie |
-| `internal/adapter/driving/cli/cli.go` | update | Option, Ausgabe vor jedem Repo-Zugriff |
-| Testdatei unter `internal/adapter/driving/cli/` | neu / update | Happy, Container-Aufruf, Kombination nach Verdikt |
-| `docs/user/abdeckung-tests.md` | update | `make abdeckung` |
+| `spec/lastenheft.md` | update | Kriterium an [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel), Version, Historie |
+| `spec/specification.md` | update | [`DC-FA-CLI-001.a`](../../../../spec/specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs), [`DC-FA-CLI-005.a`](../../../../spec/specification.md#dc-fa-cli-005a--konfigurations-gerüst), Historie |
+| `internal/adapter/driving/cli/cli.go` | update | Option, erster Fall in `earlyGenerators`; Kommentare zu den repo-freien Modi |
+| `internal/adapter/driving/cli/print_mk.go`, `Dockerfile` | update (Kommentar) | der eingebettete Wert hat danach zwei Leser |
+| Testdatei unter `internal/adapter/driving/cli/` | neu / update | Tests nach §2 |
+| `tools/image-test.sh` | update | Block `--version` gegen Label, Kopfkommentar, Schlusszeile |
+| `harness/sensors/image-test.md` | update | der Sensor prüft einen Block mehr |
+| `docs/user/abdeckung-tests.md`, `docs/user/abdeckung-e2e.md` | update | `make abdeckung` |
 | `docs/user/benutzerhandbuch.md`, `docs/user/operations.md` | update | Nutzer-Doku |
 
 ## 4. Trigger
@@ -98,7 +128,8 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 Anforderung oder Kriterium an einer bestehenden? Was gilt, wenn `--version` mit anderen Optionen zusammensteht — und
 zieht dann die Liste der Modus-Optionen in
 [`DC-FA-CLI-013`](../../../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)
-mit?
+mit? Beantwortet im [Verdikt](../../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md): Kriterium an
+einer bestehenden Anforderung, die Liste zieht nicht mit.
 
 **Rückführungen:**
 
@@ -128,7 +159,9 @@ dasteht.
   sonst *eingetreten* (dann 3×).
 - Die Anforderung trifft einen globalen Ausschluss im Lastenheft §5
   ([`BEO-ALL/neue-anforderung-gegen-globalen-ausschluss-ungeprueft`](../observations/BEO-ALL/neue-anforderung-gegen-globalen-ausschluss-ungeprueft/observation.md)).
-  — **Ausgang:** *entfallen*, wenn §5 gelesen ist und kein Punkt trifft; sonst *eingetreten*.
+  — **Ausgang:** *entfallen*, wenn §5 gelesen ist und kein Punkt trifft; sonst *eingetreten*. Stand: §5 ist im
+  [Verdikt](../../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md) (Frage 3) gelesen, kein Treffer;
+  den Ausgang setzt die Closure.
 - Die Spec-Arbeit wächst über die kleinste Fassung hinaus. — **Ausgang:** *entfallen*, wenn nur das in §2 Genannte
   geändert ist; sonst *eingetreten*.
 
@@ -167,7 +200,8 @@ Hälften.
 > **Sub-Area-Wahl prüfen.** Jede Sub-Area, die der Slice als berührt führt,
 > muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
 
-**Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist nur der Default `*` (`spec/`, `internal/`, `docs/user/`).
+**Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist nur der Default `*` (`spec/`, `internal/`, `docs/user/`, `tools/`,
+`harness/`, `Dockerfile`). `tools/harness/` wird nicht berührt.
 
 <!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
 
