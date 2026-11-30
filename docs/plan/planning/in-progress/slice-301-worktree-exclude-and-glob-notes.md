@@ -190,7 +190,7 @@ Hälften.
 (verkörpert, 22×).
 
 **Vorgelagert — Nachtlauf-Stand lesen** ([`MR-053`](../../../../harness/conventions.md#mr-053)):
-`make nightly-state` am 2026-11-29: `upstream-drift` grün (Lauf 2026-11-28T08:36:46Z), `image-scan` grün (Lauf
-2026-11-28T11:51:06Z). Beim Beanspruchen neu lesen.
+`make nightly-state` beim Beanspruchen am 2026-11-30: `upstream-drift` grün (Lauf 2026-11-29T08:12:17Z),
+`image-scan` grün (Lauf 2026-11-29T11:59:29Z).
 
 **Modus-Begründungsblock:** alle berührten Sub-Areas GF.
