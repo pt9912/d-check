@@ -89,13 +89,13 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **Sicht (zuerst, eigener Commit):** `spec/architecture.md` trägt den Abschnitt *Vertrauensgrenzen und
+- [x] **Sicht (zuerst, eigener Commit):** `spec/architecture.md` trägt den Abschnitt *Vertrauensgrenzen und
       Datenflüsse* in der Form der Vorlage (Grenze `ARC-*` · Außen · Innen · Was kreuzt) mit den fünf Grenzen aus §1,
       rund 15 Zeilen, ohne Bedrohungen, ohne Modul-Pfade, ADR-Nummern, Slice- oder Wellen-Kennungen und Daten, ohne
       neue Kennungen. Davor zwei Sätze statt des Regel-Absatzes der Vorlage (er nennt `LH-*`): Eine Grenze liegt, wo
       Daten oder Steuerung von außen nach innen kommen; die Tabelle führt Grenzen, keine Bedrohungen und keinen
       Minderungsstand, und was nur hinausgeht (Bericht, Patch, erzeugtes Gerüst), führt sie nicht.
-- [ ] **Reviewer-Skill:** (1) Die neue Zeile der Tabelle fragt so, dass „ja“ ein Finding ist: *Nur Plan- und
+- [x] **Reviewer-Skill:** (1) Die neue Zeile der Tabelle fragt so, dass „ja“ ein Finding ist: *Nur Plan- und
       Design-Review:* Berührt der Schnitt eine Vertrauensgrenze, und hat dort eine Bedrohung keinen Ausgang? — MEDIUM.
       Auf der zweiten Ebene: Der Befund nennt die Bedrohung beim Namen; „Auflösungs-Trigger: permanent“. (2) Der
       Kontext-Eingang nennt die Sicht, die aktiven ADRs der berührten `ARC-*` und die Slices in `open/`, die sie nennen
@@ -103,17 +103,17 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       (Plan-Änderung in §3). (3) Die Zahl „zwanzig“ in der Überschrift der Prüffragen wird gestrichen (die Tabelle
       hat schon 21 Zeilen): zweimal in `.harness/skills/reviewer.md`, einmal in `.claude/agents/reviewer.md`. Version
       und Datum des Skills hochgezählt.
-- [ ] **ADR zu T1 bis T3:** Eine ADR akzeptiert alle drei Bedrohungen („d-check traut dem geprüften Repository; die
+- [x] **ADR zu T1 bis T3:** Eine ADR akzeptiert alle drei Bedrohungen („d-check traut dem geprüften Repository; die
       Grenze ist der Aufruf“), mit `Schärft:` auf die `ARC-*` und Re-Evaluierungs-Trigger, samt Zeile im
-      [ADR-Index](../../adr/README.md). Sie schreibt der Architect, als `Proposed`.
-- [ ] `make gates` grün.
-- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+      [ADR-Index](../../adr/README.md). Sie schreibt der Architect; angenommen am 2026-11-30 ([ADR-0119](../../adr/0119-checked-repository-is-trusted.md)).
+- [x] `make gates` grün.
+- [x] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
-- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
-- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
-- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+- [x] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [x] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [x] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [x] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
 
 ## 3. Plan (vor Code)
 
@@ -174,15 +174,13 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 **einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
 dasteht.
 
-- Beim Schreiben der Tabelle fällt eine Bedrohung auf. Der Kanon verlangt sofort einen Ausgang, wenigstens einen Slice
-  in `open/`; so ein Slice ist nicht freigegeben. — **Ausgang:** *eingetreten*, schon vor Beginn (T1 bis T3, §1) →
-  Der Auftraggeber hat sie am 2026-11-30 akzeptiert; Träger ist die ADR, ihre Kennung nennt die Closure.
-- Die Tabelle wird als vollständig gelesen, ist es aber nicht
-  ([`BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen`](../observations/BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen/observation.md)).
-  — **Ausgang:** *entfallen*, wenn jede Schnittstelle aus §1 und §3 geprüft ist und der Abschnitt seine Grenze nennt;
-  sonst *eingetreten*.
-- Zusammen machen 4a und 7a jede Bedrohung ohne Ausgang zum Befund (Befund F-11 aus
-  [wave-98](../done/wave-98-results.md)). — **Ausgang:** *weiter offen*, die Durchsicht ist nicht Teil der Welle.
+- Beim Schreiben der Tabelle fällt eine Bedrohung auf. — **Ausgang:** *eingetreten*, schon vor Beginn (T1 bis T3,
+  §1); Träger ist [ADR-0119](../../adr/0119-checked-repository-is-trusted.md) (`Accepted`).
+- Die Tabelle wird als vollständig gelesen, ist es aber nicht. — **Ausgang:** *eingetreten*: Andere
+  Umgebungsvariablen, die Bibliotheken lesen, sind nicht gemessen, und der Abschnitt sagt das nicht (Review F-5, LOW,
+  nicht eingearbeitet).
+- Zusammen machen 4a und 7a jede Bedrohung ohne Ausgang zum Befund. — **Ausgang:** *weiter offen*, die Durchsicht ist
+  nicht Teil der Welle.
 
 ## 7. Closure-Notiz
 
@@ -198,7 +196,21 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 (`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
 übernimmt).
 
-*(Wird bei der Closure gefüllt.)*
+- **Geliefert:** Abschnitt *Vertrauensgrenzen und Datenflüsse* in der Sicht, Prüffrage und Kontext-Eingang im
+  Reviewer-Skill, [ADR-0119](../../adr/0119-checked-repository-is-trusted.md) (`Accepted`). Belege:
+  [Review](../../../reviews/2026-11-30-slice-302-review.md) (0 HIGH, 4 MEDIUM) und
+  [Verifikation](../../../reviews/2026-11-30-slice-302-trust-boundaries-verify.md) (`make gates` Exit 0).
+- **Nicht geprüft:** Die Berichtigungen nach Review und Verifikation hat kein Review gesehen. Die ADR wurde vor der
+  Sicht committet (V-3). Den Status hat die Hauptsitzung auf ausdrückliche Anweisung des Auftraggebers gesetzt, nach
+  einer Abweisung des Auto-Mode-Wächters beim Agenten.
+- **Steering-Loop-Eintrag:** **Geschärfte Regel**, gezählt und nicht verkörpert. Eine ADR, die eine Bedrohung
+  akzeptiert, sagt, was nicht geschützt ist, und schreibt keine gemessene Schutzanleitung: **weil** jede
+  Schutz-Aussage hier eine Korrekturrunde nach sich zog.
+- **Befunde ohne Umsetzung:** Review F-5, F-6, F-9; Verifikation V-2, V-3.
+- **Beobachtungs-Register (`../observations/`):** `evidence/slice-302.md` bei
+  [`BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass`](../observations/BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass/observation.md).
+- **Folge-Slices:** keine.
+- **Risiken aus §6:** 1 und 2 *eingetreten*, 3 *weiter offen*.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 
