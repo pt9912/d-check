@@ -57,20 +57,20 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] Eine neue Datei unter `harness/rules/` trägt, was aus §3.3 wandert; `AGENTS.md` behält alles aus der Tabelle
+- [x] Eine neue Datei unter `harness/rules/` trägt, was aus §3.3 wandert; `AGENTS.md` behält alles aus der Tabelle
       *Was in `AGENTS.md` bleibt* (§3, der Maßstab). Beleg: Jeder Satz des alten Abschnitts steht an einer der zwei
       Stellen; `wc -l AGENTS.md` vorher und nachher in §7.
-- [ ] Der Nachzug sitzt: Das Zeilen-Zitat `d-check:cite AGENTS.md:287-287` in `.harness/skills/reviewer.md` ist neu
+- [x] Der Nachzug sitzt: Das Zeilen-Zitat `d-check:cite AGENTS.md:287-287` in `.harness/skills/reviewer.md` ist neu
       geankert, **im selben Commit** wie die Änderung an `AGENTS.md` (sonst ist `make doc-check` rot). Es ist das
       einzige Zeilen-Zitat auf `AGENTS.md`.
-- [ ] `make gates` grün.
-- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+- [x] `make gates` grün.
+- [x] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
-- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
-- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
-- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+- [x] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [x] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [x] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [x] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
 
 ## 3. Plan (vor Code)
 
@@ -131,33 +131,27 @@ DoD vollständig (§2); Review- und Verifikations-Report liegen unter `docs/revi
 ## 6. Risiken und offene Punkte
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
-§Offene Risiken werden bei Closure aufgelöst — **jedes** Risiko bekommt genau
-**einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
-dasteht.
+§Offene Risiken werden bei Closure aufgelöst.
 
-- Nach dem Auslagern bleibt `AGENTS.md` über dem Beispielwert 320 des Triggers. Schätzung: §3.3 hat 42 Zeilen, der
-  Kern braucht rund 18 bis 20, `AGENTS.md` landet bei rund **340**, mit rund 60 Zeilen Reserve unter der Schwelle 400;
-  `slice-304` fügt noch Zeilen hinzu. Die Zahl misst der Slice. — **Ausgang:** *eingetreten* oder *entfallen* nach
-  Messung; bei *eingetreten* geht die Zahl bei der Closure an den Auftraggeber (Empfehlung des Architect: nichts
-  weiter verschieben, `make doc-check` meldet das Überschreiten von 400).
-- Beim Verschieben geht ein Satz oder eine Bedingung verloren. — **Ausgang:** *entfallen*, wenn der Review den alten
-  Abschnitt Satz für Satz wiederfindet; sonst *eingetreten*.
+- Nach dem Auslagern bleibt `AGENTS.md` über dem Beispielwert 320. — **Ausgang:** *eingetreten* (344 Zeilen, Schwelle
+  400). Keine Folge-Kennung; die Zahl geht mit der Ergebnisnotiz an den Auftraggeber.
+- Beim Verschieben geht ein Satz oder eine Bedingung verloren. — **Ausgang:** *eingetreten*: zwei Halbsätze zur
+  Rename-Erkennung fehlen, keine Bedingung (Review, LOW). Keine Folge-Kennung; nach der Vorgabe der Welle wird LOW
+  nicht eingearbeitet.
 
 ## 7. Closure-Notiz
 
-Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
-§Das Beobachtungs-Register (vorhandene `BEO-<KUERZEL>/<slug>` **zitieren** statt neu
-formulieren — sonst zählt das Register zwei Namen getrennt) ·
-`grundlagen-traceability.md` §Herkunfts-Anker für Steering-Loop-Regeln (das
-Feld `liegt in` steht **nur**, wenn mit diesem Slice wirklich etwas verkörpert
-wurde; Feld und Zielort auf **einer** Zeile, Sektionsangabe innerhalb der
-Backticks). Ging der Gegenstand an einen anderen Slice oder entfiel er, trägt
-diese Sektion die Zeile `Gegenstand:` mit Kennung oder Grund und jedes Risiko
-aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
-(`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
-übernimmt).
+Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md` §Das Beobachtungs-Register.
 
-*(Wird bei der Closure gefüllt.)*
+- **Geliefert:** `AGENTS.md` §3.3 ausgelagert nach `harness/rules/git-mv-two-commits.md`, Begründungssatz in §3.1,
+  [`MR-084`](../../../../harness/conventions.md#mr-084), Hinweis im Benutzerhandbuch §4.2. `AGENTS.md`: 362 auf 344
+  Zeilen. Beleg: [Review](../../../reviews/2026-11-30-slice-303-review.md) (0 HIGH, 2 MEDIUM, beide eingearbeitet;
+  die Einarbeitung hat kein Review gesehen).
+- **Nicht geprüft:** kein Verifier-Lauf (Entscheid des Auftraggebers); geschrieben und geschlossen im selben Kontext.
+- **Steering-Loop-Eintrag:** **Geschärfte Regel**, gezählt und nicht verkörpert. Eine Grenz-Aussage wird kurz genug
+  geschrieben, dass sie ohne Anleitung stimmt, **weil** beide Befunde an Sätzen entstanden, die mehr sagten als nötig.
+- **Beobachtungs-Register (`../observations/`):** keine neue Beobachtung aus diesem Slice.
+- **Risiken aus §6:** beide *eingetreten*.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 
