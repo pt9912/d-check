@@ -29,6 +29,9 @@ das lokal gebaute Image (`tools/image-test.sh`):
   `--manual` ohne Netz und ohne Mount, mit Abschnitten aus Handbuch und
   Spezifikation
   ([`DC-FA-CLI-013`](../../spec/lastenheft.md#dc-fa-cli-013--handbuch-und-spezifikation-aus-dem-werkzeug-lesen)).
+- `--version` ohne Netz und ohne Mount: Exit 0, stderr leer, stdout genau `d-check <v>`,
+  `<v>` aus dem Image-Label `org.opencontainers.image.version`
+  ([`DC-FA-CLI-001`](../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel)).
 
 `make image-test` prüft die Variante der Host-Plattform (`$(IMAGE):latest`),
 `make image-test-arm64` dieselben Kriterien gegen die `linux/arm64`-Variante
@@ -58,6 +61,10 @@ falsche ([ADR-0102](../../docs/plan/adr/0102-multi-arch-index-und-spiegel-per-in
    Vorbedingung — der gepushte Index trägt ein `linux/arm64`-Manifest
    (`make image-publish`). Ein Fehler, der nur auf echter arm64-Hardware
    auftritt und unter QEMU nicht, bleibt unentdeckt.
+4. **Der `--version`-Vergleich belegt eine gesetzte Version nur in einem Bau mit
+   gesetzter `VERSION`.** Zeile und Label stammen aus demselben Bau-Argument;
+   ohne `VERSION` tragen beide `0.0.0-dev`, und ein Bau, bei dem der Wert das
+   Binary nicht erreicht, bleibt dann grün.
 
 ## Ausgabe und Ausgänge
 
@@ -71,6 +78,7 @@ falsche ([ADR-0102](../../docs/plan/adr/0102-multi-arch-index-und-spiegel-per-in
 `make image-test`: Bestandteil von `make ci` und `make fullbuild`.
 `make image-test-arm64`: Schritt in `release.yml`, nicht in `ci`.
 [`DC-FA-DIST-001`](../../spec/lastenheft.md#dc-fa-dist-001--docker-image) ·
+[`DC-FA-CLI-001`](../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) ·
 [`DC-QA-02`](../../spec/lastenheft.md#dc-qa-02--determinismus) ·
 [`DC-FA-CLI-007`](../../spec/lastenheft.md#dc-fa-cli-007--diagnose-modus) ·
 [`DC-FA-CLI-008`](../../spec/lastenheft.md#dc-fa-cli-008--reparatur-patch) ·

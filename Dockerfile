@@ -113,9 +113,10 @@ FROM deps AS build
 ARG TARGETOS
 ARG TARGETARCH
 
-# VERSION (Git-Tag) ins Binary einbetten — Quelle des Image-Refs in
-# `--print-mk` (DC-FA-CLI-010, slice-038). Default für Dev-/Gate-Builds;
-# die Release-Pipeline setzt den Tag (make ci VERSION=…).
+# VERSION (Git-Tag) ins Binary einbetten — zwei Leser: die Zeile von
+# `--version` (DC-FA-CLI-001) und der Image-Ref in `--print-mk`
+# (DC-FA-CLI-010). Default für Dev-/Gate-Builds; die Release-Pipeline setzt
+# den Tag (make ci VERSION=…).
 ARG VERSION=0.0.0-dev
 COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build \

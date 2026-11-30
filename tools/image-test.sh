@@ -22,6 +22,9 @@
 #                 (DC-FA-PSYNC-001).
 #   (9) linelength: Grenze, Zähleinheit und Ausnahmen unter :ro, mit fremdem
 #                 Benutzer, ohne Netz (DC-FA-LLEN-001).
+#   (10) Version: --version ohne Mount und ohne Netz → genau `d-check <v>`,
+#                 <v> aus dem Image-Label org.opencontainers.image.version
+#                 (DC-FA-CLI-001).
 #
 # „Nativ" in einem Docker-only-Repo: das statische Binary wird aus dem
 # Runtime-Image extrahiert (docker cp) und direkt ausgeführt — kein
@@ -332,4 +335,19 @@ ll_lauf l2 'exempt-tables: false' '4:41 6:41 10:63' 8 1
 ll_lauf l3 'exempt-unbreakable: false' '4:41 6:41 11:66' 7 0
 echo "image-test: (9) linelength — 40 grün, 41 rot, Codepunkte statt Bytes, Fenced-Code/Tabelle/Wort über der Grenze ausgenommen und je einzeln schaltbar (:ro, fremder Benutzer, ohne Netz)"
 
-echo "image-test: OK — Akzeptanzkriterien erfüllt (DC-FA-DIST-001, DC-FA-CLI-007, DC-FA-CLI-008, DC-FA-CLI-013, DC-FA-MET-001, DC-FA-PSYNC-001, DC-FA-LLEN-001)"
+# --- (10) --version nennt die Version des Image-Labels -------------
+# abdeckung: DC-FA-CLI-001
+# Zeile und Label stammen aus demselben VERSION des Baus (Dockerfile). Grenze:
+# ohne gesetzte VERSION tragen beide den Vorgabewert.
+label="$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.version" }}' "$REF")"
+[ -n "$label" ] || fail "--version: Label org.opencontainers.image.version fehlt an $REF"
+vx=0
+docker run --rm ${PLAT[@]+"${PLAT[@]}"} --network none "$REF" --version \
+  > "$WORK/v.out" 2> "$WORK/v.err" || vx=$?
+[ "$vx" -eq 0 ] || fail "--version: Exit $vx ohne Mount, want 0 ($(cat "$WORK/v.err"))"
+[ ! -s "$WORK/v.err" ] || fail "--version: stderr nicht leer: $(cat "$WORK/v.err")"
+printf 'd-check %s\n' "$label" | cmp -s - "$WORK/v.out" \
+  || fail "--version: Ausgabe '$(cat "$WORK/v.out")', want 'd-check $label'"
+echo "image-test: (10) --version — d-check $label, gleich dem Image-Label, Exit 0"
+
+echo "image-test: OK — Akzeptanzkriterien erfüllt (DC-FA-DIST-001, DC-FA-CLI-001, DC-FA-CLI-007, DC-FA-CLI-008, DC-FA-CLI-013, DC-FA-MET-001, DC-FA-PSYNC-001, DC-FA-LLEN-001)"

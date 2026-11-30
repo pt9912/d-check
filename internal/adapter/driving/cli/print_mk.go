@@ -14,8 +14,9 @@ import (
 // version ist die Release-Version. Beim Tag-Build via
 // `-ldflags "-X .../cli.version=<tag>"` eingebettet (Dockerfile build-Stage,
 // gespeist aus der Release-Pipeline); Default für lokale/Dev-/Gate-Builds.
-// Quelle des Image-Refs in --print-mk — das Binary kennt seine Version,
-// nicht seinen eigenen Digest (Henne-Ei; Digest via DCHECK_IMAGE-Override).
+// Zwei Leser: die Zeile von --version (DC-FA-CLI-001) und der Image-Ref in
+// --print-mk — das Binary kennt seine Version, nicht seinen eigenen Digest
+// (Henne-Ei; Digest via DCHECK_IMAGE-Override).
 var version = "0.0.0-dev"
 
 // makefileFragment erzeugt das d-check.mk: version-gepinnter, per

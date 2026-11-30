@@ -66,6 +66,7 @@ type options struct {
 	configPath      string
 	manual          string
 	manualSet       bool
+	showVersion     bool
 }
 
 // reorderArgs erlaubt Optionen auch NACH dem Pfad-Argument — nötig
@@ -214,11 +215,14 @@ func gitComboError(o options) string {
 	return ""
 }
 
-// earlyGenerators behandelt die repo-freien Modi --manual, --print-config und
-// --print-mk — Kurzschluss vor jedem Repo-Zugriff; handled ⇒ Run endet mit
-// code (DC-FA-CLI-005/010/013).
+// earlyGenerators behandelt --version und die repo-freien Modi --manual,
+// --print-config und --print-mk — Kurzschluss vor jedem Repo-Zugriff;
+// handled ⇒ Run endet mit code. --version steht an erster Stelle und geht den
+// Modi vor (DC-FA-CLI-001/005/010/013).
 func earlyGenerators(o options, stdout, stderr io.Writer) (code int, handled bool) {
 	switch {
+	case o.showVersion:
+		fmt.Fprintf(stdout, "d-check %s\n", version)
 	case o.manualSet:
 		return runManual(o.manual, stdout, stderr), true
 	case o.printConfig:
@@ -343,6 +347,7 @@ func parseOptions(args []string, stderr io.Writer) (options, int, bool) {
 	commitMsg := flags.String("commit-msg", "", "Modul commits: eine Commit-Message aus <datei> (oder - für stdin) auf eine Traceability-Kennung prüfen (commit-msg-Hook; DC-FA-COMMITS-001)")
 	suggestConfig := flags.String("suggest-config", "", "Config aus Autoritäts-Quellen (kommagetrennt) vorschlagen und beenden")
 	idPrefix := flags.String("id-prefix", "", "Kennungs-Präfix für --suggest-config ai-harness[-init] (z. B. AC); ohne Angabe Platzhalter <PREFIX>")
+	showVersion := flags.Bool("version", false, "eine Zeile \"d-check <version>\" auf stdout ausgeben und beenden")
 	manual := flags.String("manual", "", "Abschnitte von Benutzerhandbuch und Spezifikation ausgeben, deren Überschrift den Begriff nennt (netzlos, aus dem Werkzeug selbst), und beenden")
 	configPath := flags.String("config", "", "Konfigurationsdatei statt der konventionellen "+configyaml.FileName+" der Scan-Wurzel (Pfad relativ zur Wurzel; ersetzt, ergänzt nicht; fehlt sie ⇒ Exit 2)")
 	flags.Var(&enable, "enable", "Regelmodul aktivieren (wiederholbar)")
@@ -381,7 +386,8 @@ func parseOptions(args []string, stderr io.Writer) (options, int, bool) {
 		enable: enable, disable: disable, printConfig: *printConfig, suggestConfig: *suggestConfig,
 		idPrefix: *idPrefix, trace: *traceOut, printMK: *printMK, requireComplete: *requireComplete,
 		vcsRange: *vcsRange, vcsStaged: *vcsStaged, commitMsg: *commitMsg,
-		configPath: *configPath, manual: *manual, manualSet: flagWasSet(flags, "manual")}
+		configPath: *configPath, manual: *manual, manualSet: flagWasSet(flags, "manual"),
+		showVersion: *showVersion}
 	if flags.NArg() == 1 {
 		opts.root = flags.Arg(0)
 	}
@@ -587,9 +593,9 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	if done {
 		return code
 	}
-	// Repo-freie Modi (--manual, --print-config, --print-mk): Kurzschluss vor
-	// jedem Repo-Zugriff, kein Scan, kein Lesen oder Schreiben
-	// (DC-FA-CLI-005/010/013).
+	// --version und die repo-freien Modi (--manual, --print-config, --print-mk):
+	// Kurzschluss vor jedem Repo-Zugriff, kein Scan, kein Lesen oder Schreiben
+	// (DC-FA-CLI-001/005/010/013).
 	if code, handled := earlyGenerators(opts, stdout, stderr); handled {
 		return code
 	}
