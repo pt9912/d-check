@@ -6,7 +6,7 @@ bewegt hat. **Stand:** 2026-11-27, Repo bei `5a14fe90`. **Auftrag:**
 [wave-98](done/wave-98/wave-98-baseline-v700.md). **Übernommen ist hiermit nichts.** Die Entscheidungen vom 2026-11-27 stehen
 in der Spalte *Entscheidung des Auftraggebers*; eine Zeile *folgt X* trägt die Entscheidung zu X, eine leere Zelle
 trägt keine. Nachtrag vom 2026-11-29 in Zeile 7b; die Umsetzung der angenommenen Zeilen führt
-[wave-99](wave-99-v700-adoption-and-version.md).
+[wave-99](done/wave-99-v700-adoption-and-version.md).
 
 ## So lesen
 
