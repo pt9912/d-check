@@ -110,7 +110,7 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 |---|---|---|
 | [slice-299](done/slice-299-pin-digests-and-image-hash.md) | Digests, Image-Hash-Beleg, `tools/archive-wave` (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [ADR-0002](../adr/0002-distribution-ghcr-image.md), [ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) |
 | [slice-305](done/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
-| [slice-300](next/slice-300-version-option.md) | Option `--version` (M) | Kriterium an [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) |
+| [slice-300](in-progress/slice-300-version-option.md) | Option `--version` (M) | Kriterium an [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) |
 | [slice-301](open/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
 | [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
 | [slice-303](open/slice-303-move-agents-section-3-3.md) | `AGENTS.md` §3.3 auslagern (S) | [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md) |
