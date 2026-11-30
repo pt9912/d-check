@@ -114,3 +114,4 @@ Ohne das: permanent.
 | Datum | Ereignis |
 |---|---|
 | 2026-09-27 | Proposed → Accepted (`slice-239`, Auftraggeber-Entscheid) |
+| 2026-11-30 | Re-Evaluierungs-Trigger eingetreten: `AGENTS.md` hat 362 Zeilen. Auftraggeber-Entscheid 2026-11-29: `AGENTS.md` §3.3 nach `harness/rules/` auslagern, die Schwelle 400 bleibt. Das ist die erste der zwei Antworten, die der Trigger nennt; die Entscheidung dieser ADR gilt unverändert. Umsetzung führt `slice-303` |
