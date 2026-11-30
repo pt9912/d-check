@@ -53,8 +53,8 @@ modules: [links, anchors]
 #     # order/direction prüft die Richtung INNERHALB einer geschichteten Klasse
 #     # (autoritativste Schicht zuerst; Abwärtsverweis ⇒ matrix-downward):
 #     # - name: spec
-#     #   paths: [spec/lastenheft.md, spec/spezifikation.md, spec/architecture.md]
-#     #   order: [spec/lastenheft.md, spec/spezifikation.md, spec/architecture.md]
+#     #   paths: [spec/lastenheft.md, spec/specification.md, spec/architecture.md]
+#     #   order: [spec/lastenheft.md, spec/specification.md, spec/architecture.md]
 #     #   direction: no-downward
 #     # token erkennt Referenzen auch als bare ID-Token im Körper (nicht nur Link):
 #     # - {name: slice, paths: ["docs/plan/planning/**/slice-*.md"], token: 'slice-\d{3}'}

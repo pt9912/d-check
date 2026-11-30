@@ -251,8 +251,8 @@ ids:
 matrix:
   classes:
     - name: spec-straten
-      paths: [spec/lastenheft.md, spec/spezifikation.md, spec/architecture.md]
-      order: [spec/lastenheft.md, spec/spezifikation.md, spec/architecture.md]  # autoritativste zuerst
+      paths: [spec/lastenheft.md, spec/specification.md, spec/architecture.md]
+      order: [spec/lastenheft.md, spec/specification.md, spec/architecture.md]  # autoritativste zuerst
       direction: no-downward  # klasseninterner Abwärtsverweis ⇒ matrix-downward
     - {name: adr, paths: ["docs/plan/adr/[0-9]*.md"]}
     - {name: slice, paths: ["docs/plan/planning/**/slice-*.md"]}
@@ -4357,6 +4357,7 @@ steht bei ihm, nicht hier.
 
 | Datum | Änderung |
 |---|---|
+| 2026-11-30 | §[`DC-FA-CLI-006.a`](specification.md#dc-fa-cli-006a--konfigurations-vorschlag): die zwei Beispiel-Zeilen der Spec-Klasse (`paths`, `order`) nennen als Spezifikation `spec/specification.md`; `--print-config` und `--suggest-config` zeigen denselben Namen |
 | 2026-11-30 | Nachzug nach Review an §[`DC-FA-CLI-001.a`](specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs) und §[`DC-FA-CLI-005.a`](specification.md#dc-fa-cli-005a--konfigurations-gerüst) ([`DC-FA-CLI-001`](lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) 0.116.1): statt „Nutzungsfehler“ stehen die Fehler, die mit `--version` Exit 2 bleiben; keine Verhaltensänderung |
 | 2026-11-30 | §[`DC-FA-CLI-001.a`](specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs): Reihenfolge zu `--version` ([`DC-FA-CLI-001`](lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) 0.116.0); §[`DC-FA-CLI-005.a`](specification.md#dc-fa-cli-005a--konfigurations-gerüst): `--version`, `-h`/`--help` und Nutzungsfehler vom Vorrang des `--print-config`-Kurzschlusses ausgenommen |
 | 2026-11-29 | §[7](#7-festlegungen-der-harness-werkzeuge): [`SPEC-098`](#7-festlegungen-der-harness-werkzeuge) um die Quelle der git-Tags (höchster Wert der Reihe) und die Versions-Achsen für Dockerfile-Frontend, BuildKit und binfmt erweitert; [`SPEC-099`](#7-festlegungen-der-harness-werkzeuge) um die Digest-Achsen für Dockerfile-Frontend, BuildKit, binfmt und die Runtime-Basis von `tools/archive-wave` |

@@ -374,8 +374,8 @@ die Klasse `spec` sind. Geben Sie der Klasse dazu eine Rangfolge `order`
 matrix:
   classes:
     - name: spec
-      paths: [spec/lastenheft.md, spec/spezifikation.md, spec/architecture.md]
-      order: [spec/lastenheft.md, spec/spezifikation.md, spec/architecture.md]
+      paths: [spec/lastenheft.md, spec/specification.md, spec/architecture.md]
+      order: [spec/lastenheft.md, spec/specification.md, spec/architecture.md]
       direction: no-downward
 ```
 

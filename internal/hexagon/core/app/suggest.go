@@ -376,8 +376,8 @@ type harnessClass struct {
 
 func harnessClasses() []harnessClass {
 	return []harnessClass{
-		{name: "spec-straten", paths: []string{"spec/lastenheft.md", "spec/spezifikation.md", "spec/architecture.md"}, probe: "spec",
-			order: []string{"spec/lastenheft.md", "spec/spezifikation.md", "spec/architecture.md"}, direction: "no-downward"},
+		{name: "spec-straten", paths: []string{"spec/lastenheft.md", "spec/specification.md", "spec/architecture.md"}, probe: "spec",
+			order: []string{"spec/lastenheft.md", "spec/specification.md", "spec/architecture.md"}, direction: "no-downward"},
 		{name: "adr", paths: []string{`"docs/plan/adr/[0-9]*.md"`}, probe: "docs/plan/adr"},
 		{name: "slice", paths: []string{`"docs/plan/planning/**/slice-*.md"`}, probe: "docs/plan/planning",
 			token: `slice-\d{3}`},
