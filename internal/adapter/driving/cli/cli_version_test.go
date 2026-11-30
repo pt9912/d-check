@@ -30,12 +30,15 @@ func TestCLI001_VersionOhneScan(t *testing.T) {
 	}
 }
 
-// DC-FA-CLI-001: `--version` geht den anderen repo-freien Modi vor.
+// DC-FA-CLI-001: `--version` geht den anderen repo-freien Modi vor und
+// übergeht, was erst nach dem Lesen der Optionen auffiele.
 func TestCLI001_VersionVorrang(t *testing.T) {
 	for name, args := range map[string][]string{
-		"--manual":       {"--manual", "planning", "--version"},
-		"--print-config": {"--print-config", "--version"},
-		"--print-mk":     {"--print-mk", "--version"},
+		"--manual":              {"--manual", "planning", "--version"},
+		"--print-config":        {"--print-config", "--version"},
+		"--print-mk":            {"--print-mk", "--version"},
+		"unbekanntes Modul":     {"--version", "--enable", "gibtsnicht"},
+		"fehlende Config-Datei": {"--version", "--config", "nein.yml"},
 	} {
 		code, stdout, stderr := run(t, args...)
 		if code != 0 || stdout != wantVersionLine || stderr != "" {
@@ -48,11 +51,14 @@ func TestCLI001_VersionVorrang(t *testing.T) {
 // Exit 2 ohne Versions-Zeile.
 func TestCLI001_VersionNutzungsfehler(t *testing.T) {
 	for name, args := range map[string][]string{
-		"unbekannte Option": {"--version", "--gibt-es-nicht"},
-		"Option ohne Wert":  {"--version", "--enable"},
-		"zweiter Pfad":      {"a", "b", "--version"},
-		"leeres --config":   {"--version", "--config", ""},
-		"--json --yaml":     {"--version", "--json", "--yaml"},
+		"unbekannte Option":        {"--version", "--gibt-es-nicht"},
+		"falsch geschrieben":       {"--version", "---x"},
+		"Option ohne Wert":         {"--version", "--enable"},
+		"ungültiger Schalter-Wert": {"--version", "--json=ja"},
+		"zweiter Pfad":             {"a", "b", "--version"},
+		"leeres --config":          {"--version", "--config", ""},
+		"leerer --manual-Begriff":  {"--version", "--manual", ""},
+		"--json --yaml":            {"--version", "--json", "--yaml"},
 	} {
 		code, stdout, stderr := run(t, args...)
 		if code != 2 || stdout != "" || !strings.HasPrefix(stderr, "d-check: error: ") {
