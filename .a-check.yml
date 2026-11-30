@@ -19,7 +19,11 @@ languages:
 # kein Teil des Hexagon-Moduls, das dieses Regelwerk prüft;
 # seine os-Nutzung unterliegt einer anderen Architektur (keine Adapter,
 # portabel für Fremd-Repos ohne d-checks Kern-Pakete).
-exclude: ["**/*_test.go", "tools/archive-wave/**"]
+#
+# .claude/worktrees/**: parallele git-Arbeitsbäume; die Dateien einer solchen
+# Kopie liegen in keiner Schicht. KOPPLUNG: .d-check.yml und .gitignore nehmen
+# denselben Pfad aus.
+exclude: ["**/*_test.go", "tools/archive-wave/**", ".claude/worktrees/**"]
 
 layers:
   model:    { globs: ["internal/hexagon/core/model/**"], role: domain }

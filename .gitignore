@@ -5,3 +5,7 @@
 
 # Image-ID des letzten `make build`, lokaler Beleg (ADR-0118)
 harness/image-hash.txt
+
+# Parallele git-Arbeitsbäume. semgrep wählt seine Dateien über git; diese Zeile
+# hält ihn aus den Kopien (KOPPLUNG: .d-check.yml, .a-check.yml).
+.claude/worktrees/
