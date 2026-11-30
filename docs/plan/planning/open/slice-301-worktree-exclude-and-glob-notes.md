@@ -46,6 +46,14 @@ der kleinsten Fassung).
 - `--suggest-config` erkennt den vorhandenen Dateinamen nicht selbst — größere Fassung von B2.
 - Code-Kommentare mit dem alten Spezifikations-Namen bleiben — B2 meint die acht Beispiel-Zeilen.
 - Kein Absatz zu parallelen Läufen (Zeile 5a: nichts tun).
+- `.dockerignore` bleibt: Die Kopie wandert in den Build-Kontext und kostet Cache, färbt aber kein Gate rot. Das ist
+  nicht freigegeben und bleibt eine Nennung (Verdikt, akzeptierte Negative).
+
+**Architect-Verdikt** ([Hygiene, Vertrauensgrenzen, §3.3](../../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md),
+2026-11-30): Die Ausschlüsse sind keine Lockerung nach [`AGENTS.md`](../../../../AGENTS.md) §3.6, also **keine ADR** und
+kein Adaptions-Eintrag. Bedingung: Das Muster ist genau `.claude/worktrees/**` (in `.gitignore`:
+`.claude/worktrees/`). Ein weiteres Muster braucht ein neues Urteil. Benannt und angenommen: Eine mit `git add -f`
+erzwungene Datei unter diesem Pfad prüfen `d-check` und a-check nicht.
 
 ## 2. Definition of Done
 
@@ -54,11 +62,16 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **5b:** `.d-check.yml` (`scan.ignore` und `citations.scope.ignore`), `.a-check.yml` (`exclude`) und `.gitignore`
-      nehmen die Arbeitsbäume aus. Beleg: Wegwerf-Klon mit echtem `git worktree` unter `.claude/worktrees/w1` —
-      vorher rot, nachher `make gates` Exit 0.
-- [ ] **B1:** Das Handbuch sagt, dass bei `wave-<NN>` **beide** Globs (`planning.waves.glob` und `results-glob`) zu
-      setzen sind und dass die Kennung Ziffern braucht (rund 8 Zeilen, kein Verhalten ändert sich).
+- [ ] **5b:** Vier Zeilen in drei Dateien, Muster genau `.claude/worktrees/**`: `.d-check.yml` (`scan.ignore` und
+      `citations.scope.ignore`), `.a-check.yml` (`exclude`) und `.gitignore` nehmen die Arbeitsbäume aus. Die zwei
+      Kommentare in `.d-check.yml` ziehen mit (der Kopplungs-Satz am `citations`-Scope spricht von „beiden“
+      Ausschlüssen). Beleg: Wegwerf-Klon mit echtem `git worktree` unter `.claude/worktrees/w1` — vorher rot, nachher
+      `make gates` Exit 0, und `make semgrep` nennt dieselbe Dateizahl wie ohne Arbeitsbaum (`semgrep` wäre auch bei
+      fehlender `.gitignore`-Zeile grün).
+- [ ] **B1:** Das Handbuch sagt im Abschnitt zum Modul `planning` (Wellen-Register), was bei `wave-<NN>` gilt (rund
+      8 Zeilen, kein Verhalten ändert sich), in drei Fällen: ohne Glob 0 Befunde und Exit 0; nur `planning.waves.glob`
+      oder nur `results-glob` gibt Exit 2 (Präfixe passen nicht); **beide** gesetzt prüft (`wave-drift`,
+      `wave-results-missing`, Exit 1 bei Befund). Die Kennung braucht Ziffern.
 - [ ] **B2:** Alle acht Zeilen in vier Dateien nennen `spec/specification.md`, oder keine
       ([`MR-025`](../../../../harness/conventions.md#mr-025)). Beleg: `git grep -c 'spec/spezifikation\.md'` über die
       vier Dateien aus §3 ist leer; `make test` grün.
@@ -80,7 +93,7 @@ Aussagen-Berührung steht hier gar nicht.
 
 | Datei / Komponente | Änderungs-Art | Begründung |
 |---|---|---|
-| `.d-check.yml`, `.a-check.yml`, `.gitignore` | update | 5b, vier Zeilen |
+| `.d-check.yml`, `.a-check.yml`, `.gitignore` | update | 5b, vier Zeilen; dazu die zwei Kommentare in `.d-check.yml` |
 | `docs/user/benutzerhandbuch.md` | update | B1; B2 (zwei Zeilen) |
 | `spec/specification.md` | update | B2 (zwei Zeilen) und Historie-Zeile (ohne den alten Pfad im Wortlaut) |
 | `internal/adapter/driving/cli/config_template.go` | update | B2: `--print-config` |
@@ -91,13 +104,13 @@ Aussagen-Berührung steht hier gar nicht.
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 §Trigger je Lifecycle-Übergang und WIP-Limit.
 
-**Start** (`next` → `in-progress`): `slice-300` liegt in `done/`. Das Architect-Verdikt sagt, ob die Ausschlüsse eine
-ADR brauchen ([`AGENTS.md`](../../../../AGENTS.md) §3.6).
+**Start** (`next` → `in-progress`): `slice-300` liegt in `done/`. Die ADR-Frage zu den Ausschlüssen
+([`AGENTS.md`](../../../../AGENTS.md) §3.6) ist beantwortet: keine ADR (Verdikt, §1).
 
 **Rückführungen:**
 
 - `in-progress` → `next`: Der Wegwerf-Klon braucht Ausschlüsse an weiteren Gates, die mehr als eine Zeile je Gate sind.
-- `in-progress` → `open`: Das Verdikt steht aus.
+- `in-progress` → `open`: Es braucht ein anderes Muster als `.claude/worktrees/**`; das verlangt ein neues Urteil.
 
 ## 5. Closure-Trigger
 
@@ -115,13 +128,16 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 **einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
 dasteht.
 
-- Gemessen wurde bisher nur `make gates` und das Closure-Profil; ein anderes Target liest den Arbeitsbaum als zweite
-  Kopie. — **Ausgang:** *weiter offen* → Register, falls es auftritt; sonst *entfallen* mit der Liste der gefahrenen
-  Targets.
+- Ein noch nicht gemessenes Target liest den Arbeitsbaum als zweite Kopie. Gefahren mit Arbeitsbaum (Verdikt,
+  Tabelle): `doc-check`, `a-check`, `semgrep`, `lint`, `test`, `coverage-gate`, `workflow-pins`, `planning-check`,
+  `gate-consistency`, `baseline-verify`, `mention-coverage`, `verify-closure-notes`, `completeness-check`,
+  `review-coverage` und `gates` als Ganzes. Nicht gefahren: `image-test`, `bench`, `trace-check`, `adr-check`,
+  `blackbox-probe`, `selbstpruefung`. Gemessen ist nur ein sauberer Arbeitsbaum auf demselben Commit. —
+  **Ausgang:** *weiter offen* → Register, falls es auftritt; sonst *entfallen* mit der Liste der gefahrenen Targets.
 - Ein Konsument mit dem alten Namen `spec/spezifikation.md` bekommt mit dem neuen Vorschlag keinen Befund (in der
   Vorlage benannt, nicht eigens gemessen). — **Ausgang:** *weiter offen*, Nennung für die Release-Prep.
-- Der Ausschluss senkt ein Gate ohne Träger. — **Ausgang:** *entfallen*, wenn das Verdikt befolgt ist; sonst
-  *eingetreten*.
+- Der Ausschluss senkt ein Gate ohne Träger. — **Ausgang:** *entfallen*, wenn das Muster genau
+  `.claude/worktrees/**` ist (Verdikt, §1); sonst *eingetreten*.
 
 ## 7. Closure-Notiz
 

@@ -126,8 +126,11 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
 - **Blockiert** nichts. Ein Release (für `--version` und B2 beim Konsumenten) ist ein eigener Vorgang danach.
 - **Wird blockiert von:** keiner Welle.
 
-**Stand 2026-11-30:** Bis `721e4011` ist gepusht, der CI-Lauf 46363576818 ist grün. Noch ungelaufen sind der Nachtlauf
+**Stand 2026-11-30:** Bis `bc4b96c5` ist gepusht, der CI-Lauf 46377799929 ist grün. Noch ungelaufen sind der Nachtlauf
 mit den neuen Frische-Achsen und `moby/buildkit` v0.35.1 im Release.
+
+**Freigabe des Auftraggebers (2026-11-30):** `slice-301` bis `slice-303` werden ohne Zwischenfragen durchgearbeitet;
+**vor `slice-304` wird angehalten.**
 
 **Register-Sichtung zur Eröffnung** (Stand 2026-11-29; Einzelheiten je Slice in dessen §8).
 [`BEO-ALL/digest-pin-ohne-frische-achse`](observations/BEO-ALL/digest-pin-ohne-frische-achse/observation.md) hat zwei
@@ -147,12 +150,15 @@ seine zwei Fragen an den Auftraggeber durch die Entscheide 5 und 6 (§1).
 Die Architect-Fragen zu `slice-300` sind im
 [Verdikt zu `--version`](../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md) beantwortet:
 Kriterium an [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel), keine ADR.
+Zu `slice-301`, `slice-302` und `slice-303` liegt das
+[Verdikt zu Hygiene, Vertrauensgrenzen und §3.3](../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md)
+vor: Keiner der drei braucht für den Slice eine neue ADR; die Plan-Änderungen stehen in den drei Plänen.
 
 **Offen vor der Umsetzung:**
 
 | An | Frage | Betrifft |
 |---|---|---|
-| Architect | Brauchen die Scan-Ausschlüsse für Arbeitsbäume eine ADR ([`AGENTS.md`](../../../AGENTS.md) §3.6)? | 301 |
+| Auftraggeber | Welchen Ausgang bekommen die Bedrohungen T1 bis T3 (Netz-Aufrufe aus der Konfiguration eines fremden Repositorys · Lesen außerhalb der Wurzel über einen symbolischen Link · Steuerzeichen in der Textausgabe)? Empfehlung des Architect: alle drei in einer ADR akzeptieren. Nicht entschieden; `slice-302` kann vorher beginnen, schließen erst nach der Antwort. | 302 |
 | Architect | ADR für das neue Gate; Ausführungsort und Soll-Quelle des Checks; trifft die neue Anforderung den globalen Ausschluss „Build-Reproduzierbarkeits-Prüfung“ im Lastenheft §5? | 304 |
 
 ## 6. Out-of-Scope für diese Welle

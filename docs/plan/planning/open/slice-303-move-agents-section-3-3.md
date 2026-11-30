@@ -42,6 +42,13 @@ Auftraggebers vom 2026-11-29: §3.3 auslagern, die Schwelle 400 nicht anheben, v
 - Kein anderer Abschnitt wandert — entschieden ist §3.3.
 - Die Schwelle in `.d-check.yml` bleibt bei 400.
 - Die Regel selbst ändert sich nicht; nur der Ort ihres Textes.
+- Keine Datei, die §3.3 zitiert, wird geändert — mit dem Kern aus §3 bleibt jeder Verweis gültig; `done/` und
+  `docs/reviews/` bleiben ohnehin.
+
+**Architect-Verdikt** ([Hygiene, Vertrauensgrenzen, §3.3](../../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md),
+2026-11-30): **Keine neue ADR** — das Auslagern ist die erste der zwei Antworten, die der Trigger selbst nennt. Die
+Zeile in §Geschichte von [ADR-0096](../../adr/0096-agents-md-regel-auslagerung-harness-rules.md) steht schon (Commit
+`22d6c317`).
 
 ## 2. Definition of Done
 
@@ -50,12 +57,12 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] Eine neue Datei unter `harness/rules/` trägt den Text von §3.3 **vollständig**; `AGENTS.md` behält die
-      Überschrift im Wortlaut, die Kernregel und einen Verweis. Beleg: Jeder Satz des alten Abschnitts steht an einer
-      der zwei Stellen; `wc -l AGENTS.md` vorher und nachher in §7.
-- [ ] Die Nachzüge sitzen: das Zeilen-Zitat auf `AGENTS.md` in `.harness/skills/reviewer.md` ist neu geankert, und
-      [ADR-0096](../../adr/0096-agents-md-regel-auslagerung-harness-rules.md) trägt in §Geschichte den Eintritt des
-      Triggers und den Entscheid mit Datum (schreibt der Architect).
+- [ ] Eine neue Datei unter `harness/rules/` trägt, was aus §3.3 wandert; `AGENTS.md` behält alles aus der Tabelle
+      *Was in `AGENTS.md` bleibt* (§3, der Maßstab). Beleg: Jeder Satz des alten Abschnitts steht an einer der zwei
+      Stellen; `wc -l AGENTS.md` vorher und nachher in §7.
+- [ ] Der Nachzug sitzt: Das Zeilen-Zitat `d-check:cite AGENTS.md:287-287` in `.harness/skills/reviewer.md` ist neu
+      geankert, **im selben Commit** wie die Änderung an `AGENTS.md` (sonst ist `make doc-check` rot). Es ist das
+      einzige Zeilen-Zitat auf `AGENTS.md`.
 - [ ] `make gates` grün.
 - [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
@@ -76,8 +83,22 @@ Aussagen-Berührung steht hier gar nicht.
 |---|---|---|
 | `harness/rules/git-mv-two-commits.md` | neu | Körper von §3.3 (Dateiname englisch, [`MR-082`](../../../../harness/conventions.md#mr-082)) <!-- d-check:ignore (geplante Datei, noch nicht angelegt) --> |
 | `AGENTS.md` | update | Kern und Verweis |
-| `.harness/skills/reviewer.md` | update | `d-check:cite`-Spanne auf `AGENTS.md` verschiebt sich |
-| `docs/plan/adr/0096-agents-md-regel-auslagerung-harness-rules.md` | update | nur §Geschichte |
+| `.harness/skills/reviewer.md` | update | `d-check:cite`-Spanne auf `AGENTS.md` verschiebt sich (`slice-304` noch einmal) |
+
+**Was in `AGENTS.md` bleibt** (Verdikt; andere Stellen verlassen sich auf diese Sätze in §3.3):
+
+| bleibt | weil es dort gesucht wird |
+|---|---|
+| Überschrift im Wortlaut | Anker-Link aus [ADR-0028](../../adr/0028-planning-lifecycle-modul.md) |
+| zwei Commits, Move-Commit rein; beide Reihenfolgen (Regelfall, auch MR- und Wellen-Move · nach `done/` samt „andere Dateien dürfen mitreisen“) | [ADR-0115](../../adr/0115-vcs-folgt-umbenennung.md), `implement-slice.md`, `close-welle.md`, `AGENTS.md` §5 Regel 7, `harness/README.md`, `docs/plan/planning/README.md` |
+| die Ausnahme „vollständig ersetzter Inhalt: ein deklarierter Commit“, als ein Satz | `harness/conventions.md`, Zeile [`MR-059`](../../../../harness/conventions.md#mr-059) |
+| `make planning-check` hält die Kopplung Lifecycle ↔ Ruhe-Marker; die Zerlegung sieht kein Gate | `spec/lastenheft.md` (Modul `planning`) und `harness/sensors/planning-check.md` |
+| Zeiger auf die neue Datei | [ADR-0096](../../adr/0096-agents-md-regel-auslagerung-harness-rules.md) |
+
+**Wandert:** die Begründung, die Einzelheiten zu MR- und Wellen-Move (Zwischenstand nie Spitze eines Push, die Lücke
+des `pre-commit`-Hooks, [`MR-013`](../../../../harness/conventions.md#mr-013)) und die Beispiele und Einzelfälle zur
+Ausnahme. In der neuen Datei werden die relativen Links eine Ebene tiefer geschrieben (ein `..` vor
+Konventionsspeicher und `conventions/done/`); Kopf wie bei den anderen Dateien unter `harness/rules/`.
 
 ## 4. Trigger
 
@@ -89,7 +110,9 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 **Rückführungen:**
 
 - `in-progress` → `next`: —, der Schnitt ist klein.
-- `in-progress` → `open`: Ein Gate oder Werkzeug liest den Text von §3.3 an seinem heutigen Ort.
+- `in-progress` → `open`: Ein Gate oder Werkzeug liest den Text von §3.3 an seinem heutigen Ort. Nach dem Verdikt
+  tritt das nicht ein: In `internal/`, `tools/`, `.githooks/` und `.d-check.yml` liest nichts diesen Text (gesucht
+  über Textmuster).
 
 ## 5. Closure-Trigger
 
@@ -107,9 +130,11 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 **einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
 dasteht.
 
-- Nach dem Auslagern bleibt `AGENTS.md` über dem Beispielwert 320 des Triggers (§3.3 hat 42 Zeilen, der Rest wäre rund
-  330; `slice-304` fügt noch Zeilen hinzu). — **Ausgang:** *eingetreten* oder *entfallen* nach Messung; bei
-  *eingetreten* geht die Zahl an den Auftraggeber.
+- Nach dem Auslagern bleibt `AGENTS.md` über dem Beispielwert 320 des Triggers. Schätzung: §3.3 hat 42 Zeilen, der
+  Kern braucht rund 18 bis 20, `AGENTS.md` landet bei rund **340**, mit rund 60 Zeilen Reserve unter der Schwelle 400;
+  `slice-304` fügt noch Zeilen hinzu. Die Zahl misst der Slice. — **Ausgang:** *eingetreten* oder *entfallen* nach
+  Messung; bei *eingetreten* geht die Zahl bei der Closure an den Auftraggeber (Empfehlung des Architect: nichts
+  weiter verschieben, `make doc-check` meldet das Überschreiten von 400).
 - Beim Verschieben geht ein Satz oder eine Bedingung verloren. — **Ausgang:** *entfallen*, wenn der Review den alten
   Abschnitt Satz für Satz wiederfindet; sonst *eingetreten*.
 
@@ -149,7 +174,7 @@ Hälften.
 > muss das Inklusionskriterium erfüllen — drei Achsen, Schwelle ≥ 2
 
 **Vorgelagert — Sub-Area-Wahl prüfen:** berührt ist nur der Default `*` (`AGENTS.md`, `harness/rules/`,
-`.harness/skills/`, `docs/plan/adr/`).
+`.harness/skills/`).
 
 <!-- d-check:cite .harness/baseline/v7.0.0/regelwerk/modul-05-planning-harness.md:422-422 -->
 
