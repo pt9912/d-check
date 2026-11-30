@@ -17,7 +17,7 @@ ADR und neuer Adaptions-Eintrag bekommen ihre Kennung beim Schreiben; dann werde
 
 **Berührte Spec-Stellen:** `spec/lastenheft.md` §4; `spec/specification.md` §1.
 
-**Verantwortlich:** —
+**Verantwortlich:** pt9912
 
 **Autor:** pt9912. **Datum:** 2026-11-29.
 
@@ -121,48 +121,27 @@ DoD vollständig (§2); Review- und Verifikations-Report liegen unter `docs/revi
 ## 6. Risiken und offene Punkte
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
-§Offene Risiken werden bei Closure aufgelöst — **jedes** Risiko bekommt genau
-**einen** Ausgang, und kein Slice geht nach `done/`, während eines ohne Ausgang
-dasteht.
+§Offene Risiken werden bei Closure aufgelöst.
 
-- Der Check ist lokal grün und auf dem CI-Runner rot; sichtbar erst nach dem Push. — **Ausgang:** *weiter offen* bis
-  zum ersten CI-Lauf, danach *entfallen* oder *eingetreten*.
-- Die Anforderung trifft den globalen Ausschluss im Lastenheft §5
-  ([`BEO-ALL/neue-anforderung-gegen-globalen-ausschluss-ungeprueft`](../observations/BEO-ALL/neue-anforderung-gegen-globalen-ausschluss-ungeprueft/observation.md)).
-  — **Ausgang:** *entfallen*, wenn das Verdikt ihn mit Wortlaut verneint; sonst *eingetreten*.
-- Das Skript nimmt GNU-Werkzeuge an und bricht auf anderen Hosts
-  ([`BEO-HARN/gnu-coreutils-annahme-bricht-auf-bsd-host`](../observations/BEO-HARN/gnu-coreutils-annahme-bricht-auf-bsd-host/observation.md)).
-  — **Ausgang:** *weiter offen*, wenn nur auf GNU gemessen ist; sonst *entfallen*.
-- Der Vergleich lässt Falsches durch (Teilstring statt ganzer Version). — **Ausgang:** *entfallen*, wenn der
-  Break-Test die Fälle aus `modul-14` §Vergleichsregeln fährt; sonst *eingetreten*.
-- Die ADR wird `Accepted`, bevor der Mechanismus steht
-  ([`BEO-ALL/adr-accepted-bevor-der-mechanismus-steht`](../observations/BEO-ALL/adr-accepted-bevor-der-mechanismus-steht/observation.md),
-  zwei Belege). — **Ausgang:** *entfallen*, wenn ADR und Skript am Ende übereinstimmen; sonst *eingetreten*.
-- Nach dem Archivieren findet `completeness-check` die neue Anforderung nicht mehr. — **Ausgang:** *entfallen*, wenn
-  der Lauf nach dem Archivieren grün ist; sonst *eingetreten*.
-- Der Break-Test mit alter Bash braucht ein weiteres Image — dann per Digest
-  ([ADR-0011](../../adr/0011-digest-pins-build-gate-images.md)). — **Ausgang:** *entfallen* oder *eingetreten* nach
-  dem Test.
-
-**Vor der Umsetzung mitlesen** (aus [wave-98](../done/wave-98-results.md)): R2-2 — verlangt waren A1, A3, A5, A7, A8;
-A6 und A9 bis A20 sind wahlfrei und hier freigegeben. V-5 zu Zeile 28 — für die Werkzeuge im Image gilt die Vorstufe
-nur, wenn der Check im Image läuft. N-4, V-7 — Zeile 1a nennt A1 nicht; 1d lässt eine Stelle aus.
+- Der Check ist lokal grün und auf dem CI-Runner rot. — **Ausgang:** *entfallen*, es entsteht kein Check.
+- Die Anforderung trifft den globalen Ausschluss im Lastenheft §5. — **Ausgang:** *entfallen*, es entsteht keine Anforderung.
+- Das Skript nimmt GNU-Werkzeuge an. — **Ausgang:** *entfallen*, es entsteht kein Skript.
+- Der Vergleich lässt Falsches durch. — **Ausgang:** *entfallen*, es entsteht kein Vergleich.
+- Die ADR wird `Accepted`, bevor der Mechanismus steht. — **Ausgang:** *entfallen*, es entsteht keine ADR.
+- `completeness-check` findet die neue Anforderung nach dem Archivieren nicht mehr. — **Ausgang:** *entfallen*, es entsteht keine Anforderung.
+- Der Break-Test braucht ein weiteres Image. — **Ausgang:** *entfallen*, es entsteht kein Break-Test.
 
 ## 7. Closure-Notiz
 
-Regeln dieser Sektion: Baseline-Regelwerk `modul-06-roadmap.md`
-§Das Beobachtungs-Register (vorhandene `BEO-<KUERZEL>/<slug>` **zitieren** statt neu
-formulieren — sonst zählt das Register zwei Namen getrennt) ·
-`grundlagen-traceability.md` §Herkunfts-Anker für Steering-Loop-Regeln (das
-Feld `liegt in` steht **nur**, wenn mit diesem Slice wirklich etwas verkörpert
-wurde; Feld und Zielort auf **einer** Zeile, Sektionsangabe innerhalb der
-Backticks). Ging der Gegenstand an einen anderen Slice oder entfiel er, trägt
-diese Sektion die Zeile `Gegenstand:` mit Kennung oder Grund und jedes Risiko
-aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
-(`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
-übernimmt).
+Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
+übernimmt.
 
-*(Wird bei der Closure gefüllt.)*
+- **Gegenstand:** entfällt. Der Auftraggeber hat am 2026-11-30 statt der großen Fassung (Anforderung, ADR,
+  Tool-/Versions-Check) den Abweichungs-Eintrag [`MR-084`](../../../../harness/conventions.md#mr-084) gewählt, um die
+  Welle abzuschließen: Aufwand vor Nutzen. Eintrag und Begründungssatz (10b) liefert `slice-303`.
+- **Steering-Loop-Eintrag:** keiner aus diesem Slice; der Anlass steht bei
+  [`BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass`](../observations/BEO-ALL/empfehlung-weitet-anforderung-ueber-den-anlass/observation.md).
+- **Risiken aus §6:** alle *entfallen*.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 
