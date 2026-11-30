@@ -138,6 +138,12 @@ Aussagen-Berührung steht hier gar nicht.
    --include=*.go | grep -v _test.go` (außerhalb der Ports: Argumente, Standardeingabe und die Message-Datei im CLI).
 2. Die Grenze des Kontext-Eingangs nennt ein Kommando statt einer Zahl: Seit [ADR-0119](../../adr/0119-checked-repository-is-trusted.md) stimmt „nur [ADR-0112](../../adr/0112-metrics-modul.md) nennt eine
    `ARC-*`“ nicht mehr (`grep -l 'ARC-[0-9]' docs/plan/adr/*.md`).
+3. Zeile [`ARC-001`](../../../../spec/architecture.md#1-komponenten-übersicht) nennt auch die
+   **Proxy-Umgebungsvariablen** des Aufrufers: Der HTTP-Adapter setzt keinen eigenen Transport
+   (`grep -n 'Transport:' internal/adapter/driven/httpcheck/httpcheck.go`, kein Treffer), und am lokal gebauten Image
+   geht eine Anfrage des Moduls `external` mit `HTTP_PROXY=http://127.0.0.1:1` an den Proxy (`proxyconnect`,
+   `--network none`). Die Suche in Punkt 1 findet das nicht, weil die Standardbibliothek die Variable liest. Andere
+   Variablen, die Bibliotheken lesen, sind nicht gemessen.
 
 ## 4. Trigger
 
