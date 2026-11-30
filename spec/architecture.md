@@ -163,7 +163,7 @@ Die Tabelle führt Grenzen, keine Bedrohungen und keinen Minderungsstand; was nu
 
 | Grenze | Außen | Innen | Was kreuzt |
 |---|---|---|---|
-| `ARC-001` | Aufrufer (Mensch, git-Hook, CI) | CLI | Argumente, Optionen; Commit-Message aus Datei oder Standardeingabe |
+| `ARC-001` | Aufrufer (Mensch, git-Hook, CI) | CLI | Argumente, Optionen, Proxy-Umgebungsvariablen (wirken auf die Netz-Module); Commit-Message aus Datei oder Standardeingabe |
 | `ARC-003` | geprüftes Repository | Kern | Verzeichnisbaum, Dateinamen, Inhalte, symbolische Links |
 | `ARC-006` / `ARC-008` | Konfiguration aus dem geprüften Repository | Kern | **Steuerung:** Modulwahl (auch die Netz-Module), Muster, Pfade, URLs |
 | `ARC-004` / `ARC-009` | fremde Server | Kern | Statuscode, Weiterleitung, Antwort-Inhalt (hinaus gehen URLs aus dem Repository) |
