@@ -60,13 +60,15 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 gehört zurück zur Zerlegung. Gezählt wird nur, was mit dem Umfang wächst — die
 Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
 
-- [ ] **Anforderung und Spezifikation:** Das Lastenheft trägt an
+- [x] **Anforderung und Spezifikation:** Das Lastenheft trägt an
       [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) einen Satz, zwei
       Kriterien, den Out-of-Scope-Zusatz, Version und Historie. Die Spezifikation trägt die Reihenfolge (§3) in
       [`DC-FA-CLI-001.a`](../../../../spec/specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs), die Ausnahme in
       [`DC-FA-CLI-005.a`](../../../../spec/specification.md#dc-fa-cli-005a--konfigurations-gerüst) (`--version`,
       `--help`, Nutzungsfehler) und die Historie. So kurz wie möglich.
-- [ ] **Verhalten und Test:** Die Option ist gebaut; die Tests nennen
+      **Zum Haken:** Die Beschreibung hat zwei Sätze statt einem
+      ([Verifikation](../../../reviews/2026-11-30-slice-300-version-verify.md)).
+- [x] **Verhalten und Test:** Die Option ist gebaut; die Tests nennen
       [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) in ihrem Doc-Kommentar,
       jeder mit Rot-Beleg; `make abdeckung` ist nachgezogen.
   - Zeile exakt, stderr leer, Exit 0, mit Pfad vor der Option; die Wurzel fehlt oder trägt eine ungültige Config.
@@ -75,16 +77,19 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
   - `--help` führt `-version`.
   - Ein Block in `tools/image-test.sh`: `--version` des Images ist gleich `d-check` plus Leerzeichen plus Label
     `org.opencontainers.image.version`.
-- [ ] **Hilfe und Handbuch:** `--help` führt die Option; die Optionen-Tabelle in `docs/user/operations.md` und
+  - **Zum Haken:** „Ein Nutzungsfehler bleibt Exit 2“ ist nur im engeren Sinn der Plan-Änderung in §3 abgehakt: Exit 2
+    bleiben die Fehler, die schon das Lesen der Optionen erkennt. Ein unbekannter Modulname oder eine fehlende
+    `--config`-Datei geben mit `--version` die Versions-Zeile und Exit 0.
+- [x] **Hilfe und Handbuch:** `--help` führt die Option; die Optionen-Tabelle in `docs/user/operations.md` und
       Benutzerhandbuch §2 *Versionen und Tags* nennen sie — im Handbuch ohne Image-Tag und ohne feste Nummer.
-- [ ] `make gates` grün.
-- [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
+- [x] `make gates` grün.
+- [x] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
-- [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
-- [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
-- [ ] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
+- [x] Closure-Notiz mit Steering-Loop-Lerneintrag.
+- [x] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
+- [x] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
+- [x] Die drei Paarungen (Anker · Folge-Slice · Register) sind getragen — im Repo **ohne** Wellen-Betrieb hier geprüft, im Repo **mit** Wellen von der nächsten Welle-Closure (auch für Slices ohne Wellen-Zugehörigkeit).
 
 ## 3. Plan (vor Code)
 
@@ -196,13 +201,29 @@ dasteht.
   ([`BEO-ALL/spec-randbedingung-ohne-test`](../observations/BEO-ALL/spec-randbedingung-ohne-test/observation.md),
   zwei Belege). — **Ausgang:** *entfallen*, wenn die Verifikation zu jedem Kriterium einen Test mit Rot-Beleg findet;
   sonst *eingetreten* (dann 3×).
+  **Befund bei der Closure:** *eingetreten.* Nach dem Wortlaut der Bedingung träfe *entfallen* zu: Beide Kriterien haben
+  Tests mit Rot-Beleg. Das Risiko selbst ist aber eingetreten
+  ([Verifikation](../../../reviews/2026-11-30-slice-300-version-verify.md), V-1). Der Vorrang vor `--trace`,
+  `--suggest-config`, `--commit-msg`, `--json`, `--yaml`, `--doctor`, `--repair`, `--range` und `--staged` lässt sich
+  entfernen, ohne dass `make test` rot wird; ohne eigenen Test sind auch „fehlende Quelle“, „ungültiges `--id-prefix`“
+  und der Satz zu dem, was vor `--help` Exit 2 bleibt. Dazu kommt mit `631e714f` der Vorrang von `-h`/`--help`:
+  Einen Test hat nur `--version --help`, nicht `--help --version`, `--version -h` und `-h --version`. Der Beleg ist
+  nicht der dritte, sondern der vierte: Der Eintrag hatte seit `slice-305` schon drei. Es gibt weder Carveout noch
+  Folge-Slice-Kennung, und die Closure legt keinen Slice an
+  ([`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md));
+  die Tests fehlen weiter.
 - Die Anforderung trifft einen globalen Ausschluss im Lastenheft §5
   ([`BEO-ALL/neue-anforderung-gegen-globalen-ausschluss-ungeprueft`](../observations/BEO-ALL/neue-anforderung-gegen-globalen-ausschluss-ungeprueft/observation.md)).
   — **Ausgang:** *entfallen*, wenn §5 gelesen ist und kein Punkt trifft; sonst *eingetreten*. Stand: §5 ist im
   [Verdikt](../../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md) (Frage 3) gelesen, kein Treffer;
   den Ausgang setzt die Closure.
+  **Befund bei der Closure:** *entfallen.* §5 ist im Verdikt und in der
+  [Verifikation](../../../reviews/2026-11-30-slice-300-version-verify.md) gelesen, kein Punkt trifft.
 - Die Spec-Arbeit wächst über die kleinste Fassung hinaus. — **Ausgang:** *entfallen*, wenn nur das in §2 Genannte
   geändert ist; sonst *eingetreten*.
+  **Befund bei der Closure:** *entfallen.* Geändert sind nur die in §2 genannten Stellen. Sie sind gewachsen: Die
+  Beschreibung hat zwei Sätze statt einem, das Kriterium „Version (Kombination)“ ist länger, und das Lastenheft hat drei
+  Versionen (0.116.0 bis 0.116.2) statt einer; die zwei Nachträge stehen als Plan-Änderung in §3.
 
 ## 7. Closure-Notiz
 
@@ -218,7 +239,64 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
 (`modul-05-planning-harness.md` §Ein Slice, dessen Gegenstand ein anderer
 übernimmt).
 
-*(Wird bei der Closure gefüllt.)*
+- **Geliefert:** `d-check --version` schreibt die Zeile `d-check <version>` auf stdout und endet mit Exit 0, ohne zu
+  scannen (Umsetzung `235b9a27`, Nutzer-Doku `36425378`).
+  [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) und die Spezifikation führen
+  sie, vier Tests und Block (10) in `tools/image-test.sh` halten sie. Belege:
+  [Review](../../../reviews/2026-11-30-slice-300-review.md) (eine Runde, 0 HIGH, 1 MEDIUM, 1 LOW, 1 INFO) und
+  [Verifikation](../../../reviews/2026-11-30-slice-300-version-verify.md) (Stand `1c0f063c`, keine DoD-Verletzung,
+  `make gates` und `make image-test` Exit 0).
+- **Nach Review und Verifikation:** `631e714f` hat weder Review noch Verifikation gesehen. Der Auftraggeber hat am
+  2026-11-30 freigegeben, im Lastenheft-Kriterium `-h`/`--help` auszunehmen (Review F-2, Verifikation V-2). Geändert
+  sind das Lastenheft (0.116.2) und die Zeile in `docs/user/operations.md`, kein Code. Bei der Closure gemessen, Stand
+  `631e714f`: `make gates` Exit 0; am Image daraus geben `--help --version`, `--version --help`, `--version -h` und
+  `-h --version` die Hilfe auf stderr, nichts auf stdout, Exit 0. Das ist kein Review.
+- **Was hat funktioniert:** Die Plan-Änderungen standen vor den Fixes im Repo. Die Mutationen der Verifikation wurden
+  an den Tests und an Block (10) aus dem erwarteten Grund rot.
+- **Was ging anders als geplant:** Das Kriterium „Version (Kombination)“ war zweimal weiter als das Verhalten. „Ein
+  Nutzungsfehler bleibt Exit 2“ galt nicht für Fehler, die erst nach dem Lesen der Optionen auffallen (F-1, behoben mit
+  `82e30ad6`; diesen Commit hat die Verifikation geprüft, kein Review). „Zusammen mit einem anderen Modus nur die
+  Versions-Zeile“ galt nicht für `--help` (F-2, behoben mit `631e714f`). §6 und §8 nennen für
+  `spec-randbedingung-ohne-test` zwei Belege; seit der Closure von `slice-305` waren es drei.
+- **Steering-Loop-Eintrag:** **Neuer Sensor:** Block (10) in `tools/image-test.sh` hält die Ausgabe von `--version` im
+  Image gegen das Label `org.opencontainers.image.version`. Ohne gesetzte Version sieht er einen falschen Pfad im `-X`
+  des Baus nicht (`harness/sensors/image-test.md`). Er stammt aus dem Plan, nicht aus dem Steering-Loop; deshalb steht
+  kein Zielort-Feld.
+  **Lernsignal, mit Ursache:** Beide Fehler im Kriterium entstanden, **weil** es mit Sammelwörtern zusagte („ein
+  Nutzungsfehler“, „ein anderer Modus“). Das [Verdikt](../../../reviews/2026-11-30-wave-99-version-option-architect-verdikt.md)
+  nannte in seiner Antwort zu den Kombinationen die Fehlerarten einzeln und den Vorrang von `--help`; sein
+  Wortlaut-Vorschlag für das Lastenheft führte beides nicht mit, und der Slice übernahm den Vorschlag. Ein
+  Wortlaut-Vorschlag wird vor der Übernahme gegen die Randform-Liste desselben Verdikts gehalten: Jede Aufzählung und
+  jede Ausnahme dort steht auch im Kriterium.
+- **Befunde ohne Umsetzung** (V- aus der Verifikation, F- aus dem Review):
+
+  | Befund | Was offen bleibt |
+  |---|---|
+  | V-1 | Zugesagte Randformen ohne eigenen Test, Liste in §6 (Risiko 1). Das Verhalten stimmt, es ist nur nicht festgehalten. |
+  | V-3, Hinweis | Die Zeile `--manual` in `docs/user/operations.md` und Handbuch §4.24 sagen „ein weiterer Modus ⇒ Exit 2“; `--manual x --version` gibt Exit 0. Das Verdikt hat die zwei Stellen ausgenommen. |
+  | F-3, INFO | Die Zeile `make image-test` in `harness/README.md` führt [`DC-FA-CLI-001`](../../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) nicht in ihrer Kennungs-Liste (so geplant, §3). |
+
+- **Nicht belegt:** Block (10) gegen `linux/arm64` (läuft erst in `release.yml`) und ein CI-Lauf auf diesen Commits
+  (nicht gepusht).
+- **Release:** keiner mit diesem Slice. **Hinweis an die Release-Prep:** `CHANGELOG.md` muss `--version` nennen. Bis
+  zum nächsten Release beschreiben Handbuch und `docs/user/operations.md` auf `main` eine Option, die das empfohlene
+  Image noch nicht hat.
+- **Beobachtungs-Register (`../observations/`):** kein neues Verzeichnis. Je eine `evidence/slice-300.md` in
+  [`BEO-ALL/spec-randbedingung-ohne-test`](../observations/BEO-ALL/spec-randbedingung-ohne-test/observation.md)
+  (`offen`, über der Schwelle; V-1),
+  [`BEO-ALL/eingetreten-ohne-folge-kennung`](../observations/BEO-ALL/eingetreten-ohne-folge-kennung/observation.md)
+  (`offen`, über der Schwelle; Risiko 1) und
+  [`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)
+  (`verkörpert`: erneut nach der Regel; F-1, F-2).
+- **Trigger:** Der Diff ändert weder `AGENTS.md` noch eine ADR noch `.github/`; `docs/plan/carveouts/` führt keinen
+  offenen Carveout. Das volle Trigger-Audit macht die Closure der Welle.
+- **Aufgaben für die Closure von [`wave-99`](../wave-99-v700-adoption-and-version.md):** Ausgang für
+  `spec-randbedingung-ohne-test` und `eingetreten-ohne-folge-kennung`; dort entscheidet sich auch, ob die fehlenden
+  Tests aus V-1 einen eigenen Vorgang bekommen. Den Hinweis an die Release-Prep in die Ergebnisnotiz übernehmen.
+- **Folge-Slices:** keine neuen.
+- **Risiken aus §6:** 1 *eingetreten*, 2 *entfallen*, 3 *entfallen* — Begründung je Risiko in §6.
+- **Paarungen:** kein Zielort-Feld, kein genannter Folge-Slice; die drei genannten Register-Verzeichnisse bestehen und
+  führen Belege. Die Welle-Closure prüft sie noch einmal.
 
 ## 8. Sub-Area-Prüfungen und Modus-Begründung
 

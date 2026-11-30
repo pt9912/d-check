@@ -1,0 +1,2 @@
+**Vorgang:** slice-300
+**Fund:** [`DC-FA-CLI-001.a`](../../../../../../../spec/specification.md#dc-fa-cli-001a--ablauf-eines-prüflaufs) sagt den Vorrang von `--version` vor `--trace`, `--suggest-config` und `--commit-msg` namentlich zu; ihn zu entfernen lässt `make test` grün, ebenso für `--json`, `--yaml`, `--doctor`, `--repair`, `--range` und `--staged` (Verifikation V-1). Ohne eigenen Test auch „fehlende Quelle“, „ungültiges `--id-prefix`“ und drei der vier Schreibweisen zum Vorrang von `--help`. Nicht behoben.
