@@ -100,7 +100,7 @@ Für vollständig reproduzierbare CI-Läufe pinnen Sie auf den Image-Digest
 
 ```bash
 docker run --rm -v "$PWD:/repo:ro" \
-  ghcr.io/pt9912/d-check@sha256:f7fb90800be0e3953bd8a64bc325a97a48bcaee08417f975fbb5996171846212
+  ghcr.io/pt9912/d-check@sha256:93734a1b3deb9c2c30195b84ba53e78a110e6b66de32cbdcc9b4f7968b49faf0
 ```
 
 Welche Version ein Image trägt, zeigt die Option `--version`: eine Zeile
