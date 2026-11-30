@@ -1,6 +1,6 @@
 # Reviewer-Skill — d-check
 
-**Version:** 1.20.0 · **Datum:** 2026-10-09 ·
+**Version:** 1.21.0 · **Datum:** 2026-11-30 ·
 **Baseline:** `modul-10-review-harness.md` §Ziel-Form: Reviewer-Skill (Output-Schema,
 Kategorien-Semantik, Report-Pflicht); Referenz-Richtung (SDP) aus
 `grundlagen-referenz-richtung.md` §Referenz-Richtung — seit
@@ -18,7 +18,14 @@ gleichen Modul** (Baseline
 die DoD-Abhakung — Plan-/DoD-Konformität prüft die Verifikation
 (getrennter Kontext, anderes Prüf-Artefakt).
 
-## Die zwanzig Prüffragen (erste Ebene)
+Dazu die Sicht ([`spec/architecture.md`](../../spec/architecture.md): Vertrauensgrenzen
+und `ARC-*`), die aktiven ADRs, deren `Schärft:` eine berührte `ARC-*` nennt, und die
+Slices in `open/`, die eine berührte `ARC-*` nennen. **Grenze:** Darüber findet der
+Reviewer nur, was eine `ARC-*` nennt (`grep -l 'ARC-[0-9]' docs/plan/adr/*.md
+docs/plan/planning/open/*.md`); eine ADR oder ein Slice, der nur auf einen Abschnitt
+zeigt oder die Sicht nicht nennt, fehlt darin.
+
+## Die Prüffragen (erste Ebene)
 
 Jede Frage ist so gestellt, dass **„ja" ein Finding ist**. Die Liste trägt alle
 HIGH- und MEDIUM-Klassen; LOW und INFO stehen nur unten. Sie trägt **nicht**,
@@ -49,10 +56,11 @@ Wer nur diese Tabelle liest, meldet die Bestands-Ausnahmen mit.
 | 19 | Führt eine **Härtung** einen neuen Leseweg ein (Pipe, Substitution, `2>/dev/null`, `\|\| true`), und ist er nur gegen den Fall gefahren, den er beheben soll — nicht gegen seine Fehlerformen (Teil-Antwort, Exit ≠ 0, stderr)? (seit slice-257) | HIGH im Gate-/Sicherheitspfad, sonst MEDIUM |
 | 20 | Steht neben einer **richtigen** Entscheidung — einer Ausnahme, einem Glob, einer Schwelle, einem Adaptions-Absatz — eine **Begründung**, die am Gegenstand nicht zutrifft? Test: wäre die Begründung falsch, bliebe die Entscheidung dieselbe? (seit slice-260) | MEDIUM |
 | 21 | Beantwortet neuer Code eine Erkennungsfrage, die das Produkt schon beantwortet — was ein Link, eine Überschrift, ein Code-Span ist — mit einem **eigenen** Muster statt mit der vorhandenen Erkennung? (seit slice-267) | MEDIUM |
+| 22 | *Nur Plan- und Design-Review:* Berührt der Schnitt eine **Vertrauensgrenze**, und hat dort eine Bedrohung keinen Ausgang? | MEDIUM |
 
 **Was diese Ebene kostet und was nicht.** Sie ist eine Einstiegs-Ordnung, keine
 Kürzung: das Dokument ist durch sie **länger** geworden, nicht kürzer. Der
-Gewinn ist, dass keine der zwanzig Klassen mehr nur in einem Fließtext-Absatz
+Gewinn ist, dass keine dieser Klassen mehr nur in einem Fließtext-Absatz
 steht, in dem sie beim Überfliegen untergeht. Der Preis ist Drift zwischen den
 Ebenen — deshalb trägt die Tabelle keine Ausnahme und keine Begründung,
 sondern ausschließlich die Frage.
@@ -190,6 +198,12 @@ sondern ausschließlich die Frage.
   **vor welle-80** `Accepted` wurden: sie sind immutabel und bleiben auf ihren
   `§`-Ankern — zwei Formen, eine Regel
   ([`MR-000`](../../harness/conventions.md#mr-000--baseline-aussage)).
+- **MEDIUM** (Auflösungs-Trigger: permanent):
+  **Vertrauensgrenze: Bedrohung ohne Ausgang.** Nur im Plan- und Design-Review.
+  Der Befund nennt die Bedrohung beim Namen. Die Grenzen führt
+  [§6 der Sicht](../../spec/architecture.md#6-vertrauensgrenzen-und-datenflüsse);
+  was als Ausgang zählt, steht im Baseline-Regelwerk
+  [`modul-04` §Bedrohung, Grenze, Ausgang](../baseline/v7.0.0/regelwerk/modul-04-adrs.md#bedrohung-grenze-ausgang-modul-4).
 - **LOW** (nice-to-fix) — *mit Konventions-Anker* (ADR, Hard Rule, `MR-*`-Eintrag,
   Linter-Regel, Eintrag in diesem Skill; ohne Anker kein Finding): Doku-Drift (Prosa-Modullisten, veraltete
   Beispiele); latente Wartungsfalle (hart verdrahteter Wert, der erst
