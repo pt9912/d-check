@@ -211,6 +211,17 @@ die CI bricht bei kaputten Referenzen ab.
 reproduzierbare Läufe auf den Image-Digest (siehe
 [Abschnitt 2](#2-installation-und-zugriff)).
 
+**Repositorys, denen Sie nicht trauen:** d-check traut dem geprüften
+Repository und ist kein Prüfer dagegen. Dessen `.d-check.yml` kann die
+Netz-Module einschalten; symbolische Links und konfigurierte Pfade können
+Dateien außerhalb lesen lassen, Teile davon erscheinen in den Befunden; und
+Steuerzeichen aus dem Repository erreichen die Ausgabe. Wer ein fremdes
+Repository trotzdem prüft, etwa Änderungen Dritter in der CI, begrenzt den
+Schaden über den Aufruf: `--network none`, nur das Repository und nur lesend
+einhängen, keine Zugangsdaten in den Container geben (auch nicht unter
+`.git/`), den Arbeitsspeicher begrenzen und die Ausgabe wie fremden Text
+behandeln. Das verkleinert den Schaden, es schließt ihn nicht aus.
+
 ### 4.3 Eine Konfiguration anlegen
 
 **Ziel:** eine `.d-check.yml` als Startgerüst erzeugen.
