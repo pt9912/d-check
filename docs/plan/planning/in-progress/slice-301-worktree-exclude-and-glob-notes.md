@@ -69,10 +69,11 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       `make gates` Exit 0, und `make semgrep` nennt dieselbe Dateizahl wie ohne Arbeitsbaum (`semgrep` wäre auch bei
       fehlender `.gitignore`-Zeile grün).
 - [ ] **B1:** Das Handbuch sagt im Abschnitt zum Modul `planning` (Wellen-Register), was bei `wave-<NN>` gilt (rund
-      8 Zeilen, kein Verhalten ändert sich), in drei Fällen: ohne Glob sieht die Prüfung die `wave-`-Namen nicht, also 0
-      Befunde und Exit 0, unter `mode: one` nur mit Ruhe-Marker (§3, Plan-Änderung); nur `planning.waves.glob`
-      oder nur `results-glob` gibt Exit 2 (Präfixe passen nicht); **beide** gesetzt prüft (`wave-drift`,
-      `wave-results-missing`, Exit 1 bei Befund). Die Kennung braucht Ziffern.
+      12 Zeilen, kein Verhalten ändert sich), in drei Fällen: ohne Glob sieht die Prüfung die `wave-`-Namen nicht, ohne
+      `welle-`-Bestand daneben also 0 Befunde und Exit 0, unter `mode: one` nur mit Ruhe-Marker, und mit genau einem
+      offenen `welle-`-Dokument umgekehrt (§3, Plan-Änderungen); nur `planning.waves.glob` oder nur `results-glob` gibt
+      Exit 2 (Präfixe passen nicht); **beide** gesetzt prüft `wave-` (`wave-drift`, `wave-results-missing`, Exit 1 bei
+      Befund) und den `welle-`-Bestand nicht mehr. Die Kennung braucht Ziffern.
 - [ ] **B2:** Alle acht Zeilen in vier Dateien nennen `spec/specification.md`, oder keine
       ([`MR-025`](../../../../harness/conventions.md#mr-025)). Beleg: `git grep -c 'spec/spezifikation\.md'` über die
       vier Dateien aus §3 ist leer; `make test` grün.
@@ -112,10 +113,32 @@ mit `d-check:latest` aus `f44fcdf9` an Wegwerf-Verzeichnissen (`--network none`)
 | `one` (Default) | fehlt, ein Slice liegt | `wave-drift`, Exit 1 |
 
 Ursache, am Code gelesen: `waveDrift` vergleicht den Aktiv-Status mit der Zahl der erkannten Dokumente, und ohne `glob`
-ist sie null. Das Handbuch nennt die Bedingung mit
+**und ohne offenes `welle-`-Dokument daneben** ist sie null. Die Tabelle gilt nur unter dieser Bedingung. Das Handbuch
+nennt sie mit
 ([`BEO-ALL/grenz-aussage-ohne-ihre-bedingung`](../observations/BEO-ALL/grenz-aussage-ohne-ihre-bedingung/observation.md)).
 Fall zwei (Exit 2) und Fall drei (`wave-drift`, `wave-results-missing`, Exit 1) sind so gemessen wie geplant; ein
 `wave-cache-warmup.md` ohne Ziffern ergibt mit beiden Globs 0 Befunde. Dateien und Umfang bleiben.
+
+**Plan-Änderung (2026-11-30, Implementer, nach Review F-1 und F-2):** Zwei Bedingungen fehlten im Handbuch-Absatz.
+Gemessen mit `d-check:latest` aus `92f2b813` an Wegwerf-Verzeichnissen (`--network none`). „`welle-`-Bestand mit vier
+Verstößen“ heißt: Dokument ohne Zeiger, Vorschau-Zeile mit vorhandener Datei, Registerzeile ohne Notiz, Notiz ohne
+Zeile.
+
+| Bestand | Glob | `mode` | Ruhe-Marker | Ergebnis |
+|---|---|---|---|---|
+| `wave-`, ein offenes `welle-`-Dokument | keiner | `one` | steht | `wave-drift`, Exit 1 |
+| `wave-`, ein offenes `welle-`-Dokument | keiner | `one` | fehlt | 0 Befunde, Exit 0 |
+| `wave-`, zwei offene `welle-`-Dokumente | keiner | `one` | steht / fehlt | Exit 0 / `wave-drift`, Exit 1 |
+| `welle-`-Bestand mit vier Verstößen | keiner | `many`, `one` | steht | 4 Befunde, Exit 1 |
+| derselbe | beide auf `wave-` | `many`, `one` | steht | 0 Befunde, Exit 0 |
+| beide Bestände mit Verstößen | beide auf `wave-` | `many` | steht | 4 Befunde, nur zu `wave-` |
+| beide Bestände mit Verstößen | keiner | `many` | steht | 4 Befunde, nur zu `welle-` |
+
+Fundstellen der zwei Aussagen (`git grep` nach „ohne Glob“, „beide Globs“ und `wave-*-results`, ohne `done/`, Reviews,
+Code): `docs/user/benutzerhandbuch.md` (Absatz „Namen mit `wave-<NN>`“) und diese Datei (DoD B1, Tabelle oben) werden
+geändert. `.d-check.yml` (Kommentar an `waves`) und [ADR-0117](../../adr/0117-wellen-namen-ueber-die-konfiguration.md)
+nennen die `welle-`-Lücke schon. Die Zeile B1 der [Entscheidungsvorlage](../baseline-v700-neuerungen.md) nennt ihre
+Messbedingung (`mode: many`) und bleibt als Stand der Entscheidung.
 
 ## 4. Trigger
 
