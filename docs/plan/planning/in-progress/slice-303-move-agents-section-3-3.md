@@ -15,7 +15,7 @@ Kennung oder Grund, die Liefer-Punkte der DoD bleiben leer
 
 **Berührte Spec-Stellen:** —
 
-**Verantwortlich:** —
+**Verantwortlich:** pt9912
 
 **Autor:** pt9912. **Datum:** 2026-11-29.
 
@@ -99,6 +99,11 @@ Aussagen-Berührung steht hier gar nicht.
 des `pre-commit`-Hooks, [`MR-013`](../../../../harness/conventions.md#mr-013)) und die Beispiele und Einzelfälle zur
 Ausnahme. In der neuen Datei werden die relativen Links eine Ebene tiefer geschrieben (ein `..` vor
 Konventionsspeicher und `conventions/done/`); Kopf wie bei den anderen Dateien unter `harness/rules/`.
+
+**Plan-Änderung (2026-11-30, vor dem Code):** Der Auftraggeber hat zwei kleine Textänderungen in diesen Slice
+gelegt, um die Welle abzuschließen: einen Absatz im Benutzerhandbuch (§4.2) zu Repositorys, denen man nicht traut,
+und den Begründungssatz in `AGENTS.md` §3.1 (Vorlage 10b) samt einem Abweichungs-Eintrag im Konventionsspeicher statt der großen
+Fassung aus `slice-304`. Dateien: `docs/user/benutzerhandbuch.md`, `harness/conventions.md` und der Eintrag.
 
 ## 4. Trigger
 
