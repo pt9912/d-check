@@ -103,6 +103,11 @@ docker run --rm -v "$PWD:/repo:ro" \
   ghcr.io/pt9912/d-check@sha256:f7fb90800be0e3953bd8a64bc325a97a48bcaee08417f975fbb5996171846212
 ```
 
+Welche Version ein Image trägt, zeigt die Option `--version`: eine Zeile
+`d-check <version>` auf stdout, Exit-Code 0. Sie braucht keinen Mount und liest
+das Repository nicht; bei einem Release ist `<version>` die Nummer des Tags ohne
+führendes `v`.
+
 ### Native Nutzung
 
 Das ausgelieferte Binary ist statisch und liegt im Image unter `/d-check`.
