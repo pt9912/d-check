@@ -2,7 +2,7 @@
 
 **Rolle:** Architect (Modul 8), frischer Kontext, **vor** der Beanspruchung. Rolleninhaber: pt9912.
 **Gegenstand:** Plan `slice-300` (`d-check --version`) in
-[wave-99](../plan/planning/done/wave-99-v700-adoption-and-version.md), Stand `721e4011`.
+[wave-99](../plan/planning/done/wave-99/wave-99-v700-adoption-and-version.md), Stand `721e4011`.
 **Datum:** 2026-11-30.
 **Geändert:** nur diese Datei. Keine ADR, kein Code, kein Lastenheft, keine Spezifikation, kein Plan. Die
 Plan-Änderungen unten trägt der Planner ein.

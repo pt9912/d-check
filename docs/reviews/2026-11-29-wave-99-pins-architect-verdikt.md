@@ -2,7 +2,7 @@
 
 **Rolle:** Architect (Modul 8), frischer Kontext, **vor** Code. Rolleninhaber: pt9912.
 **Gegenstand:** Plan `slice-299` (Digests, Image-Hash-Beleg, `tools/archive-wave`) in
-[wave-99](../plan/planning/done/wave-99-v700-adoption-and-version.md), Stand `f4eaa2c5`.
+[wave-99](../plan/planning/done/wave-99/wave-99-v700-adoption-and-version.md), Stand `f4eaa2c5`.
 **Datum:** 2026-11-29.
 **Geändert:** Folge-ADR [ADR-0118](../plan/adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md) (`Proposed`) samt
 Index-Zeile. Kein Code, kein Makefile, kein Plan. Die Plan-Änderungen unten trägt der Planner ein.

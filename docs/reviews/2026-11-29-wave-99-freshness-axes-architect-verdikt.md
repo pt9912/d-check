@@ -2,7 +2,7 @@
 
 **Rolle:** Architect (Modul 8), frischer Kontext, **vor** der Beanspruchung. Rolleninhaber: pt9912.
 **Gegenstand:** Plan `slice-305` (Frische-Achsen: neuer Bau desselben Tags und neuere Version) in
-[wave-99](../plan/planning/done/wave-99-v700-adoption-and-version.md), Stand `46bf1a32`.
+[wave-99](../plan/planning/done/wave-99/wave-99-v700-adoption-and-version.md), Stand `46bf1a32`.
 **Datum:** 2026-11-29.
 **Geändert:** nur diese Datei. Keine ADR, kein Code, kein Makefile, kein Workflow, kein Plan. Die Plan-Änderungen
 unten trägt der Planner ein.
