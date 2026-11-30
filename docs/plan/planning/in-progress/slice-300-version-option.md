@@ -154,6 +154,10 @@ Dazu kommen Testzeilen in `internal/adapter/driving/cli/cli_version_test.go` fü
 haben (leerer `--manual`-Begriff, `--json=ja`, falsch geschriebene Option; unbekannter Modulname und fehlende
 `--config`-Datei geben die Versions-Zeile). Kein Produktcode.
 
+**Plan-Änderung (2026-11-30, Review F-2 und Verifikation V-2, vom Auftraggeber freigegeben):** Das Kriterium
+„Version (Kombination)“ in `spec/lastenheft.md` (Version und Historie) und die Zeile in `docs/user/operations.md`
+nennen, dass `-h`/`--help` vorgeht. `spec/specification.md` führt das schon.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
