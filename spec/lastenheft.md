@@ -1,6 +1,6 @@
 # Lastenheft — d-check
 
-**Version:** 0.116.1
+**Version:** 0.116.2
 
 **Status:** Draft
 
@@ -106,7 +106,7 @@ führendes `v`, ohne gesetzte Version `0.0.0-dev`.
 - **Negative:** Given ein nicht existierendes Verzeichnis als Argument, when `d-check /gibt/es/nicht` aufgerufen wird, then Exit-Code 2 und eine Fehlermeldung auf stderr.
 - **Hilfe:** Given `d-check --help`, when aufgerufen, then Exit-Code 0 und die Nutzung auf stderr enthält die Synopsis mit `[pfad]`, die Pfad-Argument-Beschreibung, einen Verweis auf `--print-config` **und beide URLs des Benutzerhandbuchs** auf dem **Hauptzweig** (ohne Versionsangabe) — die gerenderte GitHub-Seite und die rohe `raw.githubusercontent.com`-Form.
 - **Version:** Given der Container-Aufruf mit Pfad-Argument und eine Scan-Wurzel, die fehlt oder eine ungültige `.d-check.yml` trägt, when `--version` läuft, then steht genau die Zeile `d-check <version>` auf stdout, Exit-Code 0.
-- **Version (Kombination):** Given `--version` zusammen mit einem anderen Modus (etwa `--print-config` oder `--manual`), when aufgerufen, then nur die Versions-Zeile. Exit-Code 2 bleiben allein die Fehler, die schon das Lesen der Optionen erkennt: unbekannte oder falsch geschriebene Option, Option ohne Wert, ungültiger Wert eines Schalters, zweites Pfad-Argument, leeres `--config`, leerer `--manual`-Begriff, unzulässige Options-Kombination. Was erst danach auffiele (etwa unbekannter Modulname oder fehlende `--config`-Datei), übergeht `--version`.
+- **Version (Kombination):** Given `--version` zusammen mit einem anderen Modus (etwa `--print-config` oder `--manual`), when aufgerufen, then nur die Versions-Zeile; allein `-h`/`--help` geht vor. Exit-Code 2 bleiben allein die Fehler, die schon das Lesen der Optionen erkennt: unbekannte oder falsch geschriebene Option, Option ohne Wert, ungültiger Wert eines Schalters, zweites Pfad-Argument, leeres `--config`, leerer `--manual`-Begriff, unzulässige Options-Kombination. Was erst danach auffiele (etwa unbekannter Modulname oder fehlende `--config`-Datei), übergeht `--version`.
 
 **Out-of-Scope:** Prüfung mehrerer Repos in einem Aufruf; weitere Angaben,
 andere Formate oder eine Kurzform von `--version`.
@@ -4811,6 +4811,7 @@ Rechtschreib-Regeln** — der Ausschluss in [§5](#5-globale-out-of-scope-punkte
 
 | Version | Datum | Änderung | Verweis |
 |---|---|---|---|
+| 0.116.2 | 2026-11-30 | Nachzug nach Review an [`DC-FA-CLI-001`](#dc-fa-cli-001--aufruf-und-scan-wurzel) (0.116.1), präzisiert — keine Verhaltensänderung: das Kriterium „Version (Kombination)“ nennt, dass `-h`/`--help` vorgeht. Anlass: Review | — |
 | 0.116.1 | 2026-11-30 | Nachzug nach Review an [`DC-FA-CLI-001`](#dc-fa-cli-001--aufruf-und-scan-wurzel) (0.116.0), präzisiert — keine Verhaltensänderung: das Kriterium „Version (Kombination)“ nennt die Fehler, die mit `--version` Exit-Code 2 bleiben, statt „ein Nutzungsfehler“. Anlass: Review | — |
 | 0.116.0 | 2026-11-30 | [`DC-FA-CLI-001`](#dc-fa-cli-001--aufruf-und-scan-wurzel): neue Option `--version` — eine Zeile `d-check <version>` auf stdout, Exit-Code 0, ohne das geprüfte Repository zu lesen; ein Satz, zwei Akzeptanzkriterien und der Out-of-Scope-Zusatz. Keine neue Anforderung, kein Grund-Code | — |
 | 0.115.2 | 2026-11-26 | Redaktionell: der Pfad der Messmethode zu [`DC-QA-01`](#dc-qa-01--performance) folgt der Umbenennung der Spezifikation (`spec/specification.md`); keine inhaltliche Änderung, kein `DC-*` ändert sich | — |
