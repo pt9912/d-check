@@ -150,6 +150,10 @@ Gezählt am Code unter `internal/adapter/driving/cli/`:
 - Die Arten des Parsers (unbekannte oder falsch geschriebene Option, Option ohne Wert, ungültiger Wert eines
   Schalters) stammen aus der Go-Standardbibliothek und sind am Image gemessen, nicht am Repo-Code gezählt.
 
+Dazu kommen Testzeilen in `internal/adapter/driving/cli/cli_version_test.go` für Zusagen, die keinen eigenen Test
+haben (leerer `--manual`-Begriff, `--json=ja`, falsch geschriebene Option; unbekannter Modulname und fehlende
+`--config`-Datei geben die Versions-Zeile). Kein Produktcode.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
