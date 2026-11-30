@@ -38,7 +38,7 @@ Die Zeilen *nach 1* und *nach 305* kamen am selben Tag als eigene Entscheide daz
 | vor 5 | `AGENTS.md` §3.3 nach `harness/rules/` auslagern | `303` |
 | 5 | Umgebungs-Zusage, große Fassung (A3, A6, A7; A9 bis A20 folgen daraus), mit 10a und 10b | `304` |
 
-**Neue Entscheide des Auftraggebers (2026-11-29, bindend):**
+**Neue Entscheide des Auftraggebers (bindend; 1 bis 6 vom 2026-11-29, 7 vom 2026-11-30):**
 
 1. **Zeile 7b, zweite Frage** (HIGH-Anker „Sicherheits-Anti-Pattern“ im Reviewer-Skill): **nicht jetzt.** Nachgetragen
    in der Vorlage, Zeile 7b.
@@ -58,6 +58,14 @@ Die Zeilen *nach 1* und *nach 305* kamen am selben Tag als eigene Entscheide daz
    freigegebene Ergänzung außerhalb des Slice-Umfangs. BuildKit ist erst mit dem nächsten Release-Lauf belegt.
 6. **`distroless` auf Debian 13** (Entscheid vom 2026-11-29, „ja“ auf die Empfehlung): **jetzt nichts tun.** Keine
    Achse meldet die neue Debian-Suite; der Wechsel wäre ein eigener Vorgang mit Folge-ADR.
+7. **Bedrohungen T1 bis T3** aus dem
+   [Verdikt zu Hygiene, Vertrauensgrenzen und §3.3](../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md)
+   (Entscheid vom 2026-11-30, „akzeptieren“): **alle drei akzeptiert**, in einer ADR („d-check traut dem geprüften
+   Repository; die Grenze ist der Aufruf“), kein Produktcode. Die ADR gehört zu `slice-302`; der Architect schreibt sie
+   als `Proposed`.
+
+**Vor dem nächsten Push:** Das Verdikt aus Entscheid 7 beschreibt T1 bis T3 und ist noch nicht gepusht; die Pläne, die
+sie nennen, sind es auch nicht. Das Repository ist öffentlich. Der Auftraggeber ist vor dem Push darauf hinzuweisen.
 
 **Vorgaben des Auftraggebers:** Spec-Arbeit bleibt klein (kleinste tragende Fassung, größere nur benannt). Je Slice
 höchstens zwei Review-Runden, eingearbeitet werden nur HIGH und MEDIUM. Es kommt nichts dazu, was nicht freigegeben
@@ -112,7 +120,7 @@ Lifecycle-Verzeichnis und wird hier **nicht** gespiegelt.
 | [slice-305](done/slice-305-digest-freshness-axes.md) | Frische-Achsen für Digest-Pins ohne Leser (M) | [ADR-0011](../adr/0011-digest-pins-build-gate-images.md), [`SPEC-098`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge), [`SPEC-099`](../../../spec/specification.md#7-festlegungen-der-harness-werkzeuge) |
 | [slice-300](done/slice-300-version-option.md) | Option `--version` (M) | Kriterium an [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel) |
 | [slice-301](done/slice-301-worktree-exclude-and-glob-notes.md) | Arbeitsbäume, Handbuch-Satz, Beispiel-Pfade (S) | [`DC-FA-PLAN-001`](../../../spec/lastenheft.md#dc-fa-plan-001--planning-lifecycle-konsistenz-modul-planning-opt-in), [`MR-025`](../../../harness/conventions.md#mr-025) |
-| [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10` |
+| [slice-302](open/slice-302-trust-boundaries.md) | Vertrauensgrenzen in Sicht und Reviewer-Skill (S) | Baseline `modul-04`, `modul-10`; neue ADR (Entscheid 7) |
 | [slice-303](open/slice-303-move-agents-section-3-3.md) | `AGENTS.md` §3.3 auslagern (S) | [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md) |
 | [slice-304](open/slice-304-environment-promise-and-tool-check.md) | Umgebungs-Zusage und Tool-/Versions-Check (L) | neue Anforderung, neue ADR |
 
@@ -152,13 +160,13 @@ Die Architect-Fragen zu `slice-300` sind im
 Kriterium an [`DC-FA-CLI-001`](../../../spec/lastenheft.md#dc-fa-cli-001--aufruf-und-scan-wurzel), keine ADR.
 Zu `slice-301`, `slice-302` und `slice-303` liegt das
 [Verdikt zu Hygiene, Vertrauensgrenzen und §3.3](../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md)
-vor: Keiner der drei braucht für den Slice eine neue ADR; die Plan-Änderungen stehen in den drei Plänen.
+vor: Keiner der drei braucht für den Slice eine neue ADR; die Plan-Änderungen stehen in den drei Plänen. Seine Frage an
+den Auftraggeber ist durch Entscheid 7 (§1) beantwortet; daraus folgt für `slice-302` die eine ADR.
 
 **Offen vor der Umsetzung:**
 
 | An | Frage | Betrifft |
 |---|---|---|
-| Auftraggeber | Welchen Ausgang bekommen die Bedrohungen T1 bis T3 (Netz-Aufrufe aus der Konfiguration eines fremden Repositorys · Lesen außerhalb der Wurzel über einen symbolischen Link · Steuerzeichen in der Textausgabe)? Empfehlung des Architect: alle drei in einer ADR akzeptieren. Nicht entschieden; `slice-302` kann vorher beginnen, schließen erst nach der Antwort. | 302 |
 | Architect | ADR für das neue Gate; Ausführungsort und Soll-Quelle des Checks; trifft die neue Anforderung den globalen Ausschluss „Build-Reproduzierbarkeits-Prüfung“ im Lastenheft §5? | 304 |
 
 ## 6. Out-of-Scope für diese Welle
@@ -175,6 +183,7 @@ der Closure-Trigger unerreichbar wird.
   Dateinamen selbst (B2); mehr Angaben in `--version`; Durchsicht aller Bedrohungen je Grenze (4a); Probe im leeren
   Kontext (A14).
 - Vertrauensgrenzen des Harness selbst (Prompt-Injection über Repo-Inhalte, Rechte des Agenten, Container).
+- Das Mindern von T1 bis T3 in Code oder Lastenheft (§1, Entscheid 7).
 - Das CI-Gate auf digest-stabilen Bau, das [ADR-0002](../adr/0002-distribution-ghcr-image.md) ankündigt — es wird
   nicht gebaut ([ADR-0118](../adr/0118-image-hash-lokaler-beleg-ohne-ci-gate.md), `Accepted`).
 - Der Wechsel von `distroless` auf Debian 13 (§1, Entscheid 6).

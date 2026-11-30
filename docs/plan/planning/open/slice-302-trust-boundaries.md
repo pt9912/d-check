@@ -48,11 +48,12 @@ braucht keine Datei; die Regel gilt über den Baseline-Pin und wird mit 7a abgef
 - Keine Bedrohungsliste und kein Register dafür — der Kanon schließt es aus.
 - Keine Änderung an §1 bis §5 der Sicht. Der Frische-Marker `Letzte Änderung` wird **nicht** gesetzt: Der Slice hält
   nur die Grenzen gegen den Code, nicht die ganze Sicht.
-- Kein Mindern von T1 bis T3 (unten) im Code oder im Lastenheft. Welchen Ausgang sie bekommen, ist offen.
+- Kein Mindern von T1 bis T3 (unten), weder im Produktcode noch im Lastenheft: Der Auftraggeber hat sie akzeptiert.
+  Der Slice ändert **keinen Produktcode**.
 
 **Architect-Verdikt** ([Hygiene, Vertrauensgrenzen, §3.3](../../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md),
-2026-11-30): Für den Slice braucht es keine ADR. Neue `ARC-*`-Kennungen braucht die Tabelle nicht. Es gibt **fünf**
-Grenzen:
+2026-11-30): Für Sicht und Reviewer-Skill braucht es keine ADR; die ADR zu T1 bis T3 folgt aus der Entscheidung unten.
+Neue `ARC-*`-Kennungen braucht die Tabelle nicht. Es gibt **fünf** Grenzen:
 
 | Grenze | Außen | Innen | Was kreuzt |
 |---|---|---|---|
@@ -66,7 +67,7 @@ Ohne eigene Zeile: [`ARC-002`](../../../../spec/architecture.md#1-komponenten-ü
 zur Laufzeit). Vorbestehende Lücke der Sicht, nur benannt und nicht Gegenstand: Den YAML-Adapter für Workflow-Dateien
 führen §1 und §2 nicht; seine Daten kreuzen an [`ARC-003`](../../../../spec/architecture.md#1-komponenten-übersicht).
 
-**Bedrohungen ohne Ausgang** (vor dem Schreiben gefunden; Beleg im Verdikt; Funde, keine vollständige Liste):
+**Bedrohungen** (vor dem Schreiben gefunden; Beleg im Verdikt; Funde, keine vollständige Liste):
 
 - **T1** ([`ARC-006`](../../../../spec/architecture.md#1-komponenten-übersicht), [`ARC-004`](../../../../spec/architecture.md#1-komponenten-übersicht)): Ein fremdes Repository schaltet in seiner `.d-check.yml` ein Netz-Modul ein und lässt
   `d-check` beliebige, auch interne Adressen aufrufen.
@@ -75,8 +76,11 @@ führen §1 und §2 nicht; seine Daten kreuzen an [`ARC-003`](../../../../spec/a
 - **T3** ([`ARC-007`](../../../../spec/architecture.md#1-komponenten-übersicht)): Steuerzeichen aus dem Repository erreichen unverändert Terminal und CI-Protokoll. T3 liegt an
   keiner Grenze der Tabelle und wird nur mitgeführt, damit sie nicht verschwindet.
 
-**Offene Frage an den Auftraggeber:** Welchen Ausgang bekommen T1 bis T3? Der Architect empfiehlt, alle drei in einer
-ADR zu akzeptieren. Nicht entschieden. Der Slice kann vorher beginnen, schließen kann er erst nach der Antwort.
+**Entscheidung des Auftraggebers (2026-11-30, „akzeptieren“):** T1 bis T3 werden **alle akzeptiert**, in **einer** ADR
+mit dem Kern „d-check traut dem geprüften Repository; die Grenze ist der Aufruf“. Kein Produktcode. Das ist die
+Empfehlung des Architect; seine Begründung und die vorgeschlagenen Re-Evaluierungs-Trigger stehen im
+[Verdikt](../../../reviews/2026-11-30-wave-99-hygiene-trust-rules-architect-verdikt.md), Abschnitt *Frage an den
+Auftraggeber*. Die ADR schreibt der Architect als `Proposed`. Wann sie `Accepted` wird, ist nicht entschieden.
 
 ## 2. Definition of Done
 
@@ -99,12 +103,13 @@ Gate-Läufe und die fünf Closure-Pflichten darunter zählen nicht mit.
       Reviewer darüber nicht. (3) Die Zahl „zwanzig“ in der Überschrift der Prüffragen wird gestrichen (die Tabelle
       hat schon 21 Zeilen): zweimal in `.harness/skills/reviewer.md`, einmal in `.claude/agents/reviewer.md`. Version
       und Datum des Skills hochgezählt.
+- [ ] **ADR zu T1 bis T3:** Eine ADR akzeptiert alle drei Bedrohungen („d-check traut dem geprüften Repository; die
+      Grenze ist der Aufruf“), mit `Schärft:` auf die `ARC-*` und Re-Evaluierungs-Trigger, samt Zeile im
+      [ADR-Index](../../adr/README.md). Sie schreibt der Architect, als `Proposed`.
 - [ ] `make gates` grün.
 - [ ] Review durchgeführt, Report unter `docs/reviews/` liegt vor
       (`.harness/skills/reviewer.md`) — Rollenwechsel nach Schritt 8 des
       Minimal Agent Workflow (`AGENTS.md` §6), kein Self-Review (Modul 8).
-- [ ] Die Antwort des Auftraggebers zu T1 bis T3 liegt vor (bei „akzeptiert“ als ADR samt Zeile im
-      [ADR-Index](../../adr/README.md); die ADR schreibt der Architect).
 - [ ] Closure-Notiz mit Steering-Loop-Lerneintrag.
 - [ ] Beobachtungs-Register (`../observations/`) fortgeschrieben — neues Verzeichnis `BEO-<KUERZEL>/<slug>/` oder eine weitere Datei in dessen `evidence/`; **kein Zaehler wird gesetzt**, er folgt aus den Dateien. Keine Beobachtung angefallen ist ebenfalls eine Antwort und wird in §7 notiert.
 - [ ] Jedes Risiko aus §6 trägt einen Ausgang (eingetreten / entfallen / weiter offen).
@@ -122,9 +127,7 @@ Aussagen-Berührung steht hier gar nicht.
 | `spec/architecture.md` | update | 4a |
 | `.harness/skills/reviewer.md` | update | 7a, 7c |
 | `.claude/agents/reviewer.md` | update | die Zahl „zwanzig“ streichen |
-
-Nur wenn der Auftraggeber „akzeptiert“ antwortet, kommen eine neue ADR und ihre Index-Zeile unter `docs/plan/adr/`
-dazu. Sie schreibt der Architect (`Proposed`, `Schärft:` auf die `ARC-*`), vor der Closure.
+| neue ADR unter `docs/plan/adr/`, `docs/plan/adr/README.md` | neu / update | T1 bis T3 akzeptiert (§1); schreibt der Architect (`Proposed`), vor der Closure |
 
 ## 4. Trigger
 
@@ -137,7 +140,7 @@ Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
 
 - `in-progress` → `next`: Die Tabelle braucht neue `ARC-*`-Kennungen, also eine Änderung an §1 oder §3 der Sicht.
 - `in-progress` → `open`: Beim Schreiben fällt eine **weitere** Bedrohung auf (außer T1 bis T3), deren Ausgang eine
-  Entscheidung des Auftraggebers braucht. T1 bis T3 halten den Slice nicht auf; die Tabelle hängt nicht an der Antwort.
+  Entscheidung des Auftraggebers braucht. T1 bis T3 sind entschieden (§1); die Entscheidung gilt nur für diese drei.
 
 ## 5. Closure-Trigger
 
@@ -157,7 +160,7 @@ dasteht.
 
 - Beim Schreiben der Tabelle fällt eine Bedrohung auf. Der Kanon verlangt sofort einen Ausgang, wenigstens einen Slice
   in `open/`; so ein Slice ist nicht freigegeben. — **Ausgang:** *eingetreten*, schon vor Beginn (T1 bis T3, §1) →
-  Frage an den Auftraggeber; was daraus folgt, steht nach der Antwort.
+  Der Auftraggeber hat sie am 2026-11-30 akzeptiert; Träger ist die ADR, ihre Kennung nennt die Closure.
 - Die Tabelle wird als vollständig gelesen, ist es aber nicht
   ([`BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen`](../observations/BEO-ALL/grenzen-liste-wird-als-vollstaendig-gelesen/observation.md)).
   — **Ausgang:** *entfallen*, wenn jede Schnittstelle aus §1 und §3 geprüft ist und der Abschnitt seine Grenze nennt;
