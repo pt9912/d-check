@@ -93,8 +93,9 @@ Docker und die POSIX-Standardwerkzeuge, die die Gate-Skripte rufen
 **Falsch:** `go build ./…`, `go test ./…`, `pip install …`, `python3 - <<EOF`
 **Richtig:** `make gates`
 
-**Begründung:** Toolchain-Reproduzierbarkeit + Supply-Chain-Defense — gilt
-unabhängig von ihrer Durchsetzung.
+**Begründung:** Docker ist hier der Träger der Umgebungs-Zusage
+([`MR-084`](harness/conventions.md#mr-084)): Toolchain-Reproduzierbarkeit +
+Supply-Chain-Defense — gilt unabhängig von ihrer Durchsetzung.
 
 **Durchsetzung, zwei unabhängige Schichten:** ein Tool-Call-Wächter
 ([`.claude/hooks/pretooluse-command-guard.sh`](.claude/hooks/pretooluse-command-guard.sh),
@@ -120,44 +121,25 @@ permanent — die Berechtigungsfrage ist ein Urteil.)*
 ### 3.3 git mv + Inhaltsänderung = zwei Commits
 
 Wenn eine Datei verschoben **und** der Inhalt umgeschrieben wird, sind das
-zwei Commits — der Move-Commit bleibt rein (Git erkennt R-Rename). Welcher
-zuerst kommt, sagt der Vorgang:
+zwei Commits — der Move-Commit bleibt rein. Welcher zuerst kommt, sagt der
+Vorgang:
 
-1. Regelfall: `git mv source target` → eigener Commit, dann Inhalt umschreiben.
+1. Regelfall, auch beim MR- und Wellen-Move: `git mv source target` → eigener
+   Commit, dann Inhalt umschreiben.
 2. Lifecycle-Übergang nach `done/`: erst der Inhalt (DoD-Häkchen,
-   Closure-Notiz), dann der reine `git mv` — die Notiz ist die Bedingung für
-   `done/`, nicht ihre Folge. Andere Dateien (Roadmap-Ruhe-Marker,
-   Pfad-Verweise) dürfen im selben Move-Commit mitreisen, ohne die
-   Rename-Erkennung zu berühren — die bewegte Datei selbst bleibt
-   unverändert.
+   Closure-Notiz), dann der reine `git mv`. Andere Dateien
+   (Roadmap-Ruhe-Marker, Pfad-Verweise) dürfen im selben Move-Commit
+   mitreisen; die bewegte Datei selbst bleibt unverändert.
 
-**Begründung:** Sonst fällt die Rename-Detection unter die
-50%-Similarity-Schwelle und `git log --follow` wird unzuverlässig.
+Ersetzt ein Stub den Volltext vollständig im selben Akt, der die Datei
+verschiebt, bleibt es bei **einem** deklarierten Commit.
 
 **Teilweise durchgesetzt:** `make planning-check` hält die **Kopplung**
-Lifecycle-Verzeichnis ↔ Roadmap-Ruhe-Marker in beide Richtungen. Die
-**Commit-Zerlegung** selbst — Move und Inhaltsänderung in einem Commit — sieht
-kein Gate. *(Auflösungs-Trigger: permanent.)*
+Lifecycle-Verzeichnis ↔ Roadmap-Ruhe-Marker in beide Richtungen; die
+Commit-Zerlegung selbst sieht kein Gate. *(Auflösungs-Trigger: permanent.)*
 
-**Wo die Zerlegung nichts schützt, greift sie nicht:** Ersetzt ein Stub den
-Volltext einer Datei im selben Akt vollständig, der sie verschiebt — kein
-Zwischenzustand mit unverändertem Inhalt (Wellen-/Slice-/Review-Archiv-Stub-
-Moves, die einmalige Register-Formatmigration) —, bleibt es bewusst bei
-**einem** deklarierten Commit; git zeigt reine `D`/`A`-Paare, keine Renames.
-Einzelfälle im Konventionsspeicher (`harness/conventions/done/`).
-
-**MR-/Wellen-Lifecycle-Move** (`conventions/` → `conventions/done/`, flaches
-Wellendokument → `done/`) ist der **Regelfall** (Fall 1): reiner `git mv`
-zuerst — die relativen Verweise der bewegten Datei lösen für den Moment
-nicht mehr auf, was Kanon ausdrücklich zulässt, solange dieser
-Zwischenstand nicht die Spitze eines Push wird —, dann die
-Link-Tiefen-Korrektur als eigener Commit. Der lokale `pre-commit`-Hook prüft
-den **Arbeitsbaum**, nicht den git-Diff des jeweiligen Commits: ein
-Zwei-Commit-Vorgang, dessen Korrektur bereits im Arbeitsbaum vorliegt, bevor
-der reine Move committet wird, passiert ihn, obwohl der Move-Commit für sich
-genommen inkonsistent bleibt. [`MR-013`](harness/conventions.md#mr-013) ist
-vollständig aufgelöst
-([`conventions/done/`](harness/conventions/done/MR-013-lifecycle-move-buendelung.md)).
+Begründung, Einzelheiten und Beispiele:
+[`harness/rules/git-mv-two-commits.md`](harness/rules/git-mv-two-commits.md).
 
 ### 3.4 Architektur sprach-/meilensteinfrei; Spec-Straten nie abwärts
 
