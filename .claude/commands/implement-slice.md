@@ -174,6 +174,8 @@ ist eine Lifecycle-Rücksprungkante (11).
     Rot-Satz im Testkommentar steht nur, wenn er so gesehen wurde. Die gefahrenen Mutationen
     stehen im Bericht; **keine Antwort ist ein Befund**. (seit wave-98; permanent — welche
     Bedingung ein Fall belegen soll, ist ein Urteil)
+    Jeder Randfall, den Lastenheft oder Spezifikation zusagen, bekommt einen Testfall — oder die
+    Zusage wird gestrichen. (seit wave-99; permanent — welche Zusage ein Randfall ist, ist ein Urteil)
 20. **Jeden in diesem Lauf neu geschriebenen oder geänderten Kommentar gegen `AGENTS.md` §3.7
     prüfen** (Code, Konfiguration, Skripte). Die Probe: beschreibt der Satz den **Ist-Zustand**
     (indikativ, auflösbar), oder trägt er eine Slice-Nummer als Begründung, ein „(… , entschieden)"

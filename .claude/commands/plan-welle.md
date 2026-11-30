@@ -72,6 +72,9 @@ die Antwort und wird notiert.
    Modus-Begründung*) — und ist damit für alles **unter** 3× der einzige Leser; keine Treffer sind
    dort ebenfalls eine Antwort und werden notiert.
 
+Vor der Bestätigung nennt der Planner dem Auftraggeber je Gegenstand die kleinste Fassung und die
+Zahl der Rollen-Läufe. (seit wave-99; permanent — was die kleinste Fassung ist, ist ein Urteil)
+
 ## Welle-Plan per cp anlegen und füllen (der Kern-Schritt)
 
 7. **`cp` aus `.harness/baseline/<tag>/templates/docs/plan/planning/wave.template.md` nach

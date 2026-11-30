@@ -108,6 +108,13 @@ einzelnen Slice-DoDs benennen; kann er das nicht, liegt keine Welle vor.
     [ADR-0096](../adr/0096-agents-md-regel-auslagerung-harness-rules.md): `wc -l AGENTS.md` genannt).
 - Closure-Notiz in `wave-99-results.md`, mit den Ausgängen der Register-Einträge, die 3× erreicht haben.
 
+**Plan-Änderung (2026-11-30, Auftraggeber: „so schnell es geht abschließen“):** `slice-304` entfällt in der großen
+Fassung ([`MR-084`](../../../harness/conventions.md#mr-084)). Damit entfallen aus §1 der Tool-/Versions-Check als erster
+Schritt von `make gates`, aus diesem Abschnitt der Zusatz „samt Tool-/Versions-Check“ in (a) und die neuen
+Anforderungen beim Waisen-Check; die Zeilen A3, A6, A7, A9 bis A20 und 10a der Vorlage bekommen in (d) den Ausgang
+*nicht übernommen*. `slice-303` und die Welle-Closure werden ohne getrennte Planner-, Implementer- und
+Verifier-Läufe geschlossen, mit einem Review (Entscheid des Auftraggebers).
+
 ## 4. Slices in dieser Welle
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`

@@ -298,7 +298,7 @@ archive-wave-base-digest: ## Neueren Digest fuer den Runtime-Basis-Tag von tools
 # endet das Rezept mit deren Exit.
 FRONTEND_FILES = Dockerfile tools/archive-wave/Dockerfile
 
-frontend-digest: ## Neueren Digest fuer denselben Dockerfile-Frontend-Tag beider syntax-Zeilen melden (Netz, NICHT in gates, fail-open).
+frontend-digest: ## Neueren Digest fuer denselben Dockerfile-Frontend-Tag beider syntax-Zeilen melden (Netz, NICHT in gates, fail-open) · seit wave-99.
 	@rc=0; for f in $(FRONTEND_FILES); do \
 	  set -- $$(sed -nE 's|^# *syntax *= *docker/dockerfile:([^@ ]+)@(sha256:[0-9a-f]{64}).*|\1 \2|p' $$f | head -1); \
 	  NAME="docker/dockerfile:$$1 ($$f)" PINNED="$$2" \

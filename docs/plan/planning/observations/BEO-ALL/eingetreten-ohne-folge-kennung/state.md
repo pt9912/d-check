@@ -1,1 +1,1 @@
-**Stand:** offen — über der Schwelle (Belege unter `evidence/`); den Ausgang setzt die Closure von wave-99.
+**Stand:** verkörpert — Zusatz in `.claude/commands/close-welle.md`, Anker `seit wave-99`.

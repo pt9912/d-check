@@ -54,6 +54,8 @@ Wellen-Closure), Modul 7 (Carveouts), Modul 5 (Lifecycle). Bei Konflikt gilt der
    Auflösungs-Trigger eingetreten → Zeile aus `AGENTS.md` entfernen. Keine fälligen Trigger → je
    Klasse eine belegte „0 offen"-Feststellung, kein Auslassen. **Ein Trigger ohne Wächter ist eine
    Absichtserklärung mit Verfallsdatum.**
+   Zu jedem *eingetreten* eines Slice der Welle steht eine Folge-Kennung oder der Satz, dass es keine
+   gibt und wer das entschieden hat. (seit wave-99; permanent — kein Sensor liest den Satz)
 4. **Schritt 3 — Closure-Notiz `done/<wave-id>-results.md` schreiben** (per `cp` aus dem vendored
    `wave-results.template.md`, dann füllen). Hält fest, *was gelernt wurde*: geliefert · was
    funktionierte · was anders lief · **Steering-Loop-Einträge** (geschärfte Regel / neuer Sensor /
