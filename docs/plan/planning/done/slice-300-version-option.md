@@ -251,8 +251,9 @@ aus §6 seinen Ausgang; die Liefer-Punkte der DoD bleiben leer
   sind das Lastenheft (0.116.2) und die Zeile in `docs/user/operations.md`, kein Code. Bei der Closure gemessen, Stand
   `631e714f`: `make gates` Exit 0; am Image daraus geben `--help --version`, `--version --help`, `--version -h` und
   `-h --version` die Hilfe auf stderr, nichts auf stdout, Exit 0. Das ist kein Review.
-- **Was hat funktioniert:** Die Plan-Änderungen standen vor den Fixes im Repo. Die Mutationen der Verifikation wurden
-  an den Tests und an Block (10) aus dem erwarteten Grund rot.
+- **Was hat funktioniert:** Die Plan-Änderungen standen vor den Fixes im Repo. Wo ein Test oder Block (10) eine Zusage
+  hält, wurde er bei der Mutation der Verifikation aus dem erwarteten Grund rot. Nicht jede Mutation wurde rot: die zu
+  V-1 blieben grün, ebenso der verfälschte `-X`-Pfad ohne gesetzte Version.
 - **Was ging anders als geplant:** Das Kriterium „Version (Kombination)“ war zweimal weiter als das Verhalten. „Ein
   Nutzungsfehler bleibt Exit 2“ galt nicht für Fehler, die erst nach dem Lesen der Optionen auffallen (F-1, behoben mit
   `82e30ad6`; diesen Commit hat die Verifikation geprüft, kein Review). „Zusammen mit einem anderen Modus nur die
