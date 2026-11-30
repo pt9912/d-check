@@ -119,6 +119,17 @@ Wortlaut-Vorschlag für das Lastenheft: dort Frage 1. Randformen: dort Frage 2. 
 | `docs/user/abdeckung-tests.md`, `docs/user/abdeckung-e2e.md` | update | `make abdeckung` |
 | `docs/user/benutzerhandbuch.md`, `docs/user/operations.md` | update | Nutzer-Doku |
 
+**Zähl-Notiz (2026-11-30)** zur Reihenfolge in der Spezifikation, am Code `internal/adapter/driving/cli/cli.go` gezählt:
+
+- Nutzungsfehler vor `--version`: 4 Ausgänge (`grep -c 'return options{}, 2, true' internal/adapter/driving/cli/cli.go`:
+  Parse-Fehler samt fehlendem Wert · zweites Pfad-Argument · leeres `--config` · Kombination).
+- Modi hinter `--version`: 3 im Frühzweig neben ihm (`--manual`, `--print-config`, `--print-mk`;
+  `awk '/^func earlyGenerators/,/^}/' … | grep -c 'case o\.'` = 4 samt `--version`) und 3 in `Run`
+  (`--suggest-config`, `--trace`, `--commit-msg`; `awk '/^func Run\(/,/^}/' … | grep -n 'if opts\.[A-Za-z]* '` nennt
+  genau diese drei und die verschachtelte `--id-prefix`-Prüfung), dazu der Prüflauf.
+- Gate-Index [`harness/README.md`](../../../../harness/README.md), Zeile `make image-test`: bleibt unverändert, ihre
+  Kennungs-Liste führt die Sensor-Seite.
+
 ## 4. Trigger
 
 Regeln dieser Sektion: Baseline-Regelwerk `modul-05-planning-harness.md`
