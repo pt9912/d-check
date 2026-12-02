@@ -260,7 +260,10 @@ structure:
     section-pattern: '^#{2,3} [0-9]+\. Definition of Done'
     sections: each
     max-open-tasks: 0
-    open-tasks-require-marker: "Gegenstand"
+    # Die Marke ist die fette Zeile, nicht das Wort: der Standardtext des Closure-Notiz-Abschnitts nennt
+    # `Gegenstand:` selbst, mit dem blossen Wort waere jede Erlaubnis erfuellt und die Regel stumm
+    # (gemessen an vier Slices mit 22 offenen Haken: 0 statt 4 Befunden).
+    open-tasks-require-marker: "**Gegenstand:**"
     open-tasks-require-marker-section: '^#{1,3} [0-9]+\. Closure-Notiz'
     hint: "Ein geschlossener Slice trägt einen DoD-Abschnitt, dessen Haken alle gesetzt sind — sonst gehört er zurück nach in-progress/, oder eine **Gegenstand:**-Zeile im Closure-Notiz-Abschnitt erklärt, warum nicht"
 
